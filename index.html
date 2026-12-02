@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manoj weds Pranaya | Wedding Invitation</title>
-  <meta name="description" content="A beautifully crafted wedding invitation for Manoj &amp; Pranaya. 🪷✨" />
+  <meta name="description" content="A beautifully crafted wedding invitation for Manoj &amp; Pranaya 🪷✨" />
 
   <style>
     /* ==========================================================================
@@ -74,8 +74,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-text-size-adjust: none !important;
-      text-size-adjust: none !important;
     }
 
     html {
@@ -83,8 +81,6 @@
       background-color: #f7e8d4;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      -webkit-text-size-adjust: none !important;
-      text-size-adjust: none !important;
     }
 
     body {
@@ -134,6 +130,7 @@
       background:
         radial-gradient(circle at 50% 45%, #fff8ed 0%, #f6e4ca 58%, #e9cda6 100%);
       transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
       z-index: 1;
     }
 
@@ -463,6 +460,7 @@
       opacity: 0;
       transform: translate3d(-50%, 45px, 0);
       transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
     .scroll-rise-x.is-visible {
       opacity: 1;
@@ -473,6 +471,7 @@
       opacity: 0;
       transform: translate3d(-50%, 50px, 0) scale(0.95);
       transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
     .scroll-pop-x.is-visible {
       opacity: 1;
@@ -495,6 +494,7 @@
       filter: blur(12px);
       transform: translate3d(0, 32px, 0);
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, filter, transform;
     }
     .is-visible .blur-word {
       opacity: 1;
@@ -523,6 +523,7 @@
       width: 1515px;
       height: 1360px;
       z-index: 1;
+      will-change: transform;
     }
 
     .hero-birds {
@@ -543,6 +544,7 @@
       height: 616px;
       margin-left: -363px;
       z-index: 3;
+      will-change: transform;
     }
     .hero-sun img {
       animation: heroSunRise 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
@@ -555,6 +557,7 @@
       width: 1515px;
       height: 1500px;
       z-index: 4;
+      will-change: transform;
     }
     .hero-mountains img {
       animation: heroSoftRise 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
@@ -567,6 +570,7 @@
       width: 1635px;
       height: 1320px;
       z-index: 5;
+      will-change: transform;
     }
     .hero-clouds img {
       animation: heroSoftRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
@@ -580,6 +584,7 @@
       height: 620px;
       z-index: 6;
       pointer-events: none;
+      will-change: transform, opacity;
     }
 
     .hero-title {
@@ -697,9 +702,9 @@
       top: 292px;
       left: 50%;
       width: 1100px;
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 35px;
-      font-weight: 400;
+      font-weight: 500;
       color: #ab5626;
       white-space: nowrap;
     }
@@ -709,9 +714,9 @@
       top: 352px;
       left: 50%;
       width: 960px;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 29px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.42;
       color: #4a1a08;
       white-space: normal;
@@ -754,9 +759,9 @@
       position: absolute;
       top: 856px;
       left: 50%;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 27px;
-      font-weight: 400;
+      font-weight: 500;
       color: #4a1a08;
       white-space: nowrap;
     }
@@ -766,9 +771,9 @@
       top: 902px;
       left: 50%;
       width: 1100px;
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 35px;
-      font-weight: 400;
+      font-weight: 500;
       color: #ab5626;
       white-space: nowrap;
     }
@@ -782,6 +787,7 @@
       height: 500px;
       z-index: 14;
       pointer-events: none;
+      will-change: transform;
     }
 
     .hero-arch-inner {
@@ -796,12 +802,14 @@
       z-index: 15;
       cursor: pointer;
       touch-action: manipulation;
+      will-change: opacity, transform;
     }
 
     .bell-pendulum {
       width: 100%;
       height: 100%;
       transform-origin: 50% 0%;
+      will-change: transform;
     }
 
     .bell-1 { top: 132px; left: calc(4.7% - 100px); width: 200px; height: 350px; animation: heroFadeIn 1.3s ease-out 1.8s both; }
@@ -833,6 +841,7 @@
       height: 980px;
       z-index: 1;
       pointer-events: none;
+      will-change: transform;
     }
 
     .tl-peacock-bg {
@@ -843,54 +852,56 @@
       height: 3552px;
       z-index: 2;
       pointer-events: none;
+      will-change: transform;
     }
 
     .tl-heading {
       position: absolute;
-      top: 1112px;
+      top: 1310px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1200px;
+      width: 1400px;
       text-align: center;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 80px;
-      font-weight: 400;
-      line-height: 1.08;
+      font-weight: 500;
+      line-height: 1.1;
       color: #5f250f;
-      z-index: 6;
+      z-index: 5;
+      white-space: nowrap;
     }
 
     .tl-subtext {
       position: absolute;
-      top: 1218px;
+      top: 1412px;
       left: 50%;
-      width: 1100px;
-      text-align: center;
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 27px;
-      font-weight: 400;
+      font-weight: 500;
       color: #4a1a08;
-      z-index: 6;
+      white-space: nowrap;
+      z-index: 5;
     }
 
     .tl-pillars-container {
       position: absolute;
-      top: 1320px;
+      top: 1485px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1470px;
+      width: 1460px;
       height: 630px;
       z-index: 6;
     }
 
     .floral-ornament {
       position: absolute;
-      width: 92px;
-      height: 92px;
+      width: 82px;
+      height: 82px;
       z-index: 5;
+      pointer-events: none;
       opacity: 0;
-      transform: scale(0.75);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: scale(0.45);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tl-pillars-container.is-visible .floral-ornament {
@@ -903,6 +914,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      will-change: transform;
     }
 
     .tl-pillars-row {
@@ -928,6 +940,7 @@
       opacity: 0;
       transform: translate3d(0, 70px, 0) scale(0.94);
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      will-change: opacity, transform;
     }
 
     .tl-pillars-container.is-visible .pillar-card {
@@ -936,61 +949,59 @@
     }
 
     .tl-pillars-container.is-visible .pillar-card:hover {
-      transform: translate3d(0, -10px, 0) scale(1.025);
-      filter: drop-shadow(0 18px 28px rgba(95, 37, 15, 0.22));
+      transform: translate3d(0, -14px, 0) scale(1.03);
+      filter: drop-shadow(0 16px 26px rgba(95, 37, 15, 0.22));
     }
 
     .pillar-inner-text {
       position: absolute;
-      top: 108px;
-      left: 26px;
-      right: 26px;
-      bottom: auto;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 13px;
       text-align: center;
       pointer-events: none;
+      padding: 88px 20px 142px;
     }
 
     .pillar-title {
-      font-family: "IvyOra Display Regular", Georgia, serif;
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 1.1;
-      color: #5f250f;
+      font-family: "IvyOra Display Medium", Georgia, serif;
+      font-size: 42px;
+      font-weight: 500;
+      color: #9e471a;
+      margin-bottom: 18px;
     }
 
     .pillar-meta {
-      font-family: "Gotham Book", sans-serif;
-      font-size: 16.5px;
-      font-weight: 400;
-      line-height: 1.42;
-      color: #5f250f;
+      font-family: "Gotham Medium", sans-serif;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.68;
+      color: #4a1a08;
+      letter-spacing: 0.01em;
     }
 
     .pillar-link {
-      font-family: "Gotham Book", sans-serif;
-      font-size: 15px;
-      font-weight: 400;
-      color: #7c3515;
+      margin-top: auto;
+      font-family: "Gotham Medium", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #4a1a08;
       text-decoration: underline;
       text-underline-offset: 4px;
-      margin-top: 2px;
+      letter-spacing: 0.02em;
     }
 
     /* ==========================================================================
-       7. SECTION 3: MEET THE BRIDE & GROOM (top: 5430px, height: 3250px)
+       7. SECTION 3: MEET THE BRIDE & GROOM (top: 5400px, height: 3280px)
        ========================================================================== */
     .sec-couple {
       position: absolute;
-      top: 5430px;
+      top: 5400px;
       left: 0;
       width: 1515px;
-      height: 3250px;
-      background-color: #f7e8d4;
+      height: 3280px;
+      background-color: #fdf3e6;
       overflow: clip;
       z-index: 4;
     }
@@ -1000,37 +1011,30 @@
       top: 0;
       left: 0;
       width: 1515px;
-      height: 1580px;
+      height: 3280px;
       z-index: 1;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 85%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 0%, black 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 90px, black 100%);
+      mask-image: linear-gradient(to bottom, transparent 0px, black 90px, black 100%);
     }
 
     .mandala-wrap {
       position: absolute;
-      width: 520px;
-      height: 520px;
+      top: 230px;
+      width: 280px;
+      height: 280px;
       z-index: 2;
-      opacity: 0.42;
       pointer-events: none;
     }
-
-    .mandala-left {
-      top: 1460px;
-      left: -240px;
-    }
-
-    .mandala-right {
-      top: 1460px;
-      right: -240px;
-    }
+    .mandala-left { left: 15%; transform: translateX(-50%); }
+    .mandala-right { left: 85%; transform: translateX(-50%); }
 
     .mandala-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
+      will-change: transform;
     }
 
     .couple-heading {
@@ -1040,12 +1044,13 @@
       transform: translateX(-50%);
       width: 1200px;
       text-align: center;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 104px;
-      font-weight: 400;
-      line-height: 1.04;
+      font-weight: 500;
+      line-height: 1.06;
       color: #5f250f;
       z-index: 5;
+      white-space: normal;
     }
 
     .message-card-frame {
@@ -1062,9 +1067,9 @@
       top: 295px;
       left: 72px;
       width: 660px;
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 30px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.38;
       text-align: center;
       color: rgba(74, 26, 8, 0.26);
@@ -1076,6 +1081,7 @@
       margin-right: 0.26em;
       color: rgba(74, 26, 8, 0.26);
       transition: color 0.28s linear;
+      will-change: color;
     }
 
     .photo-gallery-wrap {
@@ -1109,6 +1115,7 @@
       width: 1000px;
       height: 1000px;
       transform-origin: center center;
+      will-change: transform;
     }
 
     .wheel-card {
@@ -1135,9 +1142,9 @@
       top: 2885px;
       left: 50%;
       text-align: center;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 54px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.15;
       color: #5f250f;
       z-index: 6;
@@ -1170,6 +1177,10 @@
       z-index: 1;
     }
 
+    .couple-photo-banner img {
+      will-change: transform;
+    }
+
     .banner-local-fallback {
       position: absolute;
       top: 420px;
@@ -1200,7 +1211,7 @@
       color: #ffffff;
       font-family: "Gotham Medium", sans-serif;
       font-size: 16px;
-      font-weight: 400;
+      font-weight: 600;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(171, 86, 38, 0.28);
     }
@@ -1222,9 +1233,9 @@
       position: absolute;
       top: 1030px;
       left: 50%;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 62px;
-      font-weight: 400;
+      font-weight: 500;
       color: #5f250f;
       white-space: nowrap;
       z-index: 6;
@@ -1250,7 +1261,6 @@
     .map-box {
       position: relative;
       flex: 1 1 56%;
-      height: 430px;
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(95, 37, 15, 0.14);
@@ -1259,9 +1269,6 @@
     }
 
     #wedding-leaflet-map {
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
       height: 100%;
       border: 0;
@@ -1278,7 +1285,7 @@
       background: rgba(0, 0, 0, 0.6);
       color: #fff;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 600;
       pointer-events: none;
       z-index: 500;
     }
@@ -1295,7 +1302,7 @@
       background: rgba(0, 0, 0, 0.65);
       color: #fff;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 600;
       text-decoration: none;
       z-index: 500;
       transition: background 0.2s ease;
@@ -1342,17 +1349,17 @@
     }
 
     .venue-name {
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 23px;
-      font-weight: 400;
+      font-weight: 700;
       color: #4a1a08;
       margin-bottom: 8px;
     }
 
     .venue-address {
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 18px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.5;
       color: #4a1a08;
     }
@@ -1391,9 +1398,9 @@
       border: 1px solid #d8c3a5;
       background: #ffffff;
       color: #5f250f;
-      font-family: "Gotham Book", sans-serif;
+      font-family: "Gotham Medium", sans-serif;
       font-size: 15px;
-      font-weight: 400;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
@@ -1408,10 +1415,10 @@
     /* Things to Know Section */
     .things-to-know {
       position: absolute;
-      top: 1650px;
+      top: 1665px;
       left: 0;
       width: 1515px;
-      height: 710px;
+      height: 690px;
       z-index: 6;
     }
 
@@ -1427,32 +1434,32 @@
       position: absolute;
       top: 104px;
       left: 50%;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 62px;
-      font-weight: 400;
+      font-weight: 500;
       color: #5f250f;
       white-space: nowrap;
     }
 
     .ttk-subtext {
       position: absolute;
-      top: 186px;
+      top: 188px;
       left: 50%;
       width: 1120px;
-      font-family: "Gotham Book", sans-serif;
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.5;
+      font-family: "Gotham Medium", sans-serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.55;
       text-align: center;
-      color: #5f250f;
+      color: #4a1a08;
     }
 
     .ttk-icons-row {
       position: absolute;
-      top: 308px;
+      top: 300px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1060px;
+      width: 1020px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1475,25 +1482,25 @@
     }
 
     .ttk-item-title {
-      font-family: "IvyOra Display Regular", Georgia, serif;
-      font-size: 30px;
-      font-weight: 400;
-      color: #5f250f;
+      font-family: "IvyOra Display Medium", Georgia, serif;
+      font-size: 31px;
+      font-weight: 500;
+      color: #4a1a08;
       margin-bottom: 8px;
     }
 
     .ttk-item-desc {
-      font-family: "Gotham Book", sans-serif;
-      font-size: 17.5px;
-      font-weight: 400;
-      line-height: 1.46;
-      color: #5f250f;
-      max-width: 285px;
+      font-family: "Gotham Medium", sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #4a1a08;
+      max-width: 260px;
     }
 
     .ttk-divider {
       width: 3px;
-      height: 235px;
+      height: 220px;
       background-color: #dda45d;
       flex: none;
       border-radius: 2px;
@@ -1501,7 +1508,7 @@
 
     .ttk-ornament-bottom {
       position: absolute;
-      top: 604px;
+      top: 590px;
       left: 50%;
       width: 524px;
       height: 86px;
@@ -1532,9 +1539,9 @@
       position: absolute;
       top: 0;
       left: 50%;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 86px;
-      font-weight: 400;
+      font-weight: 500;
       color: #5f250f;
       white-space: nowrap;
     }
@@ -1544,9 +1551,9 @@
       top: 112px;
       left: 50%;
       width: 780px;
-      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-family: "IvyOra Display Medium", Georgia, serif;
       font-size: 32px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.38;
       color: #4a1a08;
       text-align: center;
@@ -1610,48 +1617,83 @@
     .cd-label {
       margin-top: 10px;
       font-size: 18px;
-      font-weight: 400;
+      font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #5f250f;
     }
 
     /* ==========================================================================
-       8B. MOBILE GPU SAFETY OVERRIDES (NO TEXT BOOST)
+       8B. MOBILE TYPOGRAPHY READABILITY BOOST
        ========================================================================== */
     @media (max-width: 768px) {
-      .floating-controls {
-        right: 12px;
-        bottom: 12px;
-        gap: 6px;
+      .inv-groom-parents,
+      .inv-bride-parents {
+        font-size: 38px;
+        font-weight: 600;
       }
-      .ctrl-pill {
-        padding: 8px 12px;
-        font-size: 12px;
+      .inv-line {
+        font-size: 32px;
+        font-weight: 600;
       }
-      /* Prevent iOS Safari / WhatsApp in-app browser GPU memory crashes */
-      .hero-temple-group,
-      .hero-sun img,
-      .hero-mountains img,
-      .hero-clouds img,
-      .hero-arch-inner,
-      .entrance-mandala-bg,
-      .mp-stamp-halo,
-      .mp-stamp-seal::after {
-        animation: none !important;
+      .inv-daughter-label {
+        font-size: 30px;
+        font-weight: 600;
       }
-      .blur-word {
-        filter: none !important;
+      .tl-subtext {
+        font-size: 30px;
+        font-weight: 600;
       }
-      .couple-backdrop,
-      .photo-gallery-mask {
-        -webkit-mask-image: none;
-        mask-image: none;
+      .pillar-title {
+        font-size: 46px;
+        font-weight: 600;
       }
-      .ctrl-pill,
-      #invite-gen-modal {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+      .pillar-meta {
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: #3d1405;
+      }
+      .pillar-link {
+        font-size: 18px;
+        font-weight: 600;
+        color: #3d1405;
+      }
+      .message-scroll-text {
+        font-size: 32px;
+        font-weight: 600;
+      }
+      .venue-name {
+        font-size: 26px;
+      }
+      .venue-address {
+        font-size: 21px;
+        font-weight: 600;
+      }
+      .venue-tab-btn {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .ttk-subtext {
+        font-size: 29px;
+        font-weight: 600;
+      }
+      .ttk-item-title {
+        font-size: 34px;
+        font-weight: 600;
+      }
+      .ttk-item-desc {
+        font-size: 21px;
+        font-weight: 600;
+        color: #3d1405;
+      }
+      .countdown-intro {
+        font-size: 35px;
+        font-weight: 600;
+      }
+      .cd-label {
+        font-size: 21px;
+        color: #4a1a08;
       }
     }
 
@@ -1760,7 +1802,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Private Encrypted Invite Link Generator Modal (shown via ?create=Name or ?create=mp2026) */
+    /* Private Encrypted Invite Link Generator Modal (shown only via ?create=mp2026) */
     #invite-gen-modal {
       position: fixed;
       inset: 0;
@@ -1925,27 +1967,27 @@
       <section class="sec-hero" id="sec-hero" aria-label="Wedding Hero and Invitation">
         <!-- Sky Background -->
         <div class="hero-sky" id="plx-hero-sky">
-          <img src="https://framerusercontent.com/images/BYAsD8Youh2KSQp1YWLBPEg8U.webp" decoding="async" alt="Sacred Sky" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="https://framerusercontent.com/images/BYAsD8Youh2KSQp1YWLBPEg8U.webp" alt="Sacred Sky" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
 
-        <!-- Animated Flocking Birds Canvas (half-res backing store for low mobile RAM) -->
+        <!-- Animated Flocking Birds Canvas -->
         <div class="hero-birds">
-          <canvas id="birds-canvas" width="758" height="410" style="width:100%;height:100%;display:block;"></canvas>
+          <canvas id="birds-canvas" width="1515" height="820" style="width:100%;height:100%;display:block;"></canvas>
         </div>
 
         <!-- Rising Sun -->
         <div class="hero-sun" id="plx-hero-sun">
-          <img src="https://framerusercontent.com/images/dh5fZvEiBieci19vHLxfPJc5QAI.webp" decoding="async" alt="Divine Sun" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          <img src="https://framerusercontent.com/images/dh5fZvEiBieci19vHLxfPJc5QAI.webp" alt="Divine Sun" style="width:100%;height:100%;object-fit:contain;display:block;" />
         </div>
 
         <!-- Distant Mountains -->
         <div class="hero-mountains" id="plx-hero-mountains">
-          <img src="https://framerusercontent.com/images/WAxILXJh5vxiTnOtbAVwuxo0PsQ.webp" decoding="async" alt="Mountains" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="https://framerusercontent.com/images/WAxILXJh5vxiTnOtbAVwuxo0PsQ.webp" alt="Mountains" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
 
         <!-- Soft Clouds -->
         <div class="hero-clouds" id="plx-hero-clouds">
-          <img src="https://framerusercontent.com/images/w2VucNwOfPZvxA8ibgdnaWF7T4.webp" decoding="async" alt="Clouds" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="https://framerusercontent.com/images/w2VucNwOfPZvxA8ibgdnaWF7T4.webp" alt="Clouds" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
 
         <!-- Couple Hero Titles -->
@@ -1958,10 +2000,10 @@
         <!-- Ram Mandir Temple, Spire & Waving Saffron Flag -->
         <div class="hero-temple-group">
           <div class="hero-temple">
-            <img src="https://framerusercontent.com/images/lKVzZvE9zjHal1zLmfO4koCjo.webp" decoding="async" alt="Ram Mandir Temple" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <img src="https://framerusercontent.com/images/lKVzZvE9zjHal1zLmfO4koCjo.webp" alt="Ram Mandir Temple" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
           <div class="hero-spire">
-            <img src="https://framerusercontent.com/images/svYNfrgA0JSnowyYTfnNW2qkvHY.webp" decoding="async" alt="Temple Spire" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <img src="https://framerusercontent.com/images/svYNfrgA0JSnowyYTfnNW2qkvHY.webp" alt="Temple Spire" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
           <div class="hero-flag">
             <canvas id="flag-canvas" width="240" height="160" style="width:100%;height:100%;display:block;"></canvas>
@@ -1971,13 +2013,13 @@
         <!-- Courtyard Invitation Details -->
         <div class="invitation-details">
           <div class="inv-ganpati-name scroll-rise-x" data-reveal>
-            <img src="https://framerusercontent.com/images/4cA2HUMDhUokZACwYXNtj8gs8Os.webp" loading="lazy" decoding="async" alt="Shri Ganeshay Namah" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <img src="https://framerusercontent.com/images/4cA2HUMDhUokZACwYXNtj8gs8Os.webp" alt="Shri Ganeshay Namah" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
           <div class="inv-ganpati-icon scroll-rise-x" data-reveal style="transition-delay:0.08s;">
-            <img src="https://framerusercontent.com/images/qTQEkBOwp9swndaRzxYt0TOx8U.webp" loading="lazy" decoding="async" alt="Lord Ganesha" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <img src="https://framerusercontent.com/images/qTQEkBOwp9swndaRzxYt0TOx8U.webp" alt="Lord Ganesha" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
           <div class="inv-shri-line scroll-rise-x" data-reveal style="transition-delay:0.16s;">
-            <img src="https://framerusercontent.com/images/DRFRG6BredDwQiJY7bR0l7zYMs.webp" loading="lazy" decoding="async" alt="Vakratunda Mahakaya" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <img src="https://framerusercontent.com/images/DRFRG6BredDwQiJY7bR0l7zYMs.webp" alt="Vakratunda Mahakaya" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
           <div class="inv-groom-parents scroll-rise-x" data-reveal style="transition-delay:0.22s;">
             Shri. Gadde Satyanarayana &amp; Smt. VijayaNirmala
@@ -2028,12 +2070,12 @@
       <section class="sec-timeline" id="sec-timeline" aria-label="Wedding Celebration Timeline">
         <!-- Lush Garden Depth Backdrop (BEHIND Peacock Bridge) -->
         <div class="tl-pillar-bg" id="plx-s2-pillar">
-          <img src="https://framerusercontent.com/images/VSWKtKY9anp40BO4QazdQK473tQ.webp" loading="lazy" decoding="async" alt="Garden Foliage Backdrop" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="https://framerusercontent.com/images/VSWKtKY9anp40BO4QazdQK473tQ.webp" alt="Garden Foliage Backdrop" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
 
         <!-- Peacock Bridge, Domes, Planters & Sandstone Courtyard (IN FRONT) -->
         <div class="tl-peacock-bg" id="plx-s2-peacock">
-          <img src="https://framerusercontent.com/images/IxbRblgZX2YiN0xuANY2jX4Excg.webp" loading="lazy" decoding="async" alt="Peacock Bridge Courtyard" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          <img src="https://framerusercontent.com/images/IxbRblgZX2YiN0xuANY2jX4Excg.webp" alt="Peacock Bridge Courtyard" style="width:100%;height:100%;object-fit:contain;display:block;" />
         </div>
 
         <!-- Heading & Subtext on Open Sandstone Floor -->
@@ -2050,23 +2092,23 @@
         <!-- 2 Symmetrical Pillars (Lunch & Marriage) + 6 Rotating Ornaments -->
         <div class="tl-pillars-container" data-reveal>
           <div class="floral-ornament" style="top:14px;left:240px;transition-delay:80ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="1" alt="" />
           </div>
           <div class="floral-ornament" style="top:14px;left:689px;transition-delay:180ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="-1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="-1" alt="" />
           </div>
           <div class="floral-ornament" style="top:14px;left:1138px;transition-delay:280ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="1" alt="" />
           </div>
 
           <div class="floral-ornament" style="bottom:14px;left:240px;transition-delay:130ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="-1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="-1" alt="" />
           </div>
           <div class="floral-ornament" style="bottom:14px;left:689px;transition-delay:230ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="1" alt="" />
           </div>
           <div class="floral-ornament" style="bottom:14px;left:1138px;transition-delay:330ms;">
-            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" loading="lazy" decoding="async" data-ornament-dir="-1" alt="" />
+            <img src="https://framerusercontent.com/images/E3n3YL5RKanyoBxca5PLxMtx3rk.webp" data-ornament-dir="-1" alt="" />
           </div>
 
           <div class="tl-pillars-row" id="pillars-row"></div>
@@ -2078,15 +2120,15 @@
            ==================================================================== -->
       <section class="sec-couple" id="sec-couple" aria-label="Meet the Bride and Groom">
         <div class="couple-backdrop">
-          <img src="https://framerusercontent.com/images/q34vGrlWel2dWqX5zDNWJQDl9k.webp" loading="lazy" decoding="async" alt="Floral Mandap Backdrop" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" />
+          <img src="https://framerusercontent.com/images/q34vGrlWel2dWqX5zDNWJQDl9k.webp" alt="Floral Mandap Backdrop" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" />
         </div>
 
         <!-- Counter-Rotating Mandalas -->
         <div class="mandala-wrap mandala-left">
-          <img id="mandala-left-img" src="https://framerusercontent.com/images/UmHP4DGOVhAoz2Wx4tcMvgZoBc.webp" loading="lazy" decoding="async" alt="" />
+          <img id="mandala-left-img" src="https://framerusercontent.com/images/UmHP4DGOVhAoz2Wx4tcMvgZoBc.webp" alt="" />
         </div>
         <div class="mandala-wrap mandala-right">
-          <img id="mandala-right-img" src="https://framerusercontent.com/images/UmHP4DGOVhAoz2Wx4tcMvgZoBc.webp" loading="lazy" decoding="async" alt="" />
+          <img id="mandala-right-img" src="https://framerusercontent.com/images/UmHP4DGOVhAoz2Wx4tcMvgZoBc.webp" alt="" />
         </div>
 
         <!-- Heading on Open Cream Floor Below Mandap -->
@@ -2100,7 +2142,7 @@
 
         <!-- Ornate Message Card Frame -->
         <div class="message-card-frame scroll-pop-x" id="message-card-frame" data-reveal>
-          <img src="https://framerusercontent.com/images/bV5rTKtXbSKvnQpg3vwzhWFRfzs.webp" loading="lazy" decoding="async" alt="Message Frame" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          <img src="https://framerusercontent.com/images/bV5rTKtXbSKvnQpg3vwzhWFRfzs.webp" alt="Message Frame" style="width:100%;height:100%;object-fit:contain;display:block;" />
           <div class="message-scroll-text" id="message-scroll-text"></div>
         </div>
 
@@ -2125,8 +2167,6 @@
           <img
             id="plx-s4-banner-img"
             src="https://raw.githubusercontent.com/manojgadde/Wedding/main/1G5A0424.jpg"
-            loading="lazy"
-            decoding="async"
             referrerpolicy="no-referrer"
             alt="Manoj and Pranaya"
             style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"
@@ -2141,7 +2181,7 @@
 
         <!-- Scalloped Gold & Cream Architectural Frame -->
         <div class="loc-main-bg">
-          <img src="https://framerusercontent.com/images/HRENeallVVOHG1sTSUCePuUH4.webp" loading="lazy" decoding="async" alt="Ornate Frame" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" />
+          <img src="https://framerusercontent.com/images/HRENeallVVOHG1sTSUCePuUH4.webp" alt="Ornate Frame" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" />
         </div>
 
         <!-- Looking Forward Heading -->
@@ -2153,7 +2193,7 @@
             <div class="map-box">
               <iframe
                 id="wedding-leaflet-map"
-                data-src="https://maps.google.com/maps?q=Gadde+Manoj,+Yerraboinapalli,+Kalluru+Mandal,+Telangana+507209&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                src="https://maps.google.com/maps?q=Gadde+Manoj,+Yerraboinapalli,+Kalluru+Mandal,+Telangana+507209&t=&z=15&ie=UTF8&iwloc=B&output=embed"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen
@@ -2194,7 +2234,7 @@
         <!-- Things to Know Section (3 Columns: Hashtag, Weather, Parking) -->
         <div class="things-to-know">
           <div class="ttk-ornament-top scroll-rise-x" data-reveal>
-            <img src="https://framerusercontent.com/images/DIljN6CZ5Ok94fYAeNVQ4nSQOEo.webp" loading="lazy" decoding="async" alt="Ornament Top" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="https://framerusercontent.com/images/DIljN6CZ5Ok94fYAeNVQ4nSQOEo.webp" alt="Ornament Top" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
 
           <div class="ttk-heading scroll-rise-x" data-reveal>Things to know</div>
@@ -2204,7 +2244,7 @@
 
           <div class="ttk-icons-row" data-reveal>
             <div class="ttk-item" style="transition-delay:0ms;">
-              <img src="https://framerusercontent.com/images/EUPxZZrFKaWt9CBkczGVfDOj1c.webp" loading="lazy" decoding="async" alt="Hashtag" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
+              <img src="https://framerusercontent.com/images/EUPxZZrFKaWt9CBkczGVfDOj1c.webp" alt="Hashtag" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
               <div class="ttk-item-title">Hashtag</div>
               <div class="ttk-item-desc">While posting photos on social media please use the hashtag - #ManojWedsPranaya</div>
             </div>
@@ -2212,7 +2252,7 @@
             <div class="ttk-divider"></div>
 
             <div class="ttk-item" style="transition-delay:120ms;">
-              <img src="https://framerusercontent.com/images/KrRp2Koc5I3NO7nOduBFAoCVlQ.webp" loading="lazy" decoding="async" alt="Weather" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
+              <img src="https://framerusercontent.com/images/KrRp2Koc5I3NO7nOduBFAoCVlQ.webp" alt="Weather" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
               <div class="ttk-item-title">Weather</div>
               <div class="ttk-item-desc">It will be pleasant with temperatures between 17 to 29 degrees at the venue</div>
             </div>
@@ -2220,20 +2260,20 @@
             <div class="ttk-divider"></div>
 
             <div class="ttk-item" style="transition-delay:240ms;">
-              <img src="https://framerusercontent.com/images/5uWzJVw11PDVfozRAkpivVBUPw.webp" loading="lazy" decoding="async" alt="Parking" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
+              <img src="https://framerusercontent.com/images/5uWzJVw11PDVfozRAkpivVBUPw.webp" alt="Parking" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
               <div class="ttk-item-title">Parking</div>
               <div class="ttk-item-desc">Valet parking for all our guests will be available at the venue</div>
             </div>
           </div>
 
           <div class="ttk-ornament-bottom scroll-ornament-bottom" data-reveal>
-            <img src="https://framerusercontent.com/images/DIljN6CZ5Ok94fYAeNVQ4nSQOEo.webp" loading="lazy" decoding="async" alt="Ornament Bottom" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="https://framerusercontent.com/images/DIljN6CZ5Ok94fYAeNVQ4nSQOEo.webp" alt="Ornament Bottom" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
         </div>
 
         <!-- Countdown & Royal Elephant Lotus Pond Footer -->
         <div class="countdown-backdrop">
-          <img src="https://framerusercontent.com/images/ECYGxlUfN1A1OmbaiTl8iogMeVk.webp" loading="lazy" decoding="async" alt="Royal Elephant Lotus Pond" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="https://framerusercontent.com/images/ECYGxlUfN1A1OmbaiTl8iogMeVk.webp" alt="Royal Elephant Lotus Pond" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
 
         <div class="countdown-block">
@@ -2244,7 +2284,7 @@
             <p>one of the happiest days of our lives</p>
           </div>
           <div class="countdown-divider scroll-rise-x" data-reveal style="transition-delay:0.24s;">
-            <img src="https://framerusercontent.com/images/fh6rhHrxI1397e5fR1HuT0QU.webp" loading="lazy" decoding="async" alt="Countdown Divider" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="https://framerusercontent.com/images/fh6rhHrxI1397e5fR1HuT0QU.webp" alt="Countdown Divider" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
 
           <div class="countdown-timer-wrap scroll-pop-x" data-reveal style="transition-delay:0.32s;">
@@ -2305,7 +2345,7 @@
   <!-- Toast Notification -->
   <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- Private Encrypted Invite Link Generator Modal (open with ?create=Name or ?create=mp2026) -->
+  <!-- Private Encrypted Invite Link Generator Modal (open with ?create=mp2026) -->
   <div id="invite-gen-modal" role="dialog" aria-modal="true" aria-label="Encrypted Invite Link Generator">
     <div class="gen-card">
       <div class="gen-header">
@@ -2342,503 +2382,92 @@
       const STAGE_HEIGHT = 12560;
       let currentScale = 1;
       let toastTimer = null;
-      const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const isWebKitSafari =
-        isIOS || (/Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/i.test(ua));
-      const isMobileOrIOS =
-        isIOS ||
-        /Android/i.test(ua) ||
-        (window.innerWidth || 1024) <= 768;
 
-      function isHeroOnScreen() {
-        return (window.scrollY || window.pageYOffset || 0) < 3920 * currentScale;
-      }
-
-      function showToast(msg) {
-        const toast = document.getElementById("toast-banner");
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.add("show");
+      function showToast(message) {
+        const el = document.getElementById("toast-banner");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove("show");
-        }, 2400);
-      }
-
-      function copyTextSilently(text) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          return ok;
-        } catch (err) {
-          return false;
-        }
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
       }
 
       /* ======================================================================
-         2. RESPONSIVE PROPORTIONAL SCALER & SAFARI IFRAME FIX
+         2. PROPORTIONAL VIEWPORT SCALER
          ====================================================================== */
       function updateStageScale() {
         const outer = document.getElementById("stage-outer");
         const canvas = document.getElementById("stage-canvas");
         if (!outer || !canvas) return;
 
-        const docW = document.documentElement.clientWidth || STAGE_WIDTH;
-        const winW = window.innerWidth || docW;
-        const vw = Math.min(docW, winW);
+        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
         currentScale = vw / STAGE_WIDTH;
-
-        const supportsZoom = "zoom" in document.documentElement.style;
-        if (supportsZoom) {
-          canvas.style.transform = "none";
-          canvas.style.zoom = String(currentScale);
-          outer.style.height = "auto";
-        } else {
-          canvas.style.zoom = "";
-          canvas.style.transform = `scale(${currentScale})`;
-          outer.style.height = `${Math.ceil(STAGE_HEIGHT * currentScale)}px`;
-        }
-
-        // Neutralize WebKit/Safari's double-zoom bug on embedded iframes
-        const mapBox = document.querySelector(".map-box");
-        const mapIframe = document.getElementById("wedding-leaflet-map");
-        if (mapBox && mapIframe) {
-          if (supportsZoom && isWebKitSafari && currentScale !== 1) {
-            const boxW = mapBox.offsetWidth || 614;
-            const boxH = mapBox.offsetHeight || 430;
-            mapIframe.style.zoom = String(1 / currentScale);
-            mapIframe.style.width = `${boxW}px`;
-            mapIframe.style.height = `${boxH}px`;
-            mapIframe.style.transform = `scale(${currentScale})`;
-            mapIframe.style.transformOrigin = "0 0";
-          } else {
-            mapIframe.style.zoom = "";
-            mapIframe.style.width = "100%";
-            mapIframe.style.height = "100%";
-            mapIframe.style.transform = "";
-            mapIframe.style.transformOrigin = "";
-          }
-        }
+        canvas.style.transform = `scale(${currentScale})`;
+        outer.style.height = `${Math.ceil(STAGE_HEIGHT * currentScale)}px`;
       }
 
       /* ======================================================================
-         3. TAMPER-PROOF ENCRYPTED GUEST NAME CODEC & ROYAL ENTRANCE
-         ====================================================================== */
-      const INVITE_CIPHER_KEY = "MP_VIVAH_2026_17DEC_ROYAL_INVITE";
-      const LEGACY_CIPHER_KEYS = [
-        INVITE_CIPHER_KEY,
-        "MP2026_ROYAL_INVITE_SECRET",
-        "MP_VIVAH_2026_17DEC_ROYAL_INVITE!",
-        "MANOJ_PRANAYA_2026_17DEC_INVITE",
-        "MANOJ_PRANAYA_WEDDING_2026",
-        "mp2026"
-      ];
-      const CREATOR_SECRET = "mp2026";
-
-      const CRC32_TABLE = (function () {
-        const tbl = new Uint32Array(256);
-        for (let i = 0; i < 256; i++) {
-          let c = i;
-          for (let k = 0; k < 8; k++) {
-            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-          }
-          tbl[i] = c >>> 0;
-        }
-        return tbl;
-      })();
-
-      function crc32Hash(bytes) {
-        let crc = 0xffffffff;
-        for (let i = 0; i < bytes.length; i++) {
-          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-        }
-        return (crc ^ 0xffffffff) >>> 0;
-      }
-
-      function fnv1aHash(bytes) {
-        let h = 0x811c9dc5;
-        for (let i = 0; i < bytes.length; i++) {
-          h ^= bytes[i];
-          h = Math.imul(h, 0x01000193);
-        }
-        return h >>> 0;
-      }
-
-      function matchesAnySignature(expectedSig, candidates) {
-        for (let i = 0; i < candidates.length; i++) {
-          if (fnv1aHash(candidates[i]) === expectedSig || crc32Hash(candidates[i]) === expectedSig) {
-            return true;
-          }
-        }
-        return false;
-      }
-
-      function bytesToBase64Url(bytes) {
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) {
-          bin += String.fromCharCode(bytes[i]);
-        }
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-      }
-
-      function base64UrlToBytes(str) {
-        if (!str) return null;
-        // Support URL-encoded spaces (where '+' turned into ' '), URL-safe Base64, and padding
-        const normalized = String(str).trim().replace(/ /g, "+");
-        if (!/^[A-Za-z0-9\-_+/=]+$/.test(normalized)) return null;
-        try {
-          let b64 = normalized.replace(/-/g, "+").replace(/_/g, "/");
-          while (b64.length % 4 !== 0) b64 += "=";
-          const bin = atob(b64);
-          const out = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) {
-            out[i] = bin.charCodeAt(i);
-          }
-          return out;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function encodeGuestToken(rawName) {
-        const clean = String(rawName || "").trim().slice(0, 80);
-        if (!clean) return "";
-        const encoder = new TextEncoder();
-        const plainBytes = encoder.encode(clean);
-        const keyBytes = encoder.encode(INVITE_CIPHER_KEY);
-
-        const salt0 = (Math.random() * 256) | 0;
-        const salt1 = (Math.random() * 256) | 0;
-
-        // Compute integrity signature over salt + plaintext
-        const sigInput = new Uint8Array(2 + plainBytes.length);
-        sigInput[0] = salt0;
-        sigInput[1] = salt1;
-        sigInput.set(plainBytes, 2);
-        const sig = fnv1aHash(sigInput);
-
-        // Build encrypted payload: [salt0, salt1, sig0..sig3, ...cipherBytes]
-        const packet = new Uint8Array(6 + plainBytes.length);
-        packet[0] = salt0;
-        packet[1] = salt1;
-        packet[2] = (sig >>> 24) & 0xff;
-        packet[3] = (sig >>> 16) & 0xff;
-        packet[4] = (sig >>> 8) & 0xff;
-        packet[5] = sig & 0xff;
-
-        for (let i = 0; i < plainBytes.length; i++) {
-          const mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 31) & 0xff);
-          packet[6 + i] = plainBytes[i] ^ mask;
-        }
-
-        return bytesToBase64Url(packet);
-      }
-
-      function tryDecryptPacket(packet, keyStr, mode) {
-        const encoder = new TextEncoder();
-        const keyBytes = encoder.encode(keyStr);
-        const salt0 = packet[0];
-        const salt1 = packet[1];
-        const expectedSig =
-          (((packet[2] << 24) | (packet[3] << 16) | (packet[4] << 8) | packet[5]) >>> 0);
-
-        const plainLen = packet.length - 6;
-        const plainBytes = new Uint8Array(plainLen);
-
-        for (let i = 0; i < plainLen; i++) {
-          let mask;
-          if (mode === "v2") {
-            mask = keyBytes[(i + salt0 + salt1) % keyBytes.length] ^ ((salt0 + salt1 + i * 17) & 0xff);
-          } else if (mode === "v3") {
-            mask = keyBytes[i % keyBytes.length] ^ salt0 ^ ((salt1 + i) & 0xff);
-          } else if (mode === "v4") {
-            mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 13) & 0xff);
-          } else {
-            mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 31) & 0xff);
-          }
-          plainBytes[i] = packet[6 + i] ^ mask;
-        }
-
-        const keyBytesForSig = encoder.encode(keyStr);
-
-        // Check signature over [salt0, salt1, ...plainBytes]
-        const sigInputA = new Uint8Array(2 + plainLen);
-        sigInputA[0] = salt0;
-        sigInputA[1] = salt1;
-        sigInputA.set(plainBytes, 2);
-
-        // Check signature over [salt0, salt1, ...cipherBytes]
-        const sigInputB = new Uint8Array(2 + plainLen);
-        sigInputB[0] = salt0;
-        sigInputB[1] = salt1;
-        sigInputB.set(packet.subarray(6), 2);
-
-        // Check signature over [...keyBytes, salt0, salt1, ...plainBytes]
-        const sigInputC = new Uint8Array(keyBytesForSig.length + 2 + plainLen);
-        sigInputC.set(keyBytesForSig, 0);
-        sigInputC[keyBytesForSig.length] = salt0;
-        sigInputC[keyBytesForSig.length + 1] = salt1;
-        sigInputC.set(plainBytes, keyBytesForSig.length + 2);
-
-        if (!matchesAnySignature(expectedSig, [sigInputA, sigInputB, sigInputC, plainBytes])) {
-          return "";
-        }
-
-        try {
-          return new TextDecoder("utf-8", { fatal: true }).decode(plainBytes).trim();
-        } catch (err) {
-          return "";
-        }
-      }
-
-      function decodeGuestToken(token) {
-        const packet = base64UrlToBytes(token);
-        if (!packet || packet.length < 7 || packet.length > 320) return "";
-
-        const modes = ["v1", "v2", "v3", "v4"];
-        for (let k = 0; k < LEGACY_CIPHER_KEYS.length; k++) {
-          for (let m = 0; m < modes.length; m++) {
-            const decoded = tryDecryptPacket(packet, LEGACY_CIPHER_KEYS[k], modes[m]);
-            if (decoded && !/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(decoded)) {
-              return decoded;
-            }
-          }
-        }
-        return "";
-      }
-
-      function extractTokenFromUrl() {
-        const sources = [window.location.search || "", window.location.hash || ""];
-        for (let s = 0; s < sources.length; s++) {
-          const raw = sources[s].replace(/^[?#]+/, "");
-          if (!raw) continue;
-          const parts = raw.split("&");
-          for (let p = 0; p < parts.length; p++) {
-            const eqIdx = parts[p].indexOf("=");
-            if (eqIdx === -1) continue;
-            const k = parts[p].slice(0, eqIdx).trim();
-            if (k === "i" || k === "invite" || k === "g") {
-              const v = parts[p].slice(eqIdx + 1);
-              try {
-                return decodeURIComponent(v);
-              } catch (err) {
-                return v;
-              }
-            }
-          }
-        }
-        return "";
-      }
-
-      function resolveEncryptedGuestName() {
-        try {
-          const token = extractTokenFromUrl();
-          if (token) {
-            const guest = decodeGuestToken(token);
-            if (guest) return guest;
-          }
-        } catch (err) {
-          // Ignore malformed URLs
-        }
-        return "";
-      }
-
-      function initRoyalEntrance(onOpenCallback) {
-        const overlay = document.getElementById("royal-entrance-overlay");
-        const guestEl = document.getElementById("invite-guest-name");
-        const stampBtn = document.getElementById("mp-stamp-trigger");
-        const openBtn = document.getElementById("tap-to-open-btn");
-
-        if (guestEl) {
-          const guestName = resolveEncryptedGuestName();
-          if (guestName) {
-            guestEl.textContent = guestName;
-          }
-        }
-
-        if (!overlay) {
-          document.body.classList.remove("entrance-locked");
-          return;
-        }
-
-        let opened = false;
-        function openInvitation() {
-          if (opened) return;
-          opened = true;
-          overlay.classList.add("is-opening");
-          document.body.classList.remove("entrance-locked");
-          if (typeof onOpenCallback === "function") {
-            onOpenCallback();
-          }
-          setTimeout(() => {
-            overlay.style.display = "none";
-          }, 1450);
-        }
-
-        if (stampBtn) stampBtn.addEventListener("click", openInvitation);
-        if (openBtn) openBtn.addEventListener("click", openInvitation);
-      }
-
-      function initInviteGeneratorModal() {
-        const modal = document.getElementById("invite-gen-modal");
-        const closeBtn = document.getElementById("gen-close-btn");
-        const input = document.getElementById("gen-guest-input");
-        const output = document.getElementById("gen-link-output");
-        const copyLinkBtn = document.getElementById("gen-copy-link-btn");
-        const copyWaBtn = document.getElementById("gen-copy-wa-btn");
-        const previewBtn = document.getElementById("gen-preview-btn");
-
-        if (!modal || !input || !output) return;
-
-        let generatedUrl = "";
-
-        function updateGeneratedLink() {
-          const raw = input.value.trim();
-          if (!raw) {
-            generatedUrl = "";
-            output.textContent = "Type a name above to generate the link...";
-            return;
-          }
-          const token = encodeGuestToken(raw);
-          const baseUrl = window.location.origin + window.location.pathname;
-          generatedUrl = `${baseUrl}?i=${token}`;
-          output.textContent = generatedUrl;
-        }
-
-        input.addEventListener("input", updateGeneratedLink);
-
-        if (closeBtn) {
-          closeBtn.addEventListener("click", () => {
-            modal.classList.remove("is-open");
-          });
-        }
-
-        if (copyLinkBtn) {
-          copyLinkBtn.addEventListener("click", () => {
-            if (!generatedUrl) {
-              showToast("Please enter a guest name first");
-              return;
-            }
-            if (copyTextSilently(generatedUrl)) {
-              showToast("Encrypted invite link copied! ✨");
-            }
-          });
-        }
-
-        if (copyWaBtn) {
-          copyWaBtn.addEventListener("click", () => {
-            if (!generatedUrl) {
-              showToast("Please enter a guest name first");
-              return;
-            }
-            const guestName = input.value.trim();
-            const waText =
-              `🪷 *Wedding Invitation — Manoj weds Pranaya* 🪷\n\n` +
-              `Special Invite to *${guestName}*\n\n` +
-              `With the blessings of our parents, we cordially invite you to grace our wedding celebrations on *Thursday, 17th December 2026*.\n\n` +
-              `Tap below to open your personal invitation:\n${generatedUrl}`;
-            if (copyTextSilently(waText)) {
-              showToast("WhatsApp invitation copied! 📲");
-            }
-          });
-        }
-
-        if (previewBtn) {
-          previewBtn.addEventListener("click", () => {
-            if (!generatedUrl) {
-              showToast("Please enter a guest name first");
-              return;
-            }
-            window.location.href = generatedUrl;
-          });
-        }
-
-        // Check if URL has ?create=...
-        try {
-          const params = new URLSearchParams(window.location.search || "");
-          if (params.has("create")) {
-            const val = (params.get("create") || "").trim();
-            modal.classList.add("is-open");
-            if (val && val.toLowerCase() !== CREATOR_SECRET) {
-              input.value = val.replace(/[_+]+/g, " ");
-              updateGeneratedLink();
-            }
-          }
-        } catch (err) {
-          // Ignore URL errors
-        }
-      }
-
-      /* ======================================================================
-         4. AMBIENT FLOCKING BIRDS CANVAS (DESKTOP ONLY)
+         3. FLOCKING BIRDS CANVAS ANIMATION
          ====================================================================== */
       function initFlockingBirds() {
         const canvas = document.getElementById("birds-canvas");
         if (!canvas) return;
-        if (isMobileOrIOS) {
-          canvas.style.display = "none";
-          return;
-        }
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
         const W = canvas.width;
         const H = canvas.height;
         const birds = [];
-        for (let i = 0; i < 16; i++) {
+        const BIRD_COUNT = 22;
+
+        for (let i = 0; i < BIRD_COUNT; i++) {
           birds.push({
             x: Math.random() * W,
-            y: 45 + Math.random() * 230,
-            vx: 0.45 + Math.random() * 0.65,
-            vy: (Math.random() - 0.5) * 0.14,
-            size: 5 + Math.random() * 5,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.08 + Math.random() * 0.05
+            y: 80 + Math.random() * 440,
+            vx: 0.55 + Math.random() * 0.95,
+            vy: (Math.random() - 0.5) * 0.25,
+            size: 5 + Math.random() * 5.5,
+            wingPhase: Math.random() * Math.PI * 2,
+            wingSpeed: 0.08 + Math.random() * 0.06,
+            alpha: 0.35 + Math.random() * 0.45
           });
         }
 
         function drawBirds() {
-          if (!document.hidden && isHeroOnScreen()) {
-            ctx.clearRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(138, 69, 32, 0.52)";
-            ctx.lineWidth = 1.4;
-            ctx.lineCap = "round";
+          ctx.clearRect(0, 0, W, H);
+          for (let i = 0; i < birds.length; i++) {
+            const b = birds[i];
+            b.x += b.vx;
+            b.y += b.vy + Math.sin(b.wingPhase * 0.5) * 0.14;
+            b.wingPhase += b.wingSpeed;
 
-            for (let i = 0; i < birds.length; i++) {
-              const b = birds[i];
-              b.x += b.vx;
-              b.y += b.vy + Math.sin(b.phase * 0.35) * 0.12;
-              b.phase += b.speed;
-
-              if (b.x > W + 30) {
-                b.x = -30;
-                b.y = 45 + Math.random() * 230;
-              }
-
-              const wingY = Math.sin(b.phase) * b.size * 0.68;
-              ctx.beginPath();
-              ctx.moveTo(b.x - b.size, b.y - wingY);
-              ctx.quadraticCurveTo(b.x - b.size * 0.4, b.y - b.size * 0.35, b.x, b.y);
-              ctx.quadraticCurveTo(b.x + b.size * 0.4, b.y - b.size * 0.35, b.x + b.size, b.y - wingY);
-              ctx.stroke();
+            if (b.x > W + 40) {
+              b.x = -40;
+              b.y = 70 + Math.random() * 460;
             }
+            if (b.y < 40) b.vy = Math.abs(b.vy);
+            if (b.y > 560) b.vy = -Math.abs(b.vy);
+
+            const flap = Math.sin(b.wingPhase) * b.size * 0.65;
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.strokeStyle = `rgba(95, 37, 15, ${b.alpha.toFixed(2)})`;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-b.size, flap);
+            ctx.quadraticCurveTo(-b.size * 0.45, -b.size * 0.45 + flap * 0.3, 0, 0);
+            ctx.quadraticCurveTo(b.size * 0.45, -b.size * 0.45 + flap * 0.3, b.size, flap);
+            ctx.stroke();
+            ctx.restore();
           }
           requestAnimationFrame(drawBirds);
         }
-
         requestAnimationFrame(drawBirds);
       }
 
       /* ======================================================================
-         5. WAVING SAFFRON TEMPLE FLAG CANVAS
+         4. WAVING SAFFRON FLAG CANVAS ("जय श्री राम")
          ====================================================================== */
       function initWavingFlag() {
         const canvas = document.getElementById("flag-canvas");
@@ -2848,467 +2477,844 @@
 
         const W = canvas.width;
         const H = canvas.height;
-        const slices = 36;
-        const sw = 150 / slices;
-        let t = 0;
-        let lastFrame = 0;
+        const flagW = 190;
+        const flagH = 112;
+        const startX = 18;
+        const startY = 26;
 
-        function renderFlag(now) {
-          const minInterval = isMobileOrIOS ? 66 : 24;
-          if (!document.hidden && isHeroOnScreen() && now - lastFrame >= minInterval) {
-            lastFrame = now;
-            ctx.clearRect(0, 0, W, H);
+        const tex = document.createElement("canvas");
+        tex.width = flagW;
+        tex.height = flagH;
+        const tctx = tex.getContext("2d");
 
-            // Flagpole
-            ctx.strokeStyle = "#8a4218";
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(22, 18);
-            ctx.lineTo(22, 148);
-            ctx.stroke();
+        const grad = tctx.createLinearGradient(0, 0, flagW, flagH);
+        grad.addColorStop(0, "#ff7b1c");
+        grad.addColorStop(0.55, "#f05a14");
+        grad.addColorStop(1, "#d9430b");
 
-            // Pennant slices
-            for (let i = 0; i < slices; i++) {
-              const p = i / slices;
-              const nextP = (i + 1) / slices;
-              const x0 = 24 + p * 150;
-              const x1 = 24 + nextP * 150;
+        tctx.beginPath();
+        tctx.moveTo(0, 0);
+        tctx.lineTo(flagW, 12);
+        tctx.lineTo(flagW - 26, flagH * 0.5);
+        tctx.lineTo(flagW, flagH - 12);
+        tctx.lineTo(0, flagH);
+        tctx.closePath();
+        tctx.fillStyle = grad;
+        tctx.fill();
 
-              const wave0 = Math.sin(t - p * 4.5) * (9 * p);
-              const wave1 = Math.sin(t - nextP * 4.5) * (9 * nextP);
+        tctx.strokeStyle = "rgba(255, 224, 138, 0.9)";
+        tctx.lineWidth = 3;
+        tctx.stroke();
 
-              const top0 = 24 + p * 22 + wave0;
-              const bot0 = 96 - p * 34 + wave0;
-              const top1 = 24 + nextP * 22 + wave1;
-              const bot1 = 96 - nextP * 34 + wave1;
+        tctx.fillStyle = "#fff5d6";
+        tctx.textAlign = "center";
+        tctx.textBaseline = "middle";
+        tctx.font = "bold 20px serif";
+        tctx.fillText("जय श्री", flagW * 0.43, flagH * 0.37);
+        tctx.font = "bold 30px serif";
+        tctx.fillText("राम", flagW * 0.43, flagH * 0.67);
 
-              const shade = Math.round(115 + Math.cos(t - p * 4.5) * 28);
-              ctx.fillStyle = `rgb(232, ${shade}, 28)`;
-              ctx.beginPath();
-              ctx.moveTo(x0, top0);
-              ctx.lineTo(x1 + 0.6, top1);
-              ctx.lineTo(x1 + 0.6, bot1);
-              ctx.lineTo(x0, bot0);
-              ctx.closePath();
-              ctx.fill();
+        let phase = 0;
+        function renderFlag() {
+          ctx.clearRect(0, 0, W, H);
+          phase += 0.065;
+
+          ctx.fillStyle = "#8a4218";
+          ctx.fillRect(startX - 4, startY - 6, 4, flagH + 30);
+
+          const slices = 48;
+          const sw = flagW / slices;
+          for (let i = 0; i < slices; i++) {
+            const pct = i / slices;
+            const wave = Math.sin(phase - pct * 4.4) * (10 * pct);
+            const shade = Math.cos(phase - pct * 4.4) * 0.14 * pct;
+
+            ctx.drawImage(
+              tex,
+              i * sw, 0, sw + 0.6, flagH,
+              startX + i * sw, startY + wave, sw + 0.8, flagH
+            );
+
+            if (shade > 0) {
+              ctx.fillStyle = `rgba(255, 245, 210, ${shade.toFixed(3)})`;
+              ctx.fillRect(startX + i * sw, startY + wave, sw + 0.8, flagH);
+            } else {
+              ctx.fillStyle = `rgba(60, 15, 0, ${Math.abs(shade).toFixed(3)})`;
+              ctx.fillRect(startX + i * sw, startY + wave, sw + 0.8, flagH);
             }
-
-            t += isMobileOrIOS ? 0.14 : 0.085;
           }
+
           requestAnimationFrame(renderFlag);
         }
-
         requestAnimationFrame(renderFlag);
       }
 
       /* ======================================================================
-         6. WEB AUDIO DIVINE MUSIC & TEMPLE BELL SYNTHESIZER
+         5. AUDIO ENGINE (HOSTED MP3 + AUTOPLAY + BELL CHIMES + FALLBACK SYNTH)
          ====================================================================== */
       let audioCtx = null;
       let isMusicPlaying = false;
+      let userPausedMusic = false;
       let customAudioEl = null;
-      let droneNodes = null;
+      let synthNodes = [];
+      let synthTimer = null;
 
-      function ensureAudioContext() {
+      function ensureAudioCtx() {
         if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
         }
         if (audioCtx && audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
         }
+        return audioCtx;
       }
 
-      function playTempleBellSound(pitchHz) {
-        ensureAudioContext();
-        if (!audioCtx) return;
+      function playBellChime(baseFreq) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
 
-        const now = audioCtx.currentTime;
-        const partials = [1, 2.0, 2.76, 3.84];
-        const gains = [0.16, 0.08, 0.045, 0.025];
+        const now = ctx.currentTime;
+        const partials = [
+          { mult: 1.0, gain: 0.22, decay: 2.8 },
+          { mult: 2.0, gain: 0.10, decay: 1.9 },
+          { mult: 2.756, gain: 0.06, decay: 1.3 },
+          { mult: 5.404, gain: 0.03, decay: 0.8 }
+        ];
 
-        partials.forEach((ratio, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+        partials.forEach((p) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime((pitchHz || 523.25) * ratio, now);
-
+          osc.frequency.setValueAtTime(baseFreq * p.mult, now);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(gains[idx], now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4 - idx * 0.35);
-
+          gain.gain.exponentialRampToValueAtTime(p.gain, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ctx.destination);
           osc.start(now);
-          osc.stop(now + 2.5);
+          osc.stop(now + p.decay + 0.05);
         });
       }
 
-      function startFallbackDrone() {
-        ensureAudioContext();
-        if (!audioCtx || droneNodes) return;
+      function startFallbackSynth() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
 
-        const master = audioCtx.createGain();
-        master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.5);
-        master.connect(audioCtx.destination);
+        const master = ctx.createGain();
+        master.gain.value = 0.12;
+        master.connect(ctx.destination);
+        synthNodes.push(master);
 
-        const freqs = [130.81, 196.0, 261.63];
-        const oscs = freqs.map((f) => {
-          const osc = audioCtx.createOscillator();
+        // Soft G-major tanpura drone
+        [196.0, 293.66].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-          osc.connect(master);
+          osc.frequency.value = freq;
+          g.gain.value = 0.25;
+          osc.connect(g);
+          g.connect(master);
           osc.start();
-          return osc;
+          synthNodes.push(osc, g);
         });
 
-        droneNodes = { master, oscs };
+        // Gentle pentatonic melody
+        const scale = [392.0, 440.0, 493.88, 587.33, 659.25, 783.99];
+        let step = 0;
+        synthTimer = setInterval(() => {
+          if (!isMusicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const freq = scale[step % scale.length];
+          step++;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.28, now + 0.18);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        }, 1200);
       }
 
-      function stopFallbackDrone() {
-        if (!droneNodes) return;
-        try {
-          droneNodes.oscs.forEach((o) => o.stop());
-          droneNodes.master.disconnect();
-        } catch (err) {
-          // Ignore
-        }
-        droneNodes = null;
-      }
-
-      function updateAudioUI() {
+      function updateAudioButtonUI(playing) {
         const btn = document.getElementById("audio-toggle-btn");
+        const label = document.getElementById("audio-btn-label");
         const iconMuted = document.getElementById("audio-icon-muted");
         const eqBars = document.getElementById("audio-eq-bars");
-        const label = document.getElementById("audio-btn-label");
-        const tip = document.getElementById("audio-tooltip");
-
+        const tooltip = document.getElementById("audio-tooltip");
         if (!btn) return;
-        btn.setAttribute("aria-pressed", String(isMusicPlaying));
-        if (isMusicPlaying) {
+
+        if (playing) {
           btn.classList.add("is-playing");
+          btn.setAttribute("aria-pressed", "true");
+          if (label) label.textContent = "Playing";
           if (iconMuted) iconMuted.style.display = "none";
           if (eqBars) eqBars.style.display = "inline-flex";
-          if (label) label.textContent = "Playing";
-          if (tip) tip.classList.add("hidden-tip");
+          if (tooltip) tooltip.classList.add("hidden-tip");
         } else {
           btn.classList.remove("is-playing");
-          if (iconMuted) iconMuted.style.display = "inline";
-          if (eqBars) eqBars.style.display = "none";
+          btn.setAttribute("aria-pressed", "false");
           if (label) label.textContent = "Divine Music";
+          if (iconMuted) iconMuted.style.display = "block";
+          if (eqBars) eqBars.style.display = "none";
         }
       }
 
-      function startDivineMusic() {
+      function startAmbientMusic(isAutoAttempt) {
         if (isMusicPlaying) return;
+
+        if (CUSTOM_AUDIO_URL) {
+          try {
+            if (!customAudioEl) {
+              customAudioEl = new Audio(CUSTOM_AUDIO_URL);
+              customAudioEl.loop = true;
+              customAudioEl.preload = "auto";
+              customAudioEl.volume = 0.7;
+            }
+            const playPromise = customAudioEl.play();
+            if (playPromise && typeof playPromise.then === "function") {
+              playPromise
+                .then(() => {
+                  isMusicPlaying = true;
+                  updateAudioButtonUI(true);
+                })
+                .catch(() => {
+                  isMusicPlaying = false;
+                  updateAudioButtonUI(false);
+                  if (!isAutoAttempt) {
+                    isMusicPlaying = true;
+                    updateAudioButtonUI(true);
+                    startFallbackSynth();
+                  }
+                });
+            } else {
+              isMusicPlaying = true;
+              updateAudioButtonUI(true);
+            }
+            return;
+          } catch (e) {
+            if (isAutoAttempt) return;
+          }
+        }
         isMusicPlaying = true;
-        updateAudioUI();
-
-        if (!customAudioEl && CUSTOM_AUDIO_URL) {
-          customAudioEl = new Audio(CUSTOM_AUDIO_URL);
-          customAudioEl.loop = true;
-          customAudioEl.volume = 0.65;
-          customAudioEl.crossOrigin = "anonymous";
-        }
-
-        if (customAudioEl) {
-          customAudioEl.play().catch(() => {
-            startFallbackDrone();
-          });
-        } else {
-          startFallbackDrone();
-        }
+        updateAudioButtonUI(true);
+        startFallbackSynth();
       }
 
-      function stopDivineMusic() {
+      function stopAmbientMusic() {
         isMusicPlaying = false;
-        updateAudioUI();
+        updateAudioButtonUI(false);
         if (customAudioEl) {
-          customAudioEl.pause();
+          try { customAudioEl.pause(); } catch (e) {}
         }
-        stopFallbackDrone();
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        synthNodes.forEach((n) => {
+          try {
+            if (typeof n.stop === "function") n.stop();
+            n.disconnect();
+          } catch (e) {}
+        });
+        synthNodes = [];
       }
 
       function initAudioWidget() {
         const btn = document.getElementById("audio-toggle-btn");
+        const tooltip = document.getElementById("audio-tooltip");
         if (!btn) return;
+
+        setTimeout(() => {
+          if (tooltip) tooltip.classList.add("hidden-tip");
+        }, 6500);
+
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (tooltip) tooltip.classList.add("hidden-tip");
           if (isMusicPlaying) {
-            stopDivineMusic();
+            userPausedMusic = true;
+            stopAmbientMusic();
           } else {
-            startDivineMusic();
+            userPausedMusic = false;
+            startAmbientMusic(false);
           }
         });
       }
 
       /* ======================================================================
-         7. INTERACTIVE HANGING TEMPLE BELLS
+         5B. PREMIUM ROYAL OPENING & ENCRYPTED URL GUEST NAME PARSER
          ====================================================================== */
+      // Secret key used to encrypt & sign guest names so URLs cannot be forged or edited
+      const INVITE_SECRET = "MP#2026!RamMandir$Kalluru";
+      const GENERATOR_KEY = "mp2026";
+
+      function computeInviteSig(text) {
+        const input = `${INVITE_SECRET}|${text}|MP2026`;
+        let h = 2166136261;
+        for (let i = 0; i < input.length; i++) {
+          h ^= input.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return [
+          (h >>> 24) & 0xff,
+          (h >>> 16) & 0xff,
+          (h >>> 8) & 0xff,
+          h & 0xff
+        ];
+      }
+
+      function xorWithKeystream(bytes) {
+        const out = new Uint8Array(bytes.length);
+        let state = 0x5a;
+        for (let i = 0; i < bytes.length; i++) {
+          const k = INVITE_SECRET.charCodeAt(i % INVITE_SECRET.length);
+          const mask = (k ^ ((i * 31 + 17) & 0xff) ^ state) & 0xff;
+          out[i] = bytes[i] ^ mask;
+          state = (state * 33 + k + i) & 0xff;
+        }
+        return out;
+      }
+
+      function toBase64Url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function fromBase64Url(str) {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function encryptGuestName(plainName) {
+        const clean = (plainName || "").replace(/\s+/g, " ").trim();
+        if (!clean) return "";
+        const utf8 = new TextEncoder().encode(clean);
+        const sig = computeInviteSig(clean);
+        const payload = new Uint8Array(4 + utf8.length);
+        payload.set(sig, 0);
+        payload.set(utf8, 4);
+        return toBase64Url(xorWithKeystream(payload));
+      }
+
+      function decryptGuestName(token) {
+        if (!token || token.length < 6) return "";
+        try {
+          const encrypted = fromBase64Url(token.trim());
+          if (encrypted.length < 5) return "";
+          const payload = xorWithKeystream(encrypted);
+          const sig = payload.slice(0, 4);
+          const nameBytes = payload.slice(4);
+          const decoded = new TextDecoder("utf-8", { fatal: true }).decode(nameBytes).trim();
+          if (!decoded) return "";
+
+          // Verify integrity signature — rejects any tampered or forged token
+          const expected = computeInviteSig(decoded);
+          for (let i = 0; i < 4; i++) {
+            if (sig[i] !== expected[i]) return "";
+          }
+          return decoded;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function extractGuestFromUrl(urlStr) {
+        if (!urlStr) return "";
+        try {
+          const parsed = new URL(urlStr);
+          // Only accept signed encrypted token (?i=<token> or #i=<token>)
+          let token = parsed.searchParams.get("i") || "";
+          if (!token && parsed.hash.startsWith("#i=")) {
+            token = parsed.hash.slice(3).split("&")[0];
+          }
+          if (!token) return "";
+          return decryptGuestName(token);
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function getGuestNameFromUrl() {
+        const candidates = [window.location.href];
+
+        // Try parent URL when embedded on the same domain
+        try {
+          if (window.top && window.top !== window && window.top.location && window.top.location.href) {
+            candidates.push(window.top.location.href);
+          }
+        } catch (e) {
+          // Cross-origin iframe blocks reading parent URL
+        }
+
+        if (document.referrer) {
+          candidates.push(document.referrer);
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const name = extractGuestFromUrl(candidates[i]);
+          if (name) return name;
+        }
+
+        return "Dear Family & Friends";
+      }
+
+      function copyTextFallback(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Copied!");
+        } catch (err) {
+          showToast("Could not copy automatically");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function initInviteGeneratorModal() {
+        const modal = document.getElementById("invite-gen-modal");
+        const input = document.getElementById("gen-guest-input");
+        const output = document.getElementById("gen-link-output");
+        const closeBtn = document.getElementById("gen-close-btn");
+        const copyLinkBtn = document.getElementById("gen-copy-link-btn");
+        const copyWaBtn = document.getElementById("gen-copy-wa-btn");
+        const previewBtn = document.getElementById("gen-preview-btn");
+        const guestNameEl = document.getElementById("invite-guest-name");
+        if (!modal || !input || !output) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const hasCreateParam = params.has("create");
+        const hashCreateMatch = window.location.hash.match(/^#create(?:=(.*))?$/i);
+
+        if (!hasCreateParam && !hashCreateMatch) return;
+
+        modal.classList.add("is-open");
+        const baseUrl = window.location.origin + window.location.pathname;
+        let currentLink = "";
+
+        function updateGeneratedLink() {
+          const name = input.value.replace(/\s+/g, " ").trim();
+          if (!name) {
+            currentLink = "";
+            output.textContent = "Type a name above to generate the link...";
+            return;
+          }
+          const token = encryptGuestName(name);
+          currentLink = `${baseUrl}?i=${token}`;
+          output.textContent = currentLink;
+        }
+
+        // Pre-fill guest name directly when passed via ?create=<Name> (e.g., ?create=Anil or ?create=Anil_Kumar)
+        const rawCreateVal = hasCreateParam
+          ? (params.get("create") || "")
+          : (hashCreateMatch && hashCreateMatch[1] ? decodeURIComponent(hashCreateMatch[1]) : "");
+        const cleanedVal = rawCreateVal.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+
+        if (cleanedVal && cleanedVal.toLowerCase() !== GENERATOR_KEY) {
+          input.value = cleanedVal;
+          updateGeneratedLink();
+        }
+
+        input.addEventListener("input", updateGeneratedLink);
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => modal.classList.remove("is-open"));
+        }
+
+        if (copyLinkBtn) {
+          copyLinkBtn.addEventListener("click", () => {
+            if (!currentLink) {
+              showToast("Please enter a guest name first");
+              return;
+            }
+            copyTextFallback(currentLink, "Encrypted invite link copied!");
+          });
+        }
+
+        if (copyWaBtn) {
+          copyWaBtn.addEventListener("click", () => {
+            const name = input.value.replace(/\s+/g, " ").trim();
+            if (!currentLink || !name) {
+              showToast("Please enter a guest name first");
+              return;
+            }
+            const waText =
+              `Namaste ${name} 🙏\n\n` +
+              `With the blessings of our elders, we warmly invite you to the wedding celebration of Manoj & Pranaya on Thursday, 17th December 2026.\n\n` +
+              `Tap to open your personal invitation:\n${currentLink}`;
+            copyTextFallback(waText, "WhatsApp invite message copied!");
+          });
+        }
+
+        if (previewBtn) {
+          previewBtn.addEventListener("click", () => {
+            const name = input.value.replace(/\s+/g, " ").trim();
+            if (guestNameEl && name) {
+              guestNameEl.textContent = name;
+            }
+            modal.classList.remove("is-open");
+          });
+        }
+      }
+
+      function initRoyalEntrance() {
+        const overlay = document.getElementById("royal-entrance-overlay");
+        const guestNameEl = document.getElementById("invite-guest-name");
+        const openBtn = document.getElementById("tap-to-open-btn");
+        const stampBtn = document.getElementById("mp-stamp-trigger");
+        const hero = document.getElementById("sec-hero");
+
+        const syncGuestName = () => {
+          if (guestNameEl) {
+            guestNameEl.textContent = getGuestNameFromUrl();
+          }
+        };
+        syncGuestName();
+        window.addEventListener("hashchange", syncGuestName);
+
+        if (!overlay) {
+          document.body.classList.remove("entrance-locked");
+          return;
+        }
+
+        let hasOpened = false;
+        const openInvitation = () => {
+          if (hasOpened) return;
+          hasOpened = true;
+
+          // Play welcoming temple bell chime and start wedding music on user gesture
+          playBellChime(523.25);
+          setTimeout(() => playBellChime(659.25), 190);
+          if (!userPausedMusic) {
+            startAmbientMusic(false);
+          }
+
+          // Part the royal curtains and unlock scrolling
+          overlay.classList.add("is-opening");
+          document.body.classList.remove("entrance-locked");
+
+          // Restart hero entrance choreography fresh as doors part
+          if (hero) {
+            hero.classList.add("hero-replaying");
+            void hero.offsetWidth;
+            hero.classList.remove("hero-replaying");
+          }
+
+          // Gentle welcome breeze on hanging bells
+          setTimeout(() => triggerBellIntroBreeze(), 650);
+
+          // Remove overlay from layout after transition finishes
+          setTimeout(() => {
+            overlay.style.display = "none";
+          }, 1450);
+        };
+
+        if (openBtn) openBtn.addEventListener("click", openInvitation);
+        if (stampBtn) stampBtn.addEventListener("click", openInvitation);
+      }
+
+      /* ======================================================================
+         6. INTERACTIVE HANGING TEMPLE BELLS (SPRING PENDULUM PHYSICS)
+         ====================================================================== */
+      const bellStates = [];
+
+      function triggerBellIntroBreeze() {
+        bellStates.forEach((state, idx) => {
+          setTimeout(() => {
+            state.velocity += (idx % 2 === 0 ? 1 : -1) * (1.2 + Math.random() * 0.6);
+          }, idx * 120);
+        });
+      }
+
       function initHangingBells() {
         const bells = document.querySelectorAll(".hanging-bell");
-        bells.forEach((bell, idx) => {
-          const pendulum = bell.querySelector(".bell-pendulum");
-          const pitch = parseFloat(bell.getAttribute("data-pitch") || "523.25");
-          let angle = 0;
-          let velocity = 0;
-          let swinging = false;
+        if (!bells.length) return;
 
-          function exciteBell(impulse) {
-            velocity += impulse;
-            playTempleBellSound(pitch);
-            if (!swinging) {
-              swinging = true;
-              requestAnimationFrame(stepPendulum);
-            }
-          }
+        bells.forEach((bellEl, idx) => {
+          const pendulum = bellEl.querySelector(".bell-pendulum");
+          const pitch = parseFloat(bellEl.getAttribute("data-pitch")) || 523.25;
+          if (!pendulum) return;
 
-          function stepPendulum() {
-            const spring = -0.055 * angle;
-            velocity = (velocity + spring) * 0.945;
-            angle += velocity;
+          const state = {
+            el: pendulum,
+            angle: 0,
+            velocity: 0,
+            stiffness: 0.042 + (idx % 3) * 0.004,
+            damping: 0.968,
+            phase: Math.random() * Math.PI * 2
+          };
+          bellStates.push(state);
 
-            if (pendulum) {
-              pendulum.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-            }
+          const ringBell = (e) => {
+            if (e) e.stopPropagation();
+            state.velocity += (Math.random() > 0.5 ? 1 : -1) * 3.2;
+            playBellChime(pitch);
+          };
 
-            if (Math.abs(angle) > 0.06 || Math.abs(velocity) > 0.06) {
-              requestAnimationFrame(stepPendulum);
-            } else {
-              angle = 0;
-              velocity = 0;
-              swinging = false;
-              if (pendulum) pendulum.style.transform = "rotate(0deg)";
-            }
-          }
-
-          bell.addEventListener("click", (e) => {
-            e.stopPropagation();
-            exciteBell(idx % 2 === 0 ? 1.8 : -1.8);
-          });
-
-          bell.addEventListener("mouseenter", () => {
-            if (!isMobileOrIOS) {
-              exciteBell(idx % 2 === 0 ? 1.1 : -1.1);
+          bellEl.addEventListener("click", ringBell);
+          bellEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              ringBell(e);
             }
           });
         });
+
+        function animateBells() {
+          for (let i = 0; i < bellStates.length; i++) {
+            const b = bellStates[i];
+            b.phase += 0.018;
+            const breeze = Math.sin(b.phase) * 0.035;
+            const accel = -b.stiffness * b.angle + breeze;
+            b.velocity = (b.velocity + accel) * b.damping;
+            b.angle += b.velocity;
+            b.el.style.transform = `rotate(${b.angle.toFixed(2)}deg)`;
+          }
+          requestAnimationFrame(animateBells);
+        }
+        requestAnimationFrame(animateBells);
       }
 
       /* ======================================================================
-         8. REPLAY INTRO BUTTON
+         7. REPLAY INTRO BUTTON
          ====================================================================== */
       function initReplayIntro() {
-        const replayBtn = document.getElementById("replay-intro-btn");
-        const heroSec = document.getElementById("sec-hero");
-        if (!replayBtn || !heroSec) return;
+        const btn = document.getElementById("replay-intro-btn");
+        const hero = document.getElementById("sec-hero");
+        if (!btn || !hero) return;
 
-        replayBtn.addEventListener("click", () => {
+        btn.addEventListener("click", () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
-          heroSec.classList.add("hero-replaying");
-          void heroSec.offsetWidth;
           setTimeout(() => {
-            heroSec.classList.remove("hero-replaying");
-          }, 60);
+            hero.classList.add("hero-replaying");
+            void hero.offsetWidth;
+            hero.classList.remove("hero-replaying");
+            triggerBellIntroBreeze();
+          }, 260);
         });
       }
 
       /* ======================================================================
-         9. WEDDING CELEBRATION TIMELINE PILLARS (LUNCH & MARRIAGE)
+         8. TWO SYMMETRICAL TIMELINE PILLARS (LUNCH & MARRIAGE)
          ====================================================================== */
-      const VENUE_LOCATIONS = [
+      const WEDDING_EVENTS = [
         {
-          badge: "Lunch Venue",
-          title: "Groom's Home — Lunch Venue",
-          address: "Groom's Home, Yerraboinapalli, Kalluru Mandal, Khammam District",
-          embedUrl: "https://maps.google.com/maps?q=Gadde+Manoj,+Yerraboinapalli,+Kalluru+Mandal,+Telangana+507209&t=&z=15&ie=UTF8&iwloc=B&output=embed",
-          gmapsUrl: "https://maps.app.goo.gl/hFx5N8HaHoy6WuRbA"
+          title: "Lunch",
+          day: "Thursday",
+          date: "17th Dec 2026",
+          place: "Yerraboinapalli, Kalluru",
+          time: "11:00 AM Onwards",
+          venueIndex: 0
         },
         {
-          badge: "Marriage Venue",
-          title: "VKR Convention Hall — Marriage Venue",
-          address: "VKR Convention Hall, Kalluru, Khammam District, Telangana",
-          embedUrl: "https://maps.google.com/maps?q=VKR+Convention+Hall,+Kalluru,+Telangana&t=&z=15&ie=UTF8&iwloc=B&output=embed",
-          gmapsUrl: "https://maps.google.com/?q=VKR+Convention+Hall+Kalluru"
+          title: "Marriage",
+          day: "Thursday",
+          date: "17th Dec 2026",
+          place: "VKR Convention Hall, Kalluru",
+          time: "08:07 PM",
+          venueIndex: 1
         }
       ];
-
-      let selectVenueByIndex = null;
 
       function initEventPillars() {
         const row = document.getElementById("pillars-row");
         if (!row) return;
 
-        const events = [
-          {
-            title: "Lunch",
-            date: "Thursday\n17th Dec 2026",
-            venue: "Yerraboinapalli, Kalluru",
-            time: "11:00 AM Onwards",
-            locIdx: 0,
-            delay: "100ms"
-          },
-          {
-            title: "Marriage",
-            date: "Thursday\n17th Dec 2026",
-            venue: "VKR Convention Hall,\nKalluru",
-            time: "08:07 PM",
-            locIdx: 1,
-            delay: "240ms"
-          }
-        ];
+        row.innerHTML = "";
+        WEDDING_EVENTS.forEach((ev, idx) => {
+          const card = document.createElement("div");
+          card.className = "pillar-card";
+          card.style.transitionDelay = `${idx * 140}ms`;
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", `${ev.title} venue details`);
 
-        row.innerHTML = events
-          .map(
-            (ev) => `
-          <div class="pillar-card" data-loc-target="${ev.locIdx}" style="transition-delay:${ev.delay};" role="button" tabindex="0">
-            <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" loading="lazy" decoding="async" alt="${ev.title} Pillar" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          card.innerHTML = `
+            <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" alt="${ev.title} Card" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" />
             <div class="pillar-inner-text">
               <div class="pillar-title">${ev.title}</div>
               <div class="pillar-meta">
-                ${ev.date.replace(/\n/g, "<br />")}<br />
-                ${ev.venue.replace(/\n/g, "<br />")}<br />
-                ${ev.time}
+                <div>${ev.day}</div>
+                <div>${ev.date}</div>
+                <div>${ev.place}</div>
+                <div>${ev.time}</div>
               </div>
               <div class="pillar-link">More details below</div>
             </div>
-          </div>`
-          )
-          .join("");
+          `;
 
-        row.querySelectorAll(".pillar-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            const idx = parseInt(card.getAttribute("data-loc-target") || "0", 10);
-            if (typeof selectVenueByIndex === "function") {
-              selectVenueByIndex(idx);
+          const goToVenue = () => {
+            if (typeof window.__selectWeddingVenue === "function") {
+              window.__selectWeddingVenue(ev.venueIndex);
             }
-            const targetTop = (8680 + 1010) * currentScale;
-            window.scrollTo({ top: targetTop, behavior: "smooth" });
+            const locSec = document.getElementById("sec-location");
+            if (locSec) {
+              const targetTop = (8680 + 960) * currentScale;
+              window.scrollTo({ top: targetTop, behavior: "smooth" });
+            }
+          };
+
+          card.addEventListener("click", goToVenue);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              goToVenue();
+            }
           });
+
+          row.appendChild(card);
         });
       }
 
       /* ======================================================================
-         10. SCROLL-ILLUMINATED INVITATION MESSAGE CARD
+         9. COUPLE MESSAGE SCROLL-ILLUMINATED WORDS
          ====================================================================== */
+      let messageWordEls = [];
+
       function initMessageText() {
         const container = document.getElementById("message-scroll-text");
         if (!container) return;
 
         const message =
-          "Two hearts, two families, and one sacred bond blessed by the Almighty. " +
-          "As we step into a lifetime of love, laughter, and togetherness, " +
-          "your presence and blessings will make our celebration truly complete.";
+          "With the blessings of our elders and the warmth of our loved ones, we are overjoyed to begin this sacred chapter together. Your presence, smiles, and prayers will make our celebration truly unforgettable.";
 
         const words = message.split(" ");
-        container.innerHTML = words
-          .map((w) => `<span class="msg-word">${w}</span>`)
-          .join("");
-      }
-
-      function updateMessageIllumination() {
-        const frame = document.getElementById("message-card-frame");
-        const container = document.getElementById("message-scroll-text");
-        if (!frame || !container) return;
-
-        const rect = frame.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.65)));
-        const spans = container.querySelectorAll(".msg-word");
-        const litCount = Math.floor(progress * spans.length);
-
-        for (let i = 0; i < spans.length; i++) {
-          spans[i].style.color = i <= litCount ? "#4a1a08" : "rgba(74, 26, 8, 0.26)";
-        }
+        container.innerHTML = "";
+        messageWordEls = words.map((word) => {
+          const span = document.createElement("span");
+          span.className = "msg-word";
+          span.textContent = word;
+          container.appendChild(span);
+          return span;
+        });
       }
 
       /* ======================================================================
-         11. CIRCULAR ROTATING & DRAGGABLE PHOTO WHEEL
+         10. CIRCULAR ROTATING & DRAGGABLE PHOTO WHEEL
          ====================================================================== */
       function initPhotoWheel() {
         const wheel = document.getElementById("gallery-wheel");
         const dragArea = document.getElementById("gallery-drag-area");
         if (!wheel || !dragArea) return;
 
-        const photos = [
+        const basePhotos = [
           "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
           "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=400&q=80",
           "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=400&q=80",
           "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=400&q=80",
-          "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80",
-          "https://raw.githubusercontent.com/manojgadde/Wedding/main/1G5A0424.jpg"
+          "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80"
         ];
 
-        const count = 12;
-        const radius = 415;
+        const totalCards = 15;
+        const radius = 420;
         const center = 500;
-        let html = "";
+        wheel.innerHTML = "";
 
-        for (let i = 0; i < count; i++) {
-          const deg = (360 / count) * i;
-          const rad = (deg * Math.PI) / 180;
-          const x = center + Math.sin(rad) * radius - 86;
-          const y = center - Math.cos(rad) * radius - 86;
-          const src = photos[i % photos.length];
+        for (let i = 0; i < totalCards; i++) {
+          const angleDeg = (i / totalCards) * 360;
+          const angleRad = ((angleDeg - 90) * Math.PI) / 180;
+          const x = center + radius * Math.cos(angleRad) - 86;
+          const y = center + radius * Math.sin(angleRad) - 86;
 
-          html += `
-            <div class="wheel-card" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:rotate(${deg.toFixed(1)}deg);">
-              <img src="${src}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Couple Moment ${i + 1}" />
-            </div>`;
+          const card = document.createElement("div");
+          card.className = "wheel-card";
+          card.style.left = `${x.toFixed(1)}px`;
+          card.style.top = `${y.toFixed(1)}px`;
+          card.style.transform = `rotate(${angleDeg.toFixed(1)}deg)`;
+
+          const img = document.createElement("img");
+          img.src = basePhotos[i % basePhotos.length];
+          img.alt = `Couple memory ${i + 1}`;
+          img.loading = "lazy";
+          card.appendChild(img);
+          wheel.appendChild(card);
         }
 
-        wheel.innerHTML = html;
-
-        let rotation = 0;
+        let currentAngle = 0;
+        let velocity = 0.08;
         let isDragging = false;
-        let startX = 0;
-        let startRot = 0;
+        let lastX = 0;
 
-        dragArea.addEventListener("pointerdown", (e) => {
+        const onStart = (clientX) => {
           isDragging = true;
-          startX = e.clientX;
-          startRot = rotation;
-        });
-
-        window.addEventListener("pointermove", (e) => {
+          lastX = clientX;
+          velocity = 0;
+        };
+        const onMove = (clientX) => {
           if (!isDragging) return;
-          const dx = e.clientX - startX;
-          rotation = startRot + dx * 0.22;
-          wheel.style.transform = `rotate(${rotation.toFixed(2)}deg)`;
-        });
-
-        window.addEventListener("pointerup", () => {
+          const dx = clientX - lastX;
+          lastX = clientX;
+          const deltaDeg = dx * 0.14;
+          currentAngle += deltaDeg;
+          velocity = deltaDeg;
+        };
+        const onEnd = () => {
           isDragging = false;
-        });
+        };
 
-        if (!isMobileOrIOS) {
-          function spinWheel() {
-            const rect = dragArea.getBoundingClientRect();
-            const vh = window.innerHeight || 800;
-            if (!document.hidden && !isDragging && rect.bottom > 0 && rect.top < vh) {
-              rotation = (rotation + 0.08) % 360;
-              wheel.style.transform = `rotate(${rotation.toFixed(2)}deg)`;
-            }
-            requestAnimationFrame(spinWheel);
+        dragArea.addEventListener("mousedown", (e) => onStart(e.clientX));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX));
+        window.addEventListener("mouseup", onEnd);
+
+        dragArea.addEventListener("touchstart", (e) => {
+          if (e.touches[0]) onStart(e.touches[0].clientX);
+        }, { passive: true });
+        window.addEventListener("touchmove", (e) => {
+          if (isDragging && e.touches[0]) onMove(e.touches[0].clientX);
+        }, { passive: true });
+        window.addEventListener("touchend", onEnd);
+
+        function spinWheel() {
+          if (!isDragging) {
+            currentAngle += velocity;
+            velocity += (0.065 - velocity) * 0.03;
           }
+          wheel.style.transform = `rotate(${currentAngle.toFixed(2)}deg)`;
           requestAnimationFrame(spinWheel);
         }
+        requestAnimationFrame(spinWheel);
       }
 
       /* ======================================================================
-         12. COUPLE BANNER LOCAL FALLBACK PICKER
+         11. COUPLE BANNER PHOTO FALLBACK HANDLER
          ====================================================================== */
       function initBannerFallback() {
         const img = document.getElementById("plx-s4-banner-img");
-        const fallback = document.getElementById("banner-local-fallback");
+        const fallbackBox = document.getElementById("banner-local-fallback");
         const uploadBtn = document.getElementById("banner-upload-btn");
         const fileInput = document.getElementById("banner-file-input");
+        if (!img) return;
 
-        if (!img || !fallback) return;
-
+        let triedAltUrl = false;
         img.addEventListener("error", () => {
-          fallback.classList.add("visible");
+          if (!triedAltUrl) {
+            triedAltUrl = true;
+            img.src = "https://github.com/manojgadde/Wedding/blob/main/1G5A0424.jpg?raw=true";
+          } else if (fallbackBox) {
+            fallbackBox.classList.add("visible");
+          }
+        });
+
+        img.addEventListener("load", () => {
+          if (fallbackBox) fallbackBox.classList.remove("visible");
         });
 
         if (uploadBtn && fileInput) {
@@ -3316,115 +3322,103 @@
           fileInput.addEventListener("change", (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              img.src = String(reader.result);
-              fallback.classList.remove("visible");
-            };
-            reader.readAsDataURL(file);
+            const objectUrl = URL.createObjectURL(file);
+            img.src = objectUrl;
+            if (fallbackBox) fallbackBox.classList.remove("visible");
           });
         }
       }
 
       /* ======================================================================
-         13. INTERACTIVE LOCATION MAP SWITCHER (LUNCH & MARRIAGE)
+         12. KEYLESS GOOGLE MAPS VENUE SWITCHER (LUNCH & MARRIAGE)
          ====================================================================== */
+      const VENUES = [
+        {
+          badge: "Lunch Venue",
+          title: "Groom's Home — Lunch Venue",
+          address: "Groom's Home, Yerraboinapalli, Kalluru Mandal, Khammam District",
+          gmapsUrl: "https://maps.app.goo.gl/hFx5N8HaHoy6WuRbA",
+          embedUrl: "https://maps.google.com/maps?q=Gadde+Manoj,+Yerraboinapalli,+Kalluru+Mandal,+Telangana+507209&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+        },
+        {
+          badge: "Marriage Venue",
+          title: "VKR Convention Hall — Marriage Venue",
+          address: "VKR Convention Hall, Kalluru, Khammam District, Telangana",
+          gmapsUrl: "https://maps.app.goo.gl/Xo1Yr8B5EcCmWsBG9",
+          embedUrl: "https://maps.google.com/maps?q=VKR+Convention+Hall,+Kalluru,+Telangana&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+        }
+      ];
+
       function initLocationMap() {
         const iframe = document.getElementById("wedding-leaflet-map");
-        const badge = document.getElementById("map-badge-label");
+        const badgeEl = document.getElementById("map-badge-label");
         const titleEl = document.getElementById("venue-title-text");
         const addrEl = document.getElementById("venue-address-text");
         const gmapsLink = document.getElementById("map-gmaps-link");
-        const copyBtn = document.getElementById("btn-copy-address");
         const recenterBtn = document.getElementById("btn-recenter-map");
+        const copyBtn = document.getElementById("btn-copy-address");
         const tabBtns = document.querySelectorAll(".venue-tab-btn");
 
         let activeIdx = 0;
 
-        function loadMapSrc(url) {
-          if (!iframe) return;
-          iframe.src = url;
-          updateStageScale();
-        }
-
-        selectVenueByIndex = function (idx) {
-          const loc = VENUE_LOCATIONS[idx] || VENUE_LOCATIONS[0];
+        function selectVenue(idx) {
+          const v = VENUES[idx] || VENUES[0];
           activeIdx = idx;
 
-          if (badge) badge.textContent = loc.badge;
-          if (titleEl) titleEl.textContent = loc.title;
-          if (addrEl) addrEl.textContent = loc.address;
-          if (gmapsLink) gmapsLink.href = loc.gmapsUrl;
+          if (iframe) iframe.src = v.embedUrl;
+          if (badgeEl) badgeEl.textContent = v.badge;
+          if (titleEl) titleEl.textContent = v.title;
+          if (addrEl) addrEl.textContent = v.address;
+          if (gmapsLink) gmapsLink.href = v.gmapsUrl;
 
           tabBtns.forEach((btn, i) => {
             btn.classList.toggle("active", i === idx);
           });
+        }
 
-          if (iframe) {
-            if (iframe.src) {
-              loadMapSrc(loc.embedUrl);
-            } else {
-              iframe.setAttribute("data-src", loc.embedUrl);
-            }
-          }
-        };
+        window.__selectWeddingVenue = selectVenue;
 
         tabBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
-            const idx = parseInt(btn.getAttribute("data-loc-idx") || "0", 10);
-            selectVenueByIndex(idx);
+            const idx = parseInt(btn.getAttribute("data-loc-idx"), 10) || 0;
+            selectVenue(idx);
           });
         });
 
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => {
-            const loc = VENUE_LOCATIONS[activeIdx] || VENUE_LOCATIONS[0];
-            if (copyTextSilently(`${loc.title} — ${loc.address}`)) {
-              showToast("Venue address copied! 📍");
-            }
-          });
-        }
-
         if (recenterBtn) {
           recenterBtn.addEventListener("click", () => {
-            const loc = VENUE_LOCATIONS[activeIdx] || VENUE_LOCATIONS[0];
-            loadMapSrc(loc.embedUrl);
-            showToast("Map centered on venue");
+            selectVenue(activeIdx);
+            showToast("Map recentered on venue");
           });
         }
 
-        // Lazy-load the Google Maps iframe when approaching Section 4
-        if (iframe) {
-          if ("IntersectionObserver" in window) {
-            const io = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  if (entry.isIntersecting) {
-                    const pendingSrc = iframe.getAttribute("data-src");
-                    if (pendingSrc && !iframe.src) {
-                      loadMapSrc(pendingSrc);
-                    }
-                    io.disconnect();
-                  }
-                });
-              },
-              { rootMargin: "900px 0px" }
-            );
-            io.observe(iframe);
-          } else {
-            const pendingSrc = iframe.getAttribute("data-src");
-            if (pendingSrc) loadMapSrc(pendingSrc);
-          }
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const text = VENUES[activeIdx].address;
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand("copy");
+              showToast("Venue address copied!");
+            } catch (err) {
+              showToast("Could not copy address");
+            }
+            document.body.removeChild(ta);
+          });
         }
       }
 
       /* ======================================================================
-         14. LIVE WEDDING COUNTDOWN (17 DEC 2026 • 08:07 PM IST)
+         13. LIVE ROLLING-DIGIT COUNTDOWN (DEC 17, 2026 AT 8:07 PM IST)
          ====================================================================== */
       function initCountdown() {
         const targetMs = new Date("2026-12-17T20:07:00+05:30").getTime();
 
-        const els = {
+        const slots = {
           d1: document.getElementById("cd-d1"),
           d2: document.getElementById("cd-d2"),
           d3: document.getElementById("cd-d3"),
@@ -3443,7 +3437,7 @@
           setTimeout(() => {
             el.textContent = val;
             el.classList.remove("rolling");
-          }, 120);
+          }, 130);
         }
 
         function tick() {
@@ -3456,27 +3450,27 @@
 
           if (days >= 100) {
             const dStr = String(days).padStart(3, "0");
-            if (els.d3Wrap) els.d3Wrap.style.display = "flex";
-            setDigit(els.d1, dStr[0]);
-            setDigit(els.d2, dStr[1]);
-            setDigit(els.d3, dStr[2]);
+            if (slots.d3Wrap) slots.d3Wrap.style.display = "flex";
+            setDigit(slots.d1, dStr[0]);
+            setDigit(slots.d2, dStr[1]);
+            setDigit(slots.d3, dStr[2]);
           } else {
             const dStr = String(days).padStart(2, "0");
-            if (els.d3Wrap) els.d3Wrap.style.display = "none";
-            setDigit(els.d1, dStr[0]);
-            setDigit(els.d2, dStr[1]);
+            if (slots.d3Wrap) slots.d3Wrap.style.display = "none";
+            setDigit(slots.d1, dStr[0]);
+            setDigit(slots.d2, dStr[1]);
           }
 
           const hStr = String(hours).padStart(2, "0");
           const mStr = String(mins).padStart(2, "0");
           const sStr = String(secs).padStart(2, "0");
 
-          setDigit(els.h1, hStr[0]);
-          setDigit(els.h2, hStr[1]);
-          setDigit(els.m1, mStr[0]);
-          setDigit(els.m2, mStr[1]);
-          setDigit(els.s1, sStr[0]);
-          setDigit(els.s2, sStr[1]);
+          setDigit(slots.h1, hStr[0]);
+          setDigit(slots.h2, hStr[1]);
+          setDigit(slots.m1, mStr[0]);
+          setDigit(slots.m2, mStr[1]);
+          setDigit(slots.s1, sStr[0]);
+          setDigit(slots.s2, sStr[1]);
         }
 
         tick();
@@ -3484,120 +3478,142 @@
       }
 
       /* ======================================================================
-         15. SCROLL REVEALS & UPWARD PARALLAX ENGINE
+         14. SCROLL REVEAL OBSERVER & SMOOTH GPU PARALLAX ENGINE
          ====================================================================== */
       function initScrollReveals() {
         const items = document.querySelectorAll("[data-reveal]");
-        if (!("IntersectionObserver" in window)) {
+        if (!items.length) return;
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+          );
+          items.forEach((el) => observer.observe(el));
+        } else {
           items.forEach((el) => el.classList.add("is-visible"));
-          return;
         }
-
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-
-        items.forEach((el) => io.observe(el));
       }
 
       function initParallaxEngine() {
-        const skyEl = document.getElementById("plx-hero-sky");
-        const sunEl = document.getElementById("plx-hero-sun");
-        const mtnEl = document.getElementById("plx-hero-mountains");
-        const cldEl = document.getElementById("plx-hero-clouds");
-        const ttlEl = document.getElementById("plx-hero-titles");
+        const heroSky = document.getElementById("plx-hero-sky");
+        const heroSun = document.getElementById("plx-hero-sun");
+        const heroMountains = document.getElementById("plx-hero-mountains");
+        const heroClouds = document.getElementById("plx-hero-clouds");
+        const heroTitles = document.getElementById("plx-hero-titles");
+        const heroArch = document.getElementById("plx-hero-arch");
+
         const s2Pillar = document.getElementById("plx-s2-pillar");
         const s2Peacock = document.getElementById("plx-s2-peacock");
-        const mLeft = document.getElementById("mandala-left-img");
-        const mRight = document.getElementById("mandala-right-img");
         const ornaments = document.querySelectorAll("[data-ornament-dir]");
 
-        let ticking = false;
+        const mandalaL = document.getElementById("mandala-left-img");
+        const mandalaR = document.getElementById("mandala-right-img");
+        const s4BannerImg = document.getElementById("plx-s4-banner-img");
 
-        function applyScrollEffects() {
-          ticking = false;
-          const sy = window.scrollY || window.pageYOffset || 0;
-          const stageY = sy / (currentScale || 1);
+        let smoothScroll = window.scrollY || 0;
 
-          updateMessageIllumination();
+        function rafLoop() {
+          const rawScroll = window.scrollY || window.pageYOffset || 0;
+          smoothScroll += (rawScroll - smoothScroll) * 0.14;
 
-          if (isMobileOrIOS) return;
+          const stageScroll = smoothScroll / (currentScale || 1);
 
-          // Hero layers glide smoothly upward as user scrolls down
-          if (stageY < 2600) {
-            if (skyEl) skyEl.style.transform = `translate3d(0, ${(-stageY * 0.08).toFixed(1)}px, 0)`;
-            if (sunEl) sunEl.style.transform = `translate3d(0, ${(-stageY * 0.16).toFixed(1)}px, 0)`;
-            if (mtnEl) mtnEl.style.transform = `translate3d(0, ${(-stageY * 0.14).toFixed(1)}px, 0)`;
-            if (cldEl) cldEl.style.transform = `translate3d(0, ${(-stageY * 0.22).toFixed(1)}px, 0)`;
-            if (ttlEl) ttlEl.style.transform = `translate3d(0, ${(-stageY * 0.28).toFixed(1)}px, 0)`;
+          // 1. Hero Parallax (0 -> 1400 stage px)
+          const hClamped = Math.max(0, Math.min(1400, stageScroll));
+          if (heroSky) heroSky.style.transform = `translate3d(0, ${(hClamped * 0.12).toFixed(1)}px, 0)`;
+          if (heroSun) heroSun.style.transform = `translate3d(0, ${(hClamped * 0.24).toFixed(1)}px, 0)`;
+          if (heroMountains) heroMountains.style.transform = `translate3d(0, ${(hClamped * 0.18).toFixed(1)}px, 0)`;
+          if (heroClouds) heroClouds.style.transform = `translate3d(0, ${(hClamped * 0.08).toFixed(1)}px, 0)`;
+          if (heroTitles) {
+            const tFade = Math.max(0, 1 - hClamped / 680);
+            heroTitles.style.transform = `translate3d(0, ${(hClamped * 0.32).toFixed(1)}px, 0)`;
+            heroTitles.style.opacity = tFade.toFixed(3);
+          }
+          if (heroArch) heroArch.style.transform = `translate3d(0, ${(-hClamped * 0.06).toFixed(1)}px, 0)`;
+
+          // 2. Section 2 Peacock Bridge & Garden Smooth Dual-Layer Parallax
+          const s2Progress = Math.max(0, Math.min(1, (stageScroll - 2500) / 2600));
+          const s2Ease = 0.5 - 0.5 * Math.cos(s2Progress * Math.PI);
+          if (s2Pillar) {
+            const pY = -36 + s2Ease * 72;
+            s2Pillar.style.transform = `translate3d(0, ${pY.toFixed(2)}px, 0)`;
+          }
+          if (s2Peacock) {
+            const bY = -22 + s2Ease * 44;
+            s2Peacock.style.transform = `translate3d(0, ${bY.toFixed(2)}px, 0)`;
           }
 
-          // Section 2 garden & peacock courtyard upward depth
-          if (stageY > 2400 && stageY < 5800) {
-            const rel2 = stageY - 3210;
-            if (s2Pillar) s2Pillar.style.transform = `translate3d(0, ${(-rel2 * 0.09).toFixed(1)}px, 0)`;
-            if (s2Peacock) s2Peacock.style.transform = `translate3d(0, ${(-rel2 * 0.04).toFixed(1)}px, 0)`;
-            ornaments.forEach((orn) => {
-              const dir = parseFloat(orn.getAttribute("data-ornament-dir") || "1");
-              orn.style.transform = `rotate(${(rel2 * 0.08 * dir).toFixed(1)}deg)`;
-            });
+          // 3. Rotating Floral Ornaments
+          const ornAngle = stageScroll * 0.06;
+          for (let i = 0; i < ornaments.length; i++) {
+            const dir = parseFloat(ornaments[i].getAttribute("data-ornament-dir")) || 1;
+            ornaments[i].style.transform = `rotate(${(ornAngle * dir).toFixed(1)}deg)`;
           }
 
-          // Section 3 mandalas gentle counter-rotation
-          if (stageY > 5200 && stageY < 8900) {
-            const rel3 = stageY - 5430;
-            if (mLeft) mLeft.style.transform = `rotate(${(rel3 * 0.04).toFixed(1)}deg)`;
-            if (mRight) mRight.style.transform = `rotate(${(-rel3 * 0.04).toFixed(1)}deg)`;
+          // 4. Counter-Rotating Mandalas
+          const mandAngle = stageScroll * 0.045;
+          if (mandalaL) mandalaL.style.transform = `rotate(${mandAngle.toFixed(1)}deg)`;
+          if (mandalaR) mandalaR.style.transform = `rotate(${(-mandAngle).toFixed(1)}deg)`;
+
+          // 5. Scroll-Illuminated Couple Message Words
+          if (messageWordEls.length) {
+            const msgProg = Math.max(0, Math.min(1, (stageScroll - 6350) / 920));
+            const litCount = Math.floor(msgProg * messageWordEls.length);
+            for (let i = 0; i < messageWordEls.length; i++) {
+              messageWordEls[i].style.color = i <= litCount ? "#4a1a08" : "rgba(74, 26, 8, 0.26)";
+            }
           }
+
+          // 6. Section 4 Couple Photo Banner Subtle Parallax
+          if (s4BannerImg) {
+            const s4Prog = Math.max(0, Math.min(1, (stageScroll - 8000) / 1600));
+            const imgY = -28 + s4Prog * 56;
+            s4BannerImg.style.transform = `translate3d(0, ${imgY.toFixed(1)}px, 0) scale(1.06)`;
+          }
+
+          requestAnimationFrame(rafLoop);
         }
 
-        window.addEventListener(
-          "scroll",
-          () => {
-            if (!ticking) {
-              ticking = true;
-              requestAnimationFrame(applyScrollEffects);
-            }
-          },
-          { passive: true }
-        );
+        requestAnimationFrame(rafLoop);
       }
 
       /* ======================================================================
-         16. BOOT ALL INTERACTIVE MODULES
+         15. INITIALIZE EVERYTHING ON LOAD
          ====================================================================== */
-      updateStageScale();
-      window.addEventListener("resize", updateStageScale, { passive: true });
-      window.addEventListener("orientationchange", () => {
-        setTimeout(updateStageScale, 120);
-      });
+      function bootstrap() {
+        updateStageScale();
+        window.addEventListener("resize", updateStageScale);
 
-      initRoyalEntrance(() => {
-        startDivineMusic();
-        playTempleBellSound(523.25);
-      });
-      initInviteGeneratorModal();
-      initFlockingBirds();
-      initWavingFlag();
-      initAudioWidget();
-      initHangingBells();
-      initReplayIntro();
-      initEventPillars();
-      initMessageText();
-      initPhotoWheel();
-      initBannerFallback();
-      initLocationMap();
-      initCountdown();
-      initScrollReveals();
-      initParallaxEngine();
+        initRoyalEntrance();
+        initInviteGeneratorModal();
+        initFlockingBirds();
+        initWavingFlag();
+        initAudioWidget();
+        initHangingBells();
+        initReplayIntro();
+        initEventPillars();
+        initMessageText();
+        initPhotoWheel();
+        initBannerFallback();
+        initLocationMap();
+        initCountdown();
+        initScrollReveals();
+        initParallaxEngine();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrap);
+      } else {
+        bootstrap();
+      }
     })();
   </script>
 </body>
