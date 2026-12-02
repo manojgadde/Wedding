@@ -74,6 +74,8 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-text-size-adjust: none !important;
+      text-size-adjust: none !important;
     }
 
     html {
@@ -81,6 +83,8 @@
       background-color: #f7e8d4;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: none !important;
+      text-size-adjust: none !important;
     }
 
     body {
@@ -938,22 +942,22 @@
 
     .pillar-inner-text {
       position: absolute;
-      top: 118px;
-      left: 30px;
-      right: 30px;
+      top: 108px;
+      left: 28px;
+      right: 28px;
       bottom: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 18px;
+      gap: 13px;
       text-align: center;
       pointer-events: none;
     }
 
     .pillar-title {
       font-family: "IvyOra Display Medium", Georgia, serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 500;
       line-height: 1.1;
       color: #5f250f;
@@ -961,45 +965,20 @@
 
     .pillar-meta {
       font-family: "Gotham Medium", sans-serif;
-      font-size: 17px;
-      font-weight: 500;
-      line-height: 1.38;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.36;
       color: #4a1a08;
     }
 
     .pillar-link {
       font-family: "Gotham Medium", sans-serif;
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 600;
       color: #7c3515;
       text-decoration: underline;
       text-underline-offset: 4px;
       margin-top: 2px;
-    }
-
-    .pillar-title {
-      font-family: "IvyOra Display Medium", Georgia, serif;
-      font-size: 38px;
-      font-weight: 500;
-      line-height: 1.1;
-      color: #5f250f;
-    }
-
-    .pillar-meta {
-      font-family: "Gotham Medium", sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.42;
-      color: #4a1a08;
-    }
-
-    .pillar-link {
-      font-family: "Gotham Medium", sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      color: #7c3515;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     /* ==========================================================================
@@ -1286,6 +1265,14 @@
       z-index: 1;
     }
 
+    /* Counter-act iOS Safari double-zoom on embedded iframe */
+    #stage-canvas.is-ios-zoom #wedding-leaflet-map {
+      width: calc(100% / var(--stage-scale, 1));
+      height: calc(100% / var(--stage-scale, 1));
+      transform: scale(var(--stage-scale, 1));
+      transform-origin: 0 0;
+    }
+
     .map-pill-top {
       position: absolute;
       top: 14px;
@@ -1425,10 +1412,10 @@
     /* Things to Know Section */
     .things-to-know {
       position: absolute;
-      top: 1665px;
+      top: 1650px;
       left: 0;
       width: 1515px;
-      height: 690px;
+      height: 710px;
       z-index: 6;
     }
 
@@ -1453,23 +1440,23 @@
 
     .ttk-subtext {
       position: absolute;
-      top: 188px;
+      top: 186px;
       left: 50%;
       width: 1120px;
       font-family: "Gotham Medium", sans-serif;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 500;
-      line-height: 1.55;
+      line-height: 1.5;
       text-align: center;
       color: #4a1a08;
     }
 
     .ttk-icons-row {
       position: absolute;
-      top: 300px;
+      top: 316px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1020px;
+      width: 1040px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1505,7 +1492,7 @@
       font-weight: 500;
       line-height: 1.45;
       color: #4a1a08;
-      max-width: 260px;
+      max-width: 265px;
     }
 
     .ttk-divider {
@@ -1518,7 +1505,7 @@
 
     .ttk-ornament-bottom {
       position: absolute;
-      top: 590px;
+      top: 604px;
       left: 50%;
       width: 524px;
       height: 86px;
@@ -1634,82 +1621,50 @@
     }
 
     /* ==========================================================================
-       8B. MOBILE TYPOGRAPHY READABILITY BOOST
+       8B. MOBILE TYPOGRAPHY & GPU SAFETY OVERRIDES
        ========================================================================== */
     @media (max-width: 768px) {
       .inv-groom-parents,
       .inv-bride-parents {
-        font-size: 38px;
         font-weight: 600;
       }
-      .inv-line {
-        font-size: 32px;
+      .inv-line,
+      .inv-daughter-label,
+      .tl-subtext,
+      .message-scroll-text,
+      .venue-address,
+      .ttk-subtext,
+      .ttk-item-desc,
+      .countdown-intro {
         font-weight: 600;
-      }
-      .inv-daughter-label {
-        font-size: 30px;
-        font-weight: 600;
-      }
-      .tl-subtext {
-        font-size: 30px;
-        font-weight: 600;
+        color: #3d1405;
       }
       .pillar-inner-text {
-        top: 112px;
-        left: 26px;
-        right: 26px;
+        top: 108px;
+        left: 28px;
+        right: 28px;
         bottom: auto;
-        gap: 14px;
+        gap: 13px;
       }
       .pillar-title {
-        font-size: 38px;
+        font-size: 36px;
         font-weight: 600;
       }
       .pillar-meta {
-        font-size: 17.5px;
+        font-size: 16.5px;
         font-weight: 600;
-        line-height: 1.38;
+        line-height: 1.36;
         color: #3d1405;
       }
       .pillar-link {
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 600;
         color: #3d1405;
-      }
-      .message-scroll-text {
-        font-size: 32px;
-        font-weight: 600;
-      }
-      .venue-name {
-        font-size: 26px;
-      }
-      .venue-address {
-        font-size: 21px;
-        font-weight: 600;
       }
       .venue-tab-btn {
-        font-size: 19px;
         font-weight: 700;
       }
-      .ttk-subtext {
-        font-size: 29px;
-        font-weight: 600;
-      }
-      .ttk-item-title {
-        font-size: 34px;
-        font-weight: 600;
-      }
-      .ttk-item-desc {
-        font-size: 21px;
-        font-weight: 600;
-        color: #3d1405;
-      }
-      .countdown-intro {
-        font-size: 35px;
-        font-weight: 600;
-      }
       .cd-label {
-        font-size: 21px;
         color: #4a1a08;
       }
       .floating-controls {
@@ -2434,8 +2389,10 @@
       const STAGE_HEIGHT = 12560;
       let currentScale = 1;
       let toastTimer = null;
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
       const isMobileOrIOS =
-        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "") ||
+        isIOS ||
+        /Android/i.test(navigator.userAgent || "") ||
         (window.innerWidth || 1024) <= 768;
 
       function isHeroOnScreen() {
@@ -2465,6 +2422,7 @@
         const winW = window.innerWidth || docW;
         const vw = Math.min(docW, winW);
         currentScale = vw / STAGE_WIDTH;
+        canvas.style.setProperty("--stage-scale", String(currentScale));
 
         // Use native CSS zoom when supported (iOS Safari, Chrome, Edge, modern Firefox)
         // to avoid allocating a massive 1515x12560 GPU compositing layer on mobile.
@@ -2476,9 +2434,11 @@
         if (supportsZoom) {
           canvas.style.transform = "none";
           canvas.style.zoom = String(currentScale);
+          canvas.classList.toggle("is-ios-zoom", isIOS && currentScale < 1);
           outer.style.height = "auto";
         } else {
           canvas.style.zoom = "";
+          canvas.classList.remove("is-ios-zoom");
           canvas.style.transform = `scale(${currentScale})`;
           outer.style.height = `${Math.ceil(STAGE_HEIGHT * currentScale)}px`;
         }
@@ -2721,7 +2681,7 @@
           const freq = scale[step % scale.length];
           step++;
           const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
+          const g = ctx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now);
           g.gain.setValueAtTime(0.0001, now);
