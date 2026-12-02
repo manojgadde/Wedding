@@ -2435,11 +2435,33 @@
       const INVITE_CIPHER_KEY = "MP_VIVAH_2026_17DEC_ROYAL_INVITE";
       const LEGACY_CIPHER_KEYS = [
         INVITE_CIPHER_KEY,
+        "MP2026_ROYAL_INVITE_SECRET",
         "MP_VIVAH_2026_17DEC_ROYAL_INVITE!",
         "MANOJ_PRANAYA_2026_17DEC_INVITE",
-        "MANOJ_PRANAYA_WEDDING_2026"
+        "MANOJ_PRANAYA_WEDDING_2026",
+        "mp2026"
       ];
       const CREATOR_SECRET = "mp2026";
+
+      const CRC32_TABLE = (function () {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32Hash(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
 
       function fnv1aHash(bytes) {
         let h = 0x811c9dc5;
@@ -2448,6 +2470,15 @@
           h = Math.imul(h, 0x01000193);
         }
         return h >>> 0;
+      }
+
+      function matchesAnySignature(expectedSig, candidates) {
+        for (let i = 0; i < candidates.length; i++) {
+          if (fnv1aHash(candidates[i]) === expectedSig || crc32Hash(candidates[i]) === expectedSig) {
+            return true;
+          }
+        }
+        return false;
       }
 
       function bytesToBase64Url(bytes) {
@@ -2528,11 +2559,15 @@
             mask = keyBytes[(i + salt0 + salt1) % keyBytes.length] ^ ((salt0 + salt1 + i * 17) & 0xff);
           } else if (mode === "v3") {
             mask = keyBytes[i % keyBytes.length] ^ salt0 ^ ((salt1 + i) & 0xff);
+          } else if (mode === "v4") {
+            mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 13) & 0xff);
           } else {
             mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 31) & 0xff);
           }
           plainBytes[i] = packet[6 + i] ^ mask;
         }
+
+        const keyBytesForSig = encoder.encode(keyStr);
 
         // Check signature over [salt0, salt1, ...plainBytes]
         const sigInputA = new Uint8Array(2 + plainLen);
@@ -2540,17 +2575,20 @@
         sigInputA[1] = salt1;
         sigInputA.set(plainBytes, 2);
 
-        // Also check signature over [salt0, salt1, ...cipherBytes] or plainBytes alone
+        // Check signature over [salt0, salt1, ...cipherBytes]
         const sigInputB = new Uint8Array(2 + plainLen);
         sigInputB[0] = salt0;
         sigInputB[1] = salt1;
         sigInputB.set(packet.subarray(6), 2);
 
-        if (
-          fnv1aHash(sigInputA) !== expectedSig &&
-          fnv1aHash(sigInputB) !== expectedSig &&
-          fnv1aHash(plainBytes) !== expectedSig
-        ) {
+        // Check signature over [...keyBytes, salt0, salt1, ...plainBytes]
+        const sigInputC = new Uint8Array(keyBytesForSig.length + 2 + plainLen);
+        sigInputC.set(keyBytesForSig, 0);
+        sigInputC[keyBytesForSig.length] = salt0;
+        sigInputC[keyBytesForSig.length + 1] = salt1;
+        sigInputC.set(plainBytes, keyBytesForSig.length + 2);
+
+        if (!matchesAnySignature(expectedSig, [sigInputA, sigInputB, sigInputC, plainBytes])) {
           return "";
         }
 
@@ -2565,7 +2603,7 @@
         const packet = base64UrlToBytes(token);
         if (!packet || packet.length < 7 || packet.length > 320) return "";
 
-        const modes = ["v1", "v2", "v3"];
+        const modes = ["v1", "v2", "v3", "v4"];
         for (let k = 0; k < LEGACY_CIPHER_KEYS.length; k++) {
           for (let m = 0; m < modes.length; m++) {
             const decoded = tryDecryptPacket(packet, LEGACY_CIPHER_KEYS[k], modes[m]);
