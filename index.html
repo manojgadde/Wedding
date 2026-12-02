@@ -130,7 +130,6 @@
       background:
         radial-gradient(circle at 50% 45%, #fff8ed 0%, #f6e4ca 58%, #e9cda6 100%);
       transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
-      will-change: transform;
       z-index: 1;
     }
 
@@ -939,7 +938,7 @@
 
     .pillar-inner-text {
       position: absolute;
-      inset: 120px 30px 76px;
+      inset: 96px 26px 118px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -950,7 +949,7 @@
 
     .pillar-title {
       font-family: "IvyOra Display Medium", Georgia, serif;
-      font-size: 42px;
+      font-size: 38px;
       font-weight: 500;
       line-height: 1.1;
       color: #5f250f;
@@ -958,15 +957,15 @@
 
     .pillar-meta {
       font-family: "Gotham Medium", sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 500;
-      line-height: 1.55;
+      line-height: 1.42;
       color: #4a1a08;
     }
 
     .pillar-link {
       font-family: "Gotham Medium", sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       color: #7c3515;
       text-decoration: underline;
@@ -1160,10 +1159,6 @@
       height: 1010px;
       overflow: hidden;
       z-index: 1;
-    }
-
-    .couple-photo-banner img {
-      will-change: transform;
     }
 
     .banner-local-fallback {
@@ -1629,18 +1624,21 @@
         font-size: 30px;
         font-weight: 600;
       }
+      .pillar-inner-text {
+        inset: 94px 24px 116px;
+      }
       .pillar-title {
-        font-size: 46px;
+        font-size: 40px;
         font-weight: 600;
       }
       .pillar-meta {
-        font-size: 23px;
+        font-size: 19px;
         font-weight: 600;
-        line-height: 1.6;
+        line-height: 1.44;
         color: #3d1405;
       }
       .pillar-link {
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 600;
         color: #3d1405;
       }
@@ -1680,7 +1678,26 @@
         font-size: 21px;
         color: #4a1a08;
       }
+      .floating-controls {
+        right: 12px;
+        bottom: 12px;
+        gap: 6px;
+      }
+      .ctrl-pill {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
       /* Prevent iOS Safari / WhatsApp in-app browser GPU memory crashes */
+      .hero-temple-group,
+      .hero-sun img,
+      .hero-mountains img,
+      .hero-clouds img,
+      .hero-arch-inner,
+      .entrance-mandala-bg,
+      .mp-stamp-halo,
+      .mp-stamp-seal::after {
+        animation: none !important;
+      }
       .blur-word {
         filter: none !important;
       }
@@ -2410,10 +2427,27 @@
         const canvas = document.getElementById("stage-canvas");
         if (!outer || !canvas) return;
 
-        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        const docW = document.documentElement.clientWidth || window.innerWidth || STAGE_WIDTH;
+        const winW = window.innerWidth || docW;
+        const vw = Math.min(docW, winW);
         currentScale = vw / STAGE_WIDTH;
-        canvas.style.transform = `scale(${currentScale})`;
-        outer.style.height = `${Math.ceil(STAGE_HEIGHT * currentScale)}px`;
+
+        // Use native CSS zoom when supported (iOS Safari, Chrome, Edge, modern Firefox)
+        // to avoid allocating a massive 1515x12560 GPU compositing layer on mobile.
+        const supportsZoom =
+          typeof CSS !== "undefined" &&
+          typeof CSS.supports === "function" &&
+          CSS.supports("zoom", "0.5");
+
+        if (supportsZoom) {
+          canvas.style.transform = "none";
+          canvas.style.zoom = String(currentScale);
+          outer.style.height = "auto";
+        } else {
+          canvas.style.zoom = "";
+          canvas.style.transform = `scale(${currentScale})`;
+          outer.style.height = `${Math.ceil(STAGE_HEIGHT * currentScale)}px`;
+        }
       }
 
       /* ======================================================================
@@ -2422,24 +2456,29 @@
       function initFlockingBirds() {
         const canvas = document.getElementById("birds-canvas");
         if (!canvas) return;
+        // Skip birds canvas loop on mobile/iOS to conserve WebView memory
+        if (isMobileOrIOS) {
+          canvas.style.display = "none";
+          return;
+        }
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
         const W = canvas.width;
         const H = canvas.height;
         const birds = [];
-        const BIRD_COUNT = isMobileOrIOS ? 12 : 22;
+        const BIRD_COUNT = 22;
 
         for (let i = 0; i < BIRD_COUNT; i++) {
           birds.push({
             x: Math.random() * W,
-            y: 40 + Math.random() * 220,
-            vx: 0.32 + Math.random() * 0.55,
+            y: 35 + Math.random() * 230,
+            vx: 0.35 + Math.random() * 0.45,
             vy: (Math.random() - 0.5) * 0.14,
-            size: 3 + Math.random() * 3,
+            size: 3.5 + Math.random() * 4.5,
             wingPhase: Math.random() * Math.PI * 2,
-            wingSpeed: 0.08 + Math.random() * 0.06,
-            alpha: 0.35 + Math.random() * 0.45
+            wingSpeed: 0.08 + Math.random() * 0.07,
+            alpha: 0.25 + Math.random() * 0.45
           });
         }
 
@@ -2529,18 +2568,20 @@
         tctx.fillText("राम", flagW * 0.43, flagH * 0.67);
 
         let phase = 0;
+        let frameCount = 0;
         function renderFlag() {
           if (!isHeroOnScreen()) {
             setTimeout(() => requestAnimationFrame(renderFlag), 350);
             return;
           }
+          frameCount++;
+          if (isMobileOrIOS && frameCount % 3 !== 0) {
+            requestAnimationFrame(renderFlag);
+            return;
+          }
           ctx.clearRect(0, 0, W, H);
-          phase += 0.065;
-
-          ctx.fillStyle = "#8a4218";
-          ctx.fillRect(startX - 4, startY - 6, 4, flagH + 30);
-
-          const slices = 48;
+          phase += isMobileOrIOS ? 0.16 : 0.065;
+          const slices = 36;
           const sw = flagW / slices;
           for (let i = 0; i < slices; i++) {
             const pct = i / slices;
@@ -3170,7 +3211,7 @@
           card.setAttribute("aria-label", `${ev.title} venue details`);
 
           card.innerHTML = `
-            <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" alt="${ev.title} Card" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" />
+            <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" loading="lazy" decoding="async" alt="${ev.title} Card" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" />
             <div class="pillar-inner-text">
               <div class="pillar-title">${ev.title}</div>
               <div class="pillar-meta">
@@ -3669,6 +3710,9 @@
       function bootstrap() {
         updateStageScale();
         window.addEventListener("resize", updateStageScale);
+        window.addEventListener("orientationchange", () => {
+          setTimeout(updateStageScale, 120);
+        });
 
         initRoyalEntrance();
         initInviteGeneratorModal();
