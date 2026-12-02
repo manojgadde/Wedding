@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manoj weds Pranaya | Wedding Invitation</title>
-  <meta name="description" content="A beautifully crafted wedding invitation for Manoj &amp; Pranaya 🪷✨" />
+  <meta name="description" content="A beautifully crafted wedding invitation for Manoj &amp; Pranaya. 🪷✨" />
 
   <style>
     /* ==========================================================================
@@ -3526,28 +3526,28 @@
 
           const stageScroll = smoothScroll / (currentScale || 1);
 
-          // 1. Hero Parallax (0 -> 1400 stage px)
+          // 1. Hero Parallax (0 -> 1400 stage px) — rises upward as you scroll down
           const hClamped = Math.max(0, Math.min(1400, stageScroll));
-          if (heroSky) heroSky.style.transform = `translate3d(0, ${(hClamped * 0.12).toFixed(1)}px, 0)`;
-          if (heroSun) heroSun.style.transform = `translate3d(0, ${(hClamped * 0.24).toFixed(1)}px, 0)`;
-          if (heroMountains) heroMountains.style.transform = `translate3d(0, ${(hClamped * 0.18).toFixed(1)}px, 0)`;
-          if (heroClouds) heroClouds.style.transform = `translate3d(0, ${(hClamped * 0.08).toFixed(1)}px, 0)`;
+          if (heroSky) heroSky.style.transform = `translate3d(0, ${(-hClamped * 0.08).toFixed(1)}px, 0)`;
+          if (heroSun) heroSun.style.transform = `translate3d(0, ${(-hClamped * 0.16).toFixed(1)}px, 0)`;
+          if (heroMountains) heroMountains.style.transform = `translate3d(0, ${(-hClamped * 0.12).toFixed(1)}px, 0)`;
+          if (heroClouds) heroClouds.style.transform = `translate3d(0, ${(-hClamped * 0.10).toFixed(1)}px, 0)`;
           if (heroTitles) {
             const tFade = Math.max(0, 1 - hClamped / 680);
-            heroTitles.style.transform = `translate3d(0, ${(hClamped * 0.32).toFixed(1)}px, 0)`;
+            heroTitles.style.transform = `translate3d(0, ${(-hClamped * 0.18).toFixed(1)}px, 0)`;
             heroTitles.style.opacity = tFade.toFixed(3);
           }
           if (heroArch) heroArch.style.transform = `translate3d(0, ${(-hClamped * 0.06).toFixed(1)}px, 0)`;
 
-          // 2. Section 2 Peacock Bridge & Garden Smooth Dual-Layer Parallax
+          // 2. Section 2 Peacock Bridge & Garden Smooth Dual-Layer Parallax (moves upward on scroll)
           const s2Progress = Math.max(0, Math.min(1, (stageScroll - 2500) / 2600));
           const s2Ease = 0.5 - 0.5 * Math.cos(s2Progress * Math.PI);
           if (s2Pillar) {
-            const pY = -36 + s2Ease * 72;
+            const pY = 36 - s2Ease * 72;
             s2Pillar.style.transform = `translate3d(0, ${pY.toFixed(2)}px, 0)`;
           }
           if (s2Peacock) {
-            const bY = -22 + s2Ease * 44;
+            const bY = 22 - s2Ease * 44;
             s2Peacock.style.transform = `translate3d(0, ${bY.toFixed(2)}px, 0)`;
           }
 
