@@ -29,7 +29,7 @@
       src: url("https://framerusercontent.com/assets/SEQP8hnAhgJcZlHjxip9s3uuKg.woff2") format("woff2");
       font-style: normal;
       font-weight: 400;
-      font-display: swap;a
+      font-display: swap;
     }
     @font-face {
       font-family: "IvyOra Display Medium";
@@ -2901,11 +2901,10 @@
         if (!modal || !input || !output) return;
 
         const params = new URLSearchParams(window.location.search);
-        const isCreatorMode =
-          params.get("create") === GENERATOR_KEY ||
-          window.location.hash === `#create=${GENERATOR_KEY}`;
+        const hasCreateParam = params.has("create");
+        const hashCreateMatch = window.location.hash.match(/^#create(?:=(.*))?$/i);
 
-        if (!isCreatorMode) return;
+        if (!hasCreateParam && !hashCreateMatch) return;
 
         modal.classList.add("is-open");
         const baseUrl = window.location.origin + window.location.pathname;
@@ -2921,6 +2920,17 @@
           const token = encryptGuestName(name);
           currentLink = `${baseUrl}?i=${token}`;
           output.textContent = currentLink;
+        }
+
+        // Pre-fill guest name directly when passed via ?create=<Name> (e.g., ?create=Anil or ?create=Anil_Kumar)
+        const rawCreateVal = hasCreateParam
+          ? (params.get("create") || "")
+          : (hashCreateMatch && hashCreateMatch[1] ? decodeURIComponent(hashCreateMatch[1]) : "");
+        const cleanedVal = rawCreateVal.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+
+        if (cleanedVal && cleanedVal.toLowerCase() !== GENERATOR_KEY) {
+          input.value = cleanedVal;
+          updateGeneratedLink();
         }
 
         input.addEventListener("input", updateGeneratedLink);
