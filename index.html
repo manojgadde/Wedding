@@ -29,7 +29,7 @@
       src: url("https://framerusercontent.com/assets/SEQP8hnAhgJcZlHjxip9s3uuKg.woff2") format("woff2");
       font-style: normal;
       font-weight: 400;
-      font-display: swap;
+      font-display: swap;a
     }
     @font-face {
       font-family: "IvyOra Display Medium";
@@ -1801,6 +1801,125 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Private Encrypted Invite Link Generator Modal (shown only via ?create=mp2026) */
+    #invite-gen-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(56, 20, 6, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #invite-gen-modal.is-open {
+      display: flex;
+    }
+    .gen-card {
+      width: 100%;
+      max-width: 480px;
+      background: #fff8ed;
+      border: 2px solid #dda45d;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(45, 16, 4, 0.4);
+      color: #4a1a08;
+      font-family: "Gotham Medium", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .gen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .gen-title {
+      font-family: "IvyOra Display Medium", Georgia, serif;
+      font-size: 26px;
+      color: #5f250f;
+    }
+    .gen-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #dda45d;
+      background: #f7e8d4;
+      color: #5f250f;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .gen-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #7c3515;
+      margin-bottom: 16px;
+    }
+    .gen-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7c3515;
+      margin-bottom: 6px;
+    }
+    .gen-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #dda45d;
+      background: #ffffff;
+      color: #4a1a08;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .gen-input:focus {
+      border-color: #ab5626;
+      box-shadow: 0 0 0 3px rgba(171, 86, 38, 0.16);
+    }
+    .gen-output-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f7e8d4;
+      border: 1px dashed #ab5626;
+      font-size: 13px;
+      word-break: break-all;
+      color: #4a1a08;
+      min-height: 46px;
+      margin-bottom: 16px;
+    }
+    .gen-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .gen-btn {
+      flex: 1 1 130px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #ab5626;
+      background: #ab5626;
+      color: #fff8ed;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .gen-btn:hover {
+      background: #8b4018;
+      transform: translateY(-1px);
+    }
+    .gen-btn-secondary {
+      background: #ffffff;
+      color: #5f250f;
+      border-color: #dda45d;
+    }
+    .gen-btn-secondary:hover {
+      background: #f7e8d4;
+    }
   </style>
 </head>
 <body class="entrance-locked">
@@ -2226,6 +2345,30 @@
   <!-- Toast Notification -->
   <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
 
+  <!-- Private Encrypted Invite Link Generator Modal (open with ?create=mp2026) -->
+  <div id="invite-gen-modal" role="dialog" aria-modal="true" aria-label="Encrypted Invite Link Generator">
+    <div class="gen-card">
+      <div class="gen-header">
+        <div class="gen-title">Encrypted Invite Generator</div>
+        <button type="button" class="gen-close" id="gen-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="gen-desc">
+        Enter a guest or family name below to create a tamper-proof encrypted invite link. If anyone edits the link, it safely resets to "Dear Family &amp; Friends".
+      </div>
+      <label class="gen-label" for="gen-guest-input">Guest / Family Name</label>
+      <input type="text" id="gen-guest-input" class="gen-input" placeholder="e.g., Sri Ramesh Kumar &amp; Family" autocomplete="off" />
+
+      <label class="gen-label">Encrypted Shareable Link</label>
+      <div class="gen-output-box" id="gen-link-output">Type a name above to generate the link...</div>
+
+      <div class="gen-actions">
+        <button type="button" class="gen-btn" id="gen-copy-link-btn">Copy Link</button>
+        <button type="button" class="gen-btn gen-btn-secondary" id="gen-copy-wa-btn">Copy WhatsApp Text</button>
+        <button type="button" class="gen-btn gen-btn-secondary" id="gen-preview-btn">Preview Invite</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -2605,44 +2748,102 @@
       }
 
       /* ======================================================================
-         5B. PREMIUM ROYAL OPENING & URL GUEST NAME PARSER
+         5B. PREMIUM ROYAL OPENING & ENCRYPTED URL GUEST NAME PARSER
          ====================================================================== */
+      // Secret key used to encrypt & sign guest names so URLs cannot be forged or edited
+      const INVITE_SECRET = "MP#2026!RamMandir$Kalluru";
+      const GENERATOR_KEY = "mp2026";
+
+      function computeInviteSig(text) {
+        const input = `${INVITE_SECRET}|${text}|MP2026`;
+        let h = 2166136261;
+        for (let i = 0; i < input.length; i++) {
+          h ^= input.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return [
+          (h >>> 24) & 0xff,
+          (h >>> 16) & 0xff,
+          (h >>> 8) & 0xff,
+          h & 0xff
+        ];
+      }
+
+      function xorWithKeystream(bytes) {
+        const out = new Uint8Array(bytes.length);
+        let state = 0x5a;
+        for (let i = 0; i < bytes.length; i++) {
+          const k = INVITE_SECRET.charCodeAt(i % INVITE_SECRET.length);
+          const mask = (k ^ ((i * 31 + 17) & 0xff) ^ state) & 0xff;
+          out[i] = bytes[i] ^ mask;
+          state = (state * 33 + k + i) & 0xff;
+        }
+        return out;
+      }
+
+      function toBase64Url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function fromBase64Url(str) {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function encryptGuestName(plainName) {
+        const clean = (plainName || "").replace(/\s+/g, " ").trim();
+        if (!clean) return "";
+        const utf8 = new TextEncoder().encode(clean);
+        const sig = computeInviteSig(clean);
+        const payload = new Uint8Array(4 + utf8.length);
+        payload.set(sig, 0);
+        payload.set(utf8, 4);
+        return toBase64Url(xorWithKeystream(payload));
+      }
+
+      function decryptGuestName(token) {
+        if (!token || token.length < 6) return "";
+        try {
+          const encrypted = fromBase64Url(token.trim());
+          if (encrypted.length < 5) return "";
+          const payload = xorWithKeystream(encrypted);
+          const sig = payload.slice(0, 4);
+          const nameBytes = payload.slice(4);
+          const decoded = new TextDecoder("utf-8", { fatal: true }).decode(nameBytes).trim();
+          if (!decoded) return "";
+
+          // Verify integrity signature — rejects any tampered or forged token
+          const expected = computeInviteSig(decoded);
+          for (let i = 0; i < 4; i++) {
+            if (sig[i] !== expected[i]) return "";
+          }
+          return decoded;
+        } catch (e) {
+          return "";
+        }
+      }
+
       function extractGuestFromUrl(urlStr) {
         if (!urlStr) return "";
         try {
           const parsed = new URL(urlStr);
-          let rawName = "";
-
-          // 1. Named query params: ?name=Ramesh, ?to=Ramesh, ?guest=Ramesh, ?invite=Ramesh
-          rawName =
-            parsed.searchParams.get("name") ||
-            parsed.searchParams.get("to") ||
-            parsed.searchParams.get("guest") ||
-            parsed.searchParams.get("invite") ||
-            "";
-
-          // 2. Bare query string at end of URL: ?Ramesh_Kumar or ?Ramesh%20Kumar
-          if (!rawName && parsed.search.length > 1) {
-            const bareQuery = parsed.search.slice(1).split("&")[0];
-            if (bareQuery && !bareQuery.includes("=")) {
-              rawName = bareQuery;
-            }
+          // Only accept signed encrypted token (?i=<token> or #i=<token>)
+          let token = parsed.searchParams.get("i") || "";
+          if (!token && parsed.hash.startsWith("#i=")) {
+            token = parsed.hash.slice(3).split("&")[0];
           }
-
-          // 3. Hash at end of URL: #Ramesh_Kumar or #Ramesh%20Kumar
-          if (!rawName && parsed.hash.length > 1) {
-            const hashVal = parsed.hash.slice(1).replace(/^[?#]+/, "");
-            if (hashVal && !hashVal.startsWith("sec-")) {
-              rawName = hashVal;
-            }
-          }
-
-          if (!rawName) return "";
-
-          return decodeURIComponent(rawName.replace(/\+/g, " "))
-            .replace(/[_-]+/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
+          if (!token) return "";
+          return decryptGuestName(token);
         } catch (e) {
           return "";
         }
@@ -2657,10 +2858,9 @@
             candidates.push(window.top.location.href);
           }
         } catch (e) {
-          // Cross-origin iframe (such as Google Sites embed) blocks reading parent URL
+          // Cross-origin iframe blocks reading parent URL
         }
 
-        // Fallback to document.referrer if available
         if (document.referrer) {
           candidates.push(document.referrer);
         }
@@ -2671,6 +2871,98 @@
         }
 
         return "Dear Family & Friends";
+      }
+
+      function copyTextFallback(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Copied!");
+        } catch (err) {
+          showToast("Could not copy automatically");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function initInviteGeneratorModal() {
+        const modal = document.getElementById("invite-gen-modal");
+        const input = document.getElementById("gen-guest-input");
+        const output = document.getElementById("gen-link-output");
+        const closeBtn = document.getElementById("gen-close-btn");
+        const copyLinkBtn = document.getElementById("gen-copy-link-btn");
+        const copyWaBtn = document.getElementById("gen-copy-wa-btn");
+        const previewBtn = document.getElementById("gen-preview-btn");
+        const guestNameEl = document.getElementById("invite-guest-name");
+        if (!modal || !input || !output) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const isCreatorMode =
+          params.get("create") === GENERATOR_KEY ||
+          window.location.hash === `#create=${GENERATOR_KEY}`;
+
+        if (!isCreatorMode) return;
+
+        modal.classList.add("is-open");
+        const baseUrl = window.location.origin + window.location.pathname;
+        let currentLink = "";
+
+        function updateGeneratedLink() {
+          const name = input.value.replace(/\s+/g, " ").trim();
+          if (!name) {
+            currentLink = "";
+            output.textContent = "Type a name above to generate the link...";
+            return;
+          }
+          const token = encryptGuestName(name);
+          currentLink = `${baseUrl}?i=${token}`;
+          output.textContent = currentLink;
+        }
+
+        input.addEventListener("input", updateGeneratedLink);
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => modal.classList.remove("is-open"));
+        }
+
+        if (copyLinkBtn) {
+          copyLinkBtn.addEventListener("click", () => {
+            if (!currentLink) {
+              showToast("Please enter a guest name first");
+              return;
+            }
+            copyTextFallback(currentLink, "Encrypted invite link copied!");
+          });
+        }
+
+        if (copyWaBtn) {
+          copyWaBtn.addEventListener("click", () => {
+            const name = input.value.replace(/\s+/g, " ").trim();
+            if (!currentLink || !name) {
+              showToast("Please enter a guest name first");
+              return;
+            }
+            const waText =
+              `Namaste ${name} 🙏\n\n` +
+              `With the blessings of our elders, we warmly invite you to the wedding celebration of Manoj & Pranaya on Thursday, 17th December 2026.\n\n` +
+              `Tap to open your personal invitation:\n${currentLink}`;
+            copyTextFallback(waText, "WhatsApp invite message copied!");
+          });
+        }
+
+        if (previewBtn) {
+          previewBtn.addEventListener("click", () => {
+            const name = input.value.replace(/\s+/g, " ").trim();
+            if (guestNameEl && name) {
+              guestNameEl.textContent = name;
+            }
+            modal.classList.remove("is-open");
+          });
+        }
       }
 
       function initRoyalEntrance() {
@@ -3291,6 +3583,7 @@
         window.addEventListener("resize", updateStageScale);
 
         initRoyalEntrance();
+        initInviteGeneratorModal();
         initFlockingBirds();
         initWavingFlag();
         initAudioWidget();
