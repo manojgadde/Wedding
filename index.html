@@ -2433,6 +2433,12 @@
          3. TAMPER-PROOF ENCRYPTED GUEST NAME CODEC & ROYAL ENTRANCE
          ====================================================================== */
       const INVITE_CIPHER_KEY = "MP_VIVAH_2026_17DEC_ROYAL_INVITE";
+      const LEGACY_CIPHER_KEYS = [
+        INVITE_CIPHER_KEY,
+        "MP_VIVAH_2026_17DEC_ROYAL_INVITE!",
+        "MANOJ_PRANAYA_2026_17DEC_INVITE",
+        "MANOJ_PRANAYA_WEDDING_2026"
+      ];
       const CREATOR_SECRET = "mp2026";
 
       function fnv1aHash(bytes) {
@@ -2453,9 +2459,12 @@
       }
 
       function base64UrlToBytes(str) {
-        if (!str || !/^[A-Za-z0-9\-_]+$/.test(str)) return null;
+        if (!str) return null;
+        // Support URL-encoded spaces (where '+' turned into ' '), URL-safe Base64, and padding
+        const normalized = String(str).trim().replace(/ /g, "+");
+        if (!/^[A-Za-z0-9\-_+/=]+$/.test(normalized)) return null;
         try {
-          let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+          let b64 = normalized.replace(/-/g, "+").replace(/_/g, "/");
           while (b64.length % 4 !== 0) b64 += "=";
           const bin = atob(b64);
           const out = new Uint8Array(bin.length);
@@ -2485,7 +2494,7 @@
         sigInput.set(plainBytes, 2);
         const sig = fnv1aHash(sigInput);
 
-        // Build unencrypted payload: [salt0, salt1, sig0..sig3, ...plainBytes]
+        // Build encrypted payload: [salt0, salt1, sig0..sig3, ...cipherBytes]
         const packet = new Uint8Array(6 + plainBytes.length);
         packet[0] = salt0;
         packet[1] = salt1;
@@ -2502,45 +2511,98 @@
         return bytesToBase64Url(packet);
       }
 
-      function decodeGuestToken(token) {
-        const packet = base64UrlToBytes(token);
-        if (!packet || packet.length < 7 || packet.length > 260) return "";
-
+      function tryDecryptPacket(packet, keyStr, mode) {
+        const encoder = new TextEncoder();
+        const keyBytes = encoder.encode(keyStr);
         const salt0 = packet[0];
         const salt1 = packet[1];
         const expectedSig =
           (((packet[2] << 24) | (packet[3] << 16) | (packet[4] << 8) | packet[5]) >>> 0);
 
-        const encoder = new TextEncoder();
-        const keyBytes = encoder.encode(INVITE_CIPHER_KEY);
         const plainLen = packet.length - 6;
         const plainBytes = new Uint8Array(plainLen);
 
         for (let i = 0; i < plainLen; i++) {
-          const mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 31) & 0xff);
+          let mask;
+          if (mode === "v2") {
+            mask = keyBytes[(i + salt0 + salt1) % keyBytes.length] ^ ((salt0 + salt1 + i * 17) & 0xff);
+          } else if (mode === "v3") {
+            mask = keyBytes[i % keyBytes.length] ^ salt0 ^ ((salt1 + i) & 0xff);
+          } else {
+            mask = keyBytes[(i + salt0) % keyBytes.length] ^ ((salt1 + i * 31) & 0xff);
+          }
           plainBytes[i] = packet[6 + i] ^ mask;
         }
 
-        const sigInput = new Uint8Array(2 + plainLen);
-        sigInput[0] = salt0;
-        sigInput[1] = salt1;
-        sigInput.set(plainBytes, 2);
-        const actualSig = fnv1aHash(sigInput);
+        // Check signature over [salt0, salt1, ...plainBytes]
+        const sigInputA = new Uint8Array(2 + plainLen);
+        sigInputA[0] = salt0;
+        sigInputA[1] = salt1;
+        sigInputA.set(plainBytes, 2);
 
-        if (actualSig !== expectedSig) return "";
+        // Also check signature over [salt0, salt1, ...cipherBytes] or plainBytes alone
+        const sigInputB = new Uint8Array(2 + plainLen);
+        sigInputB[0] = salt0;
+        sigInputB[1] = salt1;
+        sigInputB.set(packet.subarray(6), 2);
+
+        if (
+          fnv1aHash(sigInputA) !== expectedSig &&
+          fnv1aHash(sigInputB) !== expectedSig &&
+          fnv1aHash(plainBytes) !== expectedSig
+        ) {
+          return "";
+        }
 
         try {
-          const decoded = new TextDecoder("utf-8", { fatal: true }).decode(plainBytes).trim();
-          return decoded;
+          return new TextDecoder("utf-8", { fatal: true }).decode(plainBytes).trim();
         } catch (err) {
           return "";
         }
       }
 
+      function decodeGuestToken(token) {
+        const packet = base64UrlToBytes(token);
+        if (!packet || packet.length < 7 || packet.length > 320) return "";
+
+        const modes = ["v1", "v2", "v3"];
+        for (let k = 0; k < LEGACY_CIPHER_KEYS.length; k++) {
+          for (let m = 0; m < modes.length; m++) {
+            const decoded = tryDecryptPacket(packet, LEGACY_CIPHER_KEYS[k], modes[m]);
+            if (decoded && !/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(decoded)) {
+              return decoded;
+            }
+          }
+        }
+        return "";
+      }
+
+      function extractTokenFromUrl() {
+        const sources = [window.location.search || "", window.location.hash || ""];
+        for (let s = 0; s < sources.length; s++) {
+          const raw = sources[s].replace(/^[?#]+/, "");
+          if (!raw) continue;
+          const parts = raw.split("&");
+          for (let p = 0; p < parts.length; p++) {
+            const eqIdx = parts[p].indexOf("=");
+            if (eqIdx === -1) continue;
+            const k = parts[p].slice(0, eqIdx).trim();
+            if (k === "i" || k === "invite" || k === "g") {
+              const v = parts[p].slice(eqIdx + 1);
+              try {
+                return decodeURIComponent(v);
+              } catch (err) {
+                return v;
+              }
+            }
+          }
+        }
+        return "";
+      }
+
       function resolveEncryptedGuestName() {
         try {
-          const params = new URLSearchParams(window.location.search || "");
-          const token = params.get("i");
+          const token = extractTokenFromUrl();
           if (token) {
             const guest = decodeGuestToken(token);
             if (guest) return guest;
