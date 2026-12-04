@@ -3506,8 +3506,9 @@
           scratchAt(getCanvasCoords(clientX, clientY));
         };
 
-        const handleEnd = () => {
+        const handleEnd = (e) => {
           if (!isDrawing) return;
+          if (e) e.stopPropagation();
           isDrawing = false;
           lastPoint = null;
           wrap.classList.remove("is-scratching");
@@ -3535,10 +3536,16 @@
         canvas.addEventListener("touchend", handleEnd);
         canvas.addEventListener("touchcancel", handleEnd);
 
-        // Prevent card click navigation while scratching
-        wrap.addEventListener("click", (e) => e.stopPropagation());
+        // Prevent card click navigation while scratching or on touch-release
+        wrap.addEventListener("pointerdown", (e) => e.stopPropagation());
+        wrap.addEventListener("pointerup", (e) => e.stopPropagation());
+        wrap.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
 
         quickBtn.addEventListener("click", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           revealComplete();
         });
@@ -3600,6 +3607,7 @@
           card.setAttribute("aria-label", `${ev.title} venue details`);
 
           let isCardScratched = false;
+          let revealedAt = 0;
 
           card.innerHTML = `
             <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" alt="${ev.title} Card" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" />
@@ -3625,12 +3633,20 @@
             isBanner: false,
             onRevealed: () => {
               isCardScratched = true;
+              revealedAt = performance.now();
               showToast(`${ev.title} details revealed! ✨`);
             }
           });
 
-          const goToVenue = () => {
-            if (!isCardScratched) return;
+          const goToVenue = (e) => {
+            // Block navigation while unrevealed or immediately after finishing a scratch gesture
+            if (!isCardScratched || performance.now() - revealedAt < 700) {
+              if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+              return;
+            }
             if (typeof window.__selectWeddingVenue === "function") {
               window.__selectWeddingVenue(ev.venueIndex);
             }
