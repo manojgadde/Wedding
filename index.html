@@ -8,7 +8,7 @@
 
   <style>
     /* ==========================================================================
-       1. EXACT @FONT-FACE DECLARATIONS
+1. EXACT @FONT-FACE DECLARATIONS
        ========================================================================== */
     @font-face {
       font-family: "Miofarin Regular";
@@ -68,7 +68,7 @@
     }
 
     /* ==========================================================================
-       2. GLOBAL RESET & PROPORTIONAL MASTER STAGE (1515px x 12560px)
+2. GLOBAL RESET & PROPORTIONAL MASTER STAGE (1515px x 12560px)
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -373,7 +373,7 @@
     }
 
     /* ==========================================================================
-       3. HERO KEYFRAME CHOREOGRAPHY
+3. HERO KEYFRAME CHOREOGRAPHY
        ========================================================================== */
     @keyframes heroArchSpring {
       0% { transform: scale(1.4); opacity: 0.4; }
@@ -410,7 +410,7 @@
     }
 
     /* ==========================================================================
-       4. SCROLL REVEAL UTILITIES
+4. SCROLL REVEAL UTILITIES
        ========================================================================== */
     .scroll-rise-x {
       opacity: 0;
@@ -454,7 +454,7 @@
     }
 
     /* ==========================================================================
-       5. SECTION 1: HERO & INVITATION (top: 0, height: 3920px)
+5. SECTION 1: HERO & INVITATION (top: 0, height: 3920px)
        ========================================================================== */
     .sec-hero {
       position: absolute;
@@ -761,7 +761,7 @@
     .bell-6 { top: 58px;  left: calc(90.5% - 76.5px); width: 153px; height: 350px; animation: heroFadeIn 1.2s ease-out 1.2s both; }
 
     /* ==========================================================================
-       6. SECTION 2: WEDDING CELEBRATION TIMELINE (top: 3210px, height: 2220px)
+6. SECTION 2: WEDDING CELEBRATION TIMELINE (top: 3210px, height: 2220px)
        ========================================================================== */
     .sec-timeline {
       position: absolute;
@@ -931,7 +931,218 @@
     }
 
     /* ==========================================================================
-       7. SECTION 3: MEET THE BRIDE & GROOM (top: 5400px, height: 3280px)
+       6B. ROYAL FOIL SCRATCH CARD OVERLAYS (LUNCH, WEDDING & COUPLE PHOTO)
+       ========================================================================== */
+    .scratch-overlay-wrap {
+      position: absolute;
+      z-index: 12;
+      overflow: hidden;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-overlay-wrap.pillar-scratch-zone {
+      top: 56px;
+      left: 34px;
+      width: 272px;
+      height: 368px;
+      border-radius: 136px 136px 26px 26px;
+      box-shadow: 0 10px 24px rgba(74, 26, 8, 0.28), inset 0 0 0 2px rgba(255, 240, 200, 0.65);
+    }
+
+    .scratch-overlay-wrap.banner-scratch-zone {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9;
+    }
+
+    .scratch-overlay-wrap.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      -webkit-touch-callout: none;
+    }
+
+    .scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    @keyframes scratchPromptPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 10px 28px rgba(56, 18, 4, 0.36), 0 0 0 2px rgba(255, 236, 188, 0.85);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.045);
+        box-shadow: 0 14px 34px rgba(56, 18, 4, 0.45), 0 0 0 4px rgba(255, 236, 188, 0.95);
+      }
+    }
+
+    .scratch-prompt-badge {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(95, 37, 15, 0.92) 0%, rgba(158, 71, 26, 0.94) 100%);
+      color: #fff6e4;
+      text-align: center;
+      pointer-events: none;
+      z-index: 3;
+      animation: scratchPromptPulse 2.6s ease-in-out infinite;
+      transition: opacity 0.28s ease;
+    }
+
+    .pillar-scratch-zone .scratch-prompt-badge {
+      width: 214px;
+      padding: 14px 14px;
+    }
+
+    .banner-scratch-zone .scratch-prompt-badge {
+      top: 46%;
+      padding: 24px 42px;
+      border-radius: 28px;
+      gap: 12px;
+    }
+
+    .scratch-overlay-wrap.is-scratching .scratch-prompt-badge {
+      opacity: 0.16;
+      animation: none;
+    }
+
+    .scratch-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe6a8 0%, #dda45d 65%, #a86424 100%);
+      color: #4a1a08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .banner-scratch-zone .scratch-badge-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .scratch-badge-text {
+      font-family: "IvyOra Display Regular", Georgia, serif;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: 0.02em;
+      color: #fff6e4;
+      text-shadow: 0 1px 4px rgba(45, 14, 3, 0.45);
+    }
+
+    .banner-scratch-zone .scratch-badge-text {
+      font-size: 38px;
+    }
+
+    .scratch-badge-hint {
+      font-family: "Gotham Book", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f6d59e;
+    }
+
+    .banner-scratch-zone .scratch-badge-hint {
+      font-size: 14px;
+    }
+
+    .scratch-quick-reveal {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 236, 188, 0.75);
+      background: rgba(74, 26, 8, 0.78);
+      color: #fff6e4;
+      font-family: "Gotham Book", sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .scratch-quick-reveal:hover {
+      background: rgba(158, 71, 26, 0.95);
+      transform: translateX(-50%) scale(1.04);
+    }
+
+    .banner-scratch-zone .scratch-quick-reveal {
+      bottom: auto;
+      top: 34px;
+      left: auto;
+      right: 34px;
+      transform: none;
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    .banner-scratch-zone .scratch-quick-reveal:hover {
+      transform: scale(1.04);
+    }
+
+    /* Luxury Foil Sparkle & Celebration Particles */
+    .scratch-fx-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    @keyframes foilSparkleFloat {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0px), var(--dy, 28px), 0) scale(0.25) rotate(var(--rot, 160deg));
+      }
+    }
+
+    .foil-sparkle {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      animation: foilSparkleFloat var(--dur, 750ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .foil-sparkle.is-petal {
+      border-radius: 70% 10% 70% 10%;
+    }
+
+    /* ==========================================================================
+7. SECTION 3: MEET THE BRIDE & GROOM (top: 5400px, height: 3280px)
        ========================================================================== */
     .sec-couple {
       position: absolute;
@@ -1084,7 +1295,7 @@
     }
 
     /* ==========================================================================
-       8. SECTION 4: COUPLE BANNER, LOCATION, THINGS TO KNOW & COUNTDOWN
+8. SECTION 4: COUPLE BANNER, LOCATION, THINGS TO KNOW & COUNTDOWN
           (top: 8680px, height: 3880px)
        ========================================================================== */
     .sec-location {
@@ -1555,7 +1766,7 @@
     }
 
     /* ==========================================================================
-       9. FLOATING ROYAL AUDIO & REPLAY CONTROLS + TOAST
+9. FLOATING ROYAL AUDIO & REPLAY CONTROLS + TOAST
        ========================================================================== */
     .floating-controls {
       position: fixed;
@@ -1973,7 +2184,7 @@
 
       <!-- SECTION 4: COUPLE BANNER, LOCATION, THINGS TO KNOW & COUNTDOWN -->
       <section class="sec-location" id="sec-location" aria-label="Venue, Details and Countdown">
-        <div class="couple-photo-banner">
+        <div class="couple-photo-banner" id="couple-photo-banner">
           <img
             id="plx-s4-banner-img"
             src="https://raw.githubusercontent.com/manojgadde/Wedding/main/1G5A0424.jpg"
@@ -2199,7 +2410,7 @@
       }
 
       /* ======================================================================
-         1. VIEWPORT SCALER (USES CSS ZOOM TO PREVENT iOS SAFARI GPU CRASH)
+1. VIEWPORT SCALER (USES CSS ZOOM TO PREVENT iOS SAFARI GPU CRASH)
          ====================================================================== */
       function updateStageScale() {
         const outer = document.getElementById("stage-outer");
@@ -2240,7 +2451,7 @@
       }
 
       /* ======================================================================
-         2. FLOCKING BIRDS CANVAS (DESKTOP ONLY; SKIPPED ON MOBILE TO SAVE RAM)
+2. FLOCKING BIRDS CANVAS (DESKTOP ONLY; SKIPPED ON MOBILE TO SAVE RAM)
          ====================================================================== */
       function initFlockingBirds() {
         const canvas = document.getElementById("birds-canvas");
@@ -2306,7 +2517,7 @@
       }
 
       /* ======================================================================
-         3. WAVING SAFFRON FLAG CANVAS ("जय श्री राम")
+3. WAVING SAFFRON FLAG CANVAS ("जय श्री राम")
          ====================================================================== */
       function initWavingFlag() {
         const canvas = document.getElementById("flag-canvas");
@@ -2383,7 +2594,7 @@
       }
 
       /* ======================================================================
-         4. AUDIO ENGINE (HOSTED MP3 + BELL CHIMES + FALLBACK SYNTH)
+4. AUDIO ENGINE (HOSTED MP3 + BELL CHIMES + FALLBACK SYNTH)
          ====================================================================== */
       let audioCtx = null;
       let isMusicPlaying = false;
@@ -2457,7 +2668,7 @@
           const now = audioCtx.currentTime;
           const freq = scale[step % scale.length];
           step++;
-          const osc = audioCtx.createOscillator();
+          const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now);
@@ -2578,7 +2789,7 @@
       }
 
       /* ======================================================================
-         5. MULTI-VERSION ENCRYPTED INVITE TOKEN DECODER & GENERATOR
+5. MULTI-VERSION ENCRYPTED INVITE TOKEN DECODER & GENERATOR
          ====================================================================== */
       const INVITE_SECRET = "MP#2026!RamMandir$Kalluru";
       const LEGACY_KEYS = [
@@ -2908,7 +3119,7 @@
       }
 
       /* ======================================================================
-         6. INTERACTIVE HANGING TEMPLE BELLS
+6. INTERACTIVE HANGING TEMPLE BELLS
          ====================================================================== */
       const bellStates = [];
 
@@ -2973,6 +3184,368 @@
         requestAnimationFrame(animateBells);
       }
 
+      function playScratchRevealSparkle() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [587.33, 739.99, 880.0, 1174.66];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + idx * 0.065;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.11, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.75);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.8);
+        });
+      }
+
+      let lastFoilTickAt = 0;
+      function playFoilBrushTick() {
+        const nowMs = performance.now();
+        if (nowMs - lastFoilTickAt < 55) return;
+        lastFoilTickAt = nowMs;
+
+        const ctx = ensureAudioCtx();
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(2400 + Math.random() * 950, now);
+        osc.frequency.exponentialRampToValueAtTime(1100, now + 0.032);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.018, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+
+      /* ======================================================================
+6B. INTERACTIVE ROYAL FOIL SCRATCH CARD ENGINE
+         ====================================================================== */
+      function attachScratchCard(options) {
+        const {
+          container,
+          zoneClass,
+          promptText,
+          hintText,
+          brushRadius,
+          revealThreshold,
+          isBanner,
+          onRevealed
+        } = options;
+
+        if (!container) return null;
+
+        const wrap = document.createElement("div");
+        wrap.className = `scratch-overlay-wrap ${zoneClass}`;
+
+        const canvas = document.createElement("canvas");
+        canvas.className = "scratch-canvas";
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", promptText);
+
+        const fxLayer = document.createElement("div");
+        fxLayer.className = "scratch-fx-layer";
+
+        const badge = document.createElement("div");
+        badge.className = "scratch-prompt-badge";
+        badge.innerHTML = `
+          <div class="scratch-badge-icon" aria-hidden="true">
+            <svg width="${isBanner ? 24 : 18}" height="${isBanner ? 24 : 18}" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="scratch-badge-text">${promptText}</div>
+          <div class="scratch-badge-hint">${hintText || "Rub gently to reveal"}</div>
+        `;
+
+        const quickBtn = document.createElement("button");
+        quickBtn.type = "button";
+        quickBtn.className = "scratch-quick-reveal";
+        quickBtn.textContent = "Reveal";
+        quickBtn.setAttribute("aria-label", `Reveal ${promptText}`);
+
+        wrap.appendChild(canvas);
+        wrap.appendChild(fxLayer);
+        wrap.appendChild(badge);
+        wrap.appendChild(quickBtn);
+        container.appendChild(wrap);
+
+        const dpr = IS_MOBILE ? 1 : 1.25;
+        const w = Math.max(120, Math.round(wrap.offsetWidth || (isBanner ? 1515 : 272)));
+        const h = Math.max(120, Math.round(wrap.offsetHeight || (isBanner ? 1010 : 368)));
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return null;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Rich royal gold & antique bronze metallic foil gradient
+        const foilGrad = ctx.createLinearGradient(0, 0, w, h);
+        foilGrad.addColorStop(0, "#e5b869");
+        foilGrad.addColorStop(0.24, "#f7dc9c");
+        foilGrad.addColorStop(0.5, "#c98b3e");
+        foilGrad.addColorStop(0.76, "#f3d18a");
+        foilGrad.addColorStop(1, "#b47329");
+        ctx.fillStyle = foilGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle diagonal metallic sheen bands
+        const sheenGrad = ctx.createLinearGradient(0, h, w, 0);
+        sheenGrad.addColorStop(0, "rgba(255, 250, 230, 0)");
+        sheenGrad.addColorStop(0.45, "rgba(255, 250, 230, 0.28)");
+        sheenGrad.addColorStop(0.55, "rgba(255, 250, 230, 0.04)");
+        sheenGrad.addColorStop(1, "rgba(255, 250, 230, 0)");
+        ctx.fillStyle = sheenGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Embossed royal mandala filigree watermark on the foil
+        ctx.save();
+        ctx.translate(w / 2, h * (isBanner ? 0.46 : 0.52));
+        ctx.strokeStyle = "rgba(255, 248, 224, 0.28)";
+        ctx.lineWidth = isBanner ? 2 : 1.25;
+        const maxR = isBanner ? 260 : 104;
+        [0.45, 0.72, 1].forEach((scaleR) => {
+          ctx.beginPath();
+          ctx.arc(0, 0, maxR * scaleR, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        const petals = 16;
+        for (let p = 0; p < petals; p++) {
+          const a = (p / petals) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.ellipse(0, -maxR * 0.72, maxR * 0.11, maxR * 0.25, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Fine stippled foil grain texture
+        ctx.fillStyle = "rgba(95, 37, 15, 0.075)";
+        const step = isBanner ? 14 : 9;
+        for (let gx = 4; gx < w; gx += step) {
+          for (let gy = 4; gy < h; gy += step) {
+            if (((gx * 7 + gy * 13) % 5) === 0) {
+              ctx.fillRect(gx, gy, 1.5, 1.5);
+            }
+          }
+        }
+
+        // Embossed inner decorative border
+        ctx.strokeStyle = "rgba(255, 246, 222, 0.72)";
+        ctx.lineWidth = isBanner ? 3 : 2;
+        ctx.setLineDash([8, 6]);
+        if (isBanner) {
+          ctx.strokeRect(24, 24, w - 48, h - 48);
+        } else {
+          const pad = 12;
+          const r = (w - pad * 2) / 2;
+          ctx.beginPath();
+          ctx.moveTo(pad, h - pad);
+          ctx.lineTo(pad, pad + r);
+          ctx.arc(w / 2, pad + r, r, Math.PI, 0, false);
+          ctx.lineTo(w - pad, h - pad);
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        let isDrawing = false;
+        let isRevealed = false;
+        let lastPoint = null;
+        let strokeCount = 0;
+
+        function spawnGoldSparkles(cssX, cssY, count, isCelebration) {
+          if (IS_MOBILE && fxLayer.childElementCount > 18 && !isCelebration) return;
+          const colors = ["#fff4cc", "#ffd875", "#e5a94c", "#f59bb0", "#ffe9a3"];
+          for (let i = 0; i < count; i++) {
+            const dot = document.createElement("span");
+            const isPetal = isCelebration && i % 3 === 0;
+            dot.className = isPetal ? "foil-sparkle is-petal" : "foil-sparkle";
+            const size = isPetal
+              ? (isBanner ? 13 : 9)
+              : (isBanner ? 7 : 5) + Math.random() * 4;
+            const angle = Math.random() * Math.PI * 2;
+            const dist = (isCelebration ? (isBanner ? 160 : 85) : 34) * (0.4 + Math.random() * 0.8);
+            const dx = Math.cos(angle) * dist;
+            const dy = Math.sin(angle) * dist + (isCelebration ? 35 : 18);
+
+            dot.style.width = `${size.toFixed(1)}px`;
+            dot.style.height = `${(isPetal ? size * 0.65 : size).toFixed(1)}px`;
+            dot.style.left = `${cssX.toFixed(1)}px`;
+            dot.style.top = `${cssY.toFixed(1)}px`;
+            dot.style.background = isPetal ? "#f27c98" : colors[i % colors.length];
+            dot.style.boxShadow = "0 0 6px rgba(255, 232, 165, 0.85)";
+            dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+            dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+            dot.style.setProperty("--rot", `${(Math.random() * 320 - 160).toFixed(0)}deg`);
+            dot.style.setProperty("--dur", `${(isCelebration ? 1050 : 620) + Math.random() * 250}ms`);
+
+            fxLayer.appendChild(dot);
+            setTimeout(() => {
+              if (dot.parentNode) dot.parentNode.removeChild(dot);
+            }, 1350);
+          }
+        }
+
+        function getCanvasCoords(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { x: 0, y: 0, cssX: 0, cssY: 0 };
+          const normX = (clientX - rect.left) / rect.width;
+          const normY = (clientY - rect.top) / rect.height;
+          return {
+            x: normX * canvas.width,
+            y: normY * canvas.height,
+            cssX: normX * w,
+            cssY: normY * h
+          };
+        }
+
+        function scratchAt(pt) {
+          if (isRevealed) return;
+          const radiusPx = (brushRadius || 32) * dpr;
+
+          ctx.save();
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = radiusPx * 2;
+
+          ctx.beginPath();
+          if (lastPoint) {
+            ctx.moveTo(lastPoint.x, lastPoint.y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          } else {
+            ctx.arc(pt.x, pt.y, radiusPx, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          lastPoint = pt;
+          strokeCount++;
+
+          if (strokeCount % 2 === 0) {
+            spawnGoldSparkles(pt.cssX, pt.cssY, IS_MOBILE ? 2 : 3, false);
+            playFoilBrushTick();
+          }
+
+          if (strokeCount % 10 === 0) {
+            checkRevealProgress();
+          }
+        }
+
+        function revealComplete() {
+          if (isRevealed) return;
+          isRevealed = true;
+          isDrawing = false;
+          wrap.classList.remove("is-scratching");
+          spawnGoldSparkles(w * 0.5, h * 0.48, IS_MOBILE ? 18 : 30, true);
+          playScratchRevealSparkle();
+          if (typeof onRevealed === "function") onRevealed();
+
+          setTimeout(() => {
+            wrap.classList.add("is-revealed");
+          }, 120);
+
+          setTimeout(() => {
+            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+          }, 950);
+        }
+
+        function checkRevealProgress() {
+          if (isRevealed) return;
+          try {
+            const sampleStep = isBanner ? 24 : 12;
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let cleared = 0;
+            let total = 0;
+            for (let y = 0; y < canvas.height; y += sampleStep) {
+              for (let x = 0; x < canvas.width; x += sampleStep) {
+                const alphaIdx = (y * canvas.width + x) * 4 + 3;
+                total++;
+                if (imgData[alphaIdx] < 90) cleared++;
+              }
+            }
+            if (total > 0 && cleared / total >= (revealThreshold || 0.46)) {
+              revealComplete();
+            }
+          } catch (e) {}
+        }
+
+        const handleStart = (clientX, clientY, e) => {
+          if (isRevealed) return;
+          if (e) e.stopPropagation();
+          isDrawing = true;
+          wrap.classList.add("is-scratching");
+          lastPoint = null;
+          scratchAt(getCanvasCoords(clientX, clientY));
+        };
+
+        const handleMove = (clientX, clientY, e) => {
+          if (!isDrawing || isRevealed) return;
+          if (e && e.cancelable) e.preventDefault();
+          scratchAt(getCanvasCoords(clientX, clientY));
+        };
+
+        const handleEnd = () => {
+          if (!isDrawing) return;
+          isDrawing = false;
+          lastPoint = null;
+          wrap.classList.remove("is-scratching");
+          checkRevealProgress();
+        };
+
+        canvas.addEventListener("mousedown", (e) => handleStart(e.clientX, e.clientY, e));
+        window.addEventListener("mousemove", (e) => {
+          if (isDrawing) handleMove(e.clientX, e.clientY, e);
+        });
+        window.addEventListener("mouseup", handleEnd);
+
+        canvas.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches[0]) {
+            handleStart(e.touches[0].clientX, e.touches[0].clientY, e);
+          }
+        }, { passive: false });
+
+        canvas.addEventListener("touchmove", (e) => {
+          if (e.touches && e.touches[0]) {
+            handleMove(e.touches[0].clientX, e.touches[0].clientY, e);
+          }
+        }, { passive: false });
+
+        canvas.addEventListener("touchend", handleEnd);
+        canvas.addEventListener("touchcancel", handleEnd);
+
+        // Prevent card click navigation while scratching
+        wrap.addEventListener("click", (e) => e.stopPropagation());
+
+        quickBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          revealComplete();
+        });
+
+        return { revealComplete };
+      }
+
       function initReplayIntro() {
         const btn = document.getElementById("replay-intro-btn");
         const hero = document.getElementById("sec-hero");
@@ -2990,11 +3563,12 @@
       }
 
       /* ======================================================================
-         7. TIMELINE PILLARS (LUNCH & Wedding)
+7. TIMELINE PILLARS (LUNCH & Wedding)
          ====================================================================== */
       const WEDDING_EVENTS = [
         {
           title: "Lunch",
+          scratchPrompt: "Scratch here for Lunch info",
           day: "Thursday",
           date: "17th Dec 2026",
           place: "Yerraboinapalli, Kalluru",
@@ -3003,6 +3577,7 @@
         },
         {
           title: "Wedding",
+          scratchPrompt: "Scratch here for Wedding info",
           day: "Thursday",
           date: "17th Dec 2026",
           place: "VKR Convention Hall, Kalluru",
@@ -3024,6 +3599,8 @@
           card.setAttribute("tabindex", "0");
           card.setAttribute("aria-label", `${ev.title} venue details`);
 
+          let isCardScratched = false;
+
           card.innerHTML = `
             <img src="https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png" alt="${ev.title} Card" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" />
             <div class="pillar-inner-text">
@@ -3038,7 +3615,22 @@
             </div>
           `;
 
+          attachScratchCard({
+            container: card,
+            zoneClass: "pillar-scratch-zone",
+            promptText: ev.scratchPrompt,
+            hintText: "Rub to unveil",
+            brushRadius: 28,
+            revealThreshold: 0.44,
+            isBanner: false,
+            onRevealed: () => {
+              isCardScratched = true;
+              showToast(`${ev.title} details revealed! ✨`);
+            }
+          });
+
           const goToVenue = () => {
+            if (!isCardScratched) return;
             if (typeof window.__selectWeddingVenue === "function") {
               window.__selectWeddingVenue(ev.venueIndex);
             }
@@ -3059,7 +3651,7 @@
       }
 
       /* ======================================================================
-         8. COUPLE MESSAGE SCROLL-ILLUMINATED WORDS
+8. COUPLE MESSAGE SCROLL-ILLUMINATED WORDS
          ====================================================================== */
       let messageWordEls = [];
 
@@ -3082,7 +3674,7 @@
       }
 
       /* ======================================================================
-         9. CIRCULAR ROTATING & DRAGGABLE PHOTO WHEEL
+9. CIRCULAR ROTATING & DRAGGABLE PHOTO WHEEL
          ====================================================================== */
       function initPhotoWheel() {
         const wheel = document.getElementById("gallery-wheel");
@@ -3174,14 +3766,30 @@
       }
 
       /* ======================================================================
-         10. COUPLE BANNER PHOTO FALLBACK HANDLER
+10. COUPLE BANNER PHOTO FALLBACK HANDLER
          ====================================================================== */
       function initBannerFallback() {
+        const bannerContainer = document.getElementById("couple-photo-banner");
         const img = document.getElementById("plx-s4-banner-img");
         const fallbackBox = document.getElementById("banner-local-fallback");
         const uploadBtn = document.getElementById("banner-upload-btn");
         const fileInput = document.getElementById("banner-file-input");
         if (!img) return;
+
+        if (bannerContainer) {
+          attachScratchCard({
+            container: bannerContainer,
+            zoneClass: "banner-scratch-zone",
+            promptText: "Scratch here for photo",
+            hintText: "Swipe across the golden veil to reveal Manoj & Pranaya",
+            brushRadius: 72,
+            revealThreshold: 0.45,
+            isBanner: true,
+            onRevealed: () => {
+              showToast("Manoj & Pranaya 🪷✨");
+            }
+          });
+        }
 
         let triedAltUrl = false;
         img.addEventListener("error", () => {
@@ -3210,7 +3818,7 @@
       }
 
       /* ======================================================================
-         11. KEYLESS GOOGLE MAPS VENUE SWITCHER (LAZY-LOADED TO SAVE MEMORY)
+11. KEYLESS GOOGLE MAPS VENUE SWITCHER (LAZY-LOADED TO SAVE MEMORY)
          ====================================================================== */
       const VENUES = [
         {
@@ -3300,7 +3908,7 @@
       }
 
       /* ======================================================================
-         12. LIVE ROLLING-DIGIT COUNTDOWN (DEC 17, 2026 AT 8:07 PM IST)
+12. LIVE ROLLING-DIGIT COUNTDOWN (DEC 17, 2026 AT 8:07 PM IST)
          ====================================================================== */
       function initCountdown() {
         const targetMs = new Date("2026-12-17T20:07:00+05:30").getTime();
@@ -3365,7 +3973,7 @@
       }
 
       /* ======================================================================
-         13. SCROLL REVEAL OBSERVER & UPWARD PARALLAX ENGINE
+13. SCROLL REVEAL OBSERVER & UPWARD PARALLAX ENGINE
          ====================================================================== */
       function initScrollReveals() {
         const items = document.querySelectorAll("[data-reveal]");
@@ -3403,6 +4011,7 @@
 
         const mandalaL = document.getElementById("mandala-left-img");
         const mandalaR = document.getElementById("mandala-right-img");
+        const messageTextEl = document.getElementById("message-scroll-text");
         const s4BannerImg = document.getElementById("plx-s4-banner-img");
 
         let ticking = false;
@@ -3452,11 +4061,17 @@
             if (mandalaL) mandalaL.style.transform = `rotate(${mandAngle.toFixed(1)}deg)`;
             if (mandalaR) mandalaR.style.transform = `rotate(${(-mandAngle).toFixed(1)}deg)`;
 
-            if (messageWordEls.length) {
-              const msgProg = Math.max(0, Math.min(1, (stageScroll - 6350) / 920));
+            if (messageWordEls.length && messageTextEl) {
+              const rect = messageTextEl.getBoundingClientRect();
+              const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+              // Start illuminating when top of text reaches 62% of viewport height,
+              // and complete 100% illumination as the text block crosses the center (34% of viewport)
+              const startY = vh * 0.62;
+              const endY = vh * 0.34;
+              const msgProg = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
               const litCount = Math.floor(msgProg * messageWordEls.length);
               for (let i = 0; i < messageWordEls.length; i++) {
-                messageWordEls[i].style.color = i <= litCount ? "#4a1a08" : "rgba(74, 26, 8, 0.26)";
+                messageWordEls[i].style.color = i < litCount ? "#4a1a08" : "rgba(74, 26, 8, 0.26)";
               }
             }
           }
@@ -3481,7 +4096,7 @@
       }
 
       /* ======================================================================
-         14. INITIALIZE EVERYTHING ON LOAD
+14. INITIALIZE EVERYTHING ON LOAD
          ====================================================================== */
       function bootstrap() {
         updateStageScale();
