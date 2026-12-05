@@ -486,6 +486,16 @@
       pointer-events: none;
     }
 
+    .hero-embers {
+      position: absolute;
+      top: 140px;
+      left: 0;
+      width: 1515px;
+      height: 1560px;
+      z-index: 9;
+      pointer-events: none;
+    }
+
     .hero-sun {
       position: absolute;
       top: 290px;
@@ -931,7 +941,7 @@
     }
 
     /* ==========================================================================
-       6B. ROYAL FOIL SCRATCH CARD OVERLAYS (LUNCH, WEDDING & COUPLE PHOTO)
+       6B. ROYAL FOIL SCRATCH CARD OVERLAYS (CONTOURED PILLARS + WHITE BORDER)
        ========================================================================== */
     .scratch-overlay-wrap {
       position: absolute;
@@ -943,12 +953,15 @@
     }
 
     .scratch-overlay-wrap.pillar-scratch-zone {
-      top: 56px;
-      left: 34px;
-      width: 272px;
-      height: 368px;
-      border-radius: 136px 136px 26px 26px;
-      box-shadow: 0 10px 24px rgba(74, 26, 8, 0.28), inset 0 0 0 2px rgba(255, 240, 200, 0.65);
+      inset: 0;
+      width: 340px;
+      height: 526px;
+      -webkit-mask-image: url("https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png");
+      mask-image: url("https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
     }
 
     .scratch-overlay-wrap.banner-scratch-zone {
@@ -991,7 +1004,7 @@
 
     .scratch-prompt-badge {
       position: absolute;
-      top: 52%;
+      top: 48%;
       left: 50%;
       transform: translate(-50%, -50%);
       display: flex;
@@ -1072,14 +1085,14 @@
 
     .scratch-quick-reveal {
       position: absolute;
-      bottom: 14px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 4;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 236, 188, 0.75);
-      background: rgba(74, 26, 8, 0.78);
+      border: 1px solid rgba(255, 236, 188, 0.8);
+      background: rgba(74, 26, 8, 0.82);
       color: #fff6e4;
       font-family: "Gotham Book", sans-serif;
       font-size: 11.5px;
@@ -1108,14 +1121,14 @@
       transform: scale(1.04);
     }
 
-    /* Luxury Foil Sparkle & Celebration Particles */
+    /* Luxury Foil Sparkle, Rose Petals & Sacred Akshinthalu Particles */
     .scratch-fx-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 5;
+      z-index: 15;
       overflow: hidden;
     }
 
@@ -1130,6 +1143,96 @@
       }
     }
 
+    @keyframes rosePetalFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.85);
+      }
+      15% {
+        opacity: 0.96;
+      }
+      55% {
+        transform: translate3d(var(--sway, 24px), calc(var(--fall-y, 260px) * 0.55), 0) rotate(165deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 24px) * -0.6), var(--fall-y, 260px), 0) rotate(330deg) scale(0.8);
+      }
+    }
+
+    @keyframes akshinthaluShower {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -30px, 0) rotate(var(--r0, 15deg)) scale(0.85);
+      }
+      14% {
+        opacity: 1;
+      }
+      72% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0px), var(--dy, 420px), 0) rotate(var(--r1, 240deg)) scale(0.95);
+      }
+    }
+
+    @keyframes akshinthaluCornerToss {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(var(--r0, 10deg)) scale(0.75);
+      }
+      14% {
+        opacity: 1;
+      }
+      48% {
+        opacity: 1;
+        transform: translate3d(var(--arc-x, 260px), var(--arc-y, -620px), 0) rotate(var(--r-mid, 190deg)) scale(1.12);
+      }
+      82% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--end-x, 340px), var(--end-y, -340px), 0) rotate(var(--r1, 380deg)) scale(0.9);
+      }
+    }
+
+    @keyframes feastSteamRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale(0.65);
+      }
+      28% {
+        opacity: 0.72;
+      }
+      65% {
+        opacity: 0.48;
+        transform: translate3d(var(--sway, 16px), calc(var(--rise-y, -150px) * 0.55), 0) scale(1.18);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 16px) * -0.5), var(--rise-y, -150px), 0) scale(1.55);
+      }
+    }
+
+    @keyframes spiceFlakeDrift {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -14px, 0) rotate(var(--r0, 0deg)) scale(0.8);
+      }
+      18% {
+        opacity: 0.98;
+      }
+      75% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 14px), var(--dy, 230px), 0) rotate(var(--r1, 220deg)) scale(0.95);
+      }
+    }
+
     .foil-sparkle {
       position: absolute;
       pointer-events: none;
@@ -1137,8 +1240,100 @@
       animation: foilSparkleFloat var(--dur, 750ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .foil-sparkle.is-petal {
-      border-radius: 70% 10% 70% 10%;
+    .rose-petal-drop {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 75% 8% 75% 8%;
+      box-shadow: 0 3px 8px rgba(95, 16, 32, 0.25);
+      animation: rosePetalFall var(--dur, 1150ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .akshinthalu-grain {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50% / 36%;
+      background: linear-gradient(135deg, #fff6b3 0%, #f5b82e 55%, #d97b16 100%);
+      box-shadow: 0 1px 4px rgba(120, 58, 6, 0.35);
+      animation: akshinthaluShower var(--dur, 1250ms) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .akshinthalu-grain.is-corner-toss {
+      animation: akshinthaluCornerToss var(--dur, 1450ms) cubic-bezier(0.18, 0.72, 0.32, 1) forwards;
+    }
+
+    .feast-steam-wisp {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 252, 242, 0.88) 0%, rgba(255, 246, 226, 0.42) 48%, rgba(255, 246, 226, 0) 76%);
+      filter: blur(5px);
+      animation: feastSteamRise var(--dur, 1450ms) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .saffron-thread-flake {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9914 0%, #e64815 55%, #b8290b 100%);
+      box-shadow: 0 1px 4px rgba(184, 41, 11, 0.35);
+      animation: spiceFlakeDrift var(--dur, 1300ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .cardamom-pod-flake {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 65% 35% 65% 35%;
+      background: linear-gradient(135deg, #9ec957 0%, #5b8c2a 60%, #395e15 100%);
+      box-shadow: 0 1px 3px rgba(42, 74, 14, 0.35);
+      animation: spiceFlakeDrift var(--dur, 1350ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Banana Leaf Scratch Badge Theme */
+    .banana-leaf-theme .scratch-prompt-badge {
+      background: linear-gradient(145deg, rgba(20, 68, 34, 0.92) 0%, rgba(36, 102, 52, 0.94) 100%);
+      box-shadow: 0 10px 26px rgba(12, 46, 22, 0.38), 0 0 0 2px rgba(214, 242, 184, 0.82);
+    }
+
+    .banana-leaf-theme .scratch-badge-icon {
+      background: radial-gradient(circle at 35% 30%, #e7f7b8 0%, #8ec449 65%, #4e8522 100%);
+      color: #164422;
+    }
+
+    .banana-leaf-theme .scratch-badge-hint {
+      color: #d6f2b8;
+    }
+
+    .banana-leaf-theme .scratch-quick-reveal {
+      border-color: rgba(214, 242, 184, 0.82);
+      background: rgba(18, 62, 31, 0.85);
+    }
+
+    .banana-leaf-theme .scratch-quick-reveal:hover {
+      background: rgba(36, 102, 52, 0.96);
+    }
+
+    /* Sacred Turmeric-Kumkum Silk Pattu Veil Theme (Wedding Card) */
+    .pattu-silk-theme .scratch-prompt-badge {
+      background: linear-gradient(145deg, rgba(132, 18, 36, 0.94) 0%, rgba(176, 36, 54, 0.94) 100%);
+      box-shadow: 0 10px 26px rgba(92, 10, 24, 0.42), 0 0 0 2px rgba(255, 224, 130, 0.9);
+    }
+
+    .pattu-silk-theme .scratch-badge-icon {
+      background: radial-gradient(circle at 35% 30%, #fff2a6 0%, #f5b82e 65%, #c97214 100%);
+      color: #8c1125;
+    }
+
+    .pattu-silk-theme .scratch-badge-hint {
+      color: #ffe39e;
+    }
+
+    .pattu-silk-theme .scratch-quick-reveal {
+      border-color: rgba(255, 224, 130, 0.88);
+      background: rgba(118, 14, 30, 0.88);
+    }
+
+    .pattu-silk-theme .scratch-quick-reveal:hover {
+      background: rgba(168, 28, 48, 0.96);
     }
 
     /* ==========================================================================
@@ -1163,6 +1358,8 @@
       height: 3280px;
       z-index: 1;
       pointer-events: none;
+      transform-origin: 50% 0%;
+      will-change: transform;
     }
 
     .mandala-wrap {
@@ -1647,7 +1844,61 @@
       width: 1515px;
       height: 1646px;
       z-index: 3;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .pond-ripple-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes lotusPondRipple {
+      0% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(0.18);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes floatingLotusBloom {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) translateY(10px);
+      }
+      22% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.12) translateY(-34px);
+      }
+    }
+
+    .pond-ripple-ring {
+      position: absolute;
+      width: 240px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 226, 150, 0.85);
+      box-shadow: 0 0 14px rgba(255, 214, 120, 0.45), inset 0 0 10px rgba(255, 236, 182, 0.35);
+      animation: lotusPondRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pond-lotus-bloom {
+      position: absolute;
+      font-size: 38px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(95, 37, 15, 0.3));
+      animation: floatingLotusBloom 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .countdown-block {
@@ -1655,9 +1906,58 @@
       top: 2440px;
       left: 0;
       width: 1515px;
-      height: 520px;
+      height: 680px;
       z-index: 7;
       text-align: center;
+      pointer-events: none;
+    }
+
+    .countdown-actions-row {
+      position: absolute;
+      top: 500px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 8;
+      pointer-events: auto;
+    }
+
+    .cd-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 34px;
+      border-radius: 999px;
+      border: 2px solid #dda45d;
+      background: linear-gradient(135deg, #ab5626 0%, #7d3310 100%);
+      color: #fff6e6;
+      font-family: "Gotham Book", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(74, 26, 8, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .cd-action-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 38px rgba(74, 26, 8, 0.35);
+    }
+
+    .cd-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cd-action-btn.is-secondary {
+      background: rgba(255, 248, 237, 0.94);
+      color: #5f250f;
+      border-color: #ab5626;
     }
 
     .countdown-heading {
@@ -2019,6 +2319,10 @@
           <canvas id="birds-canvas" width="758" height="410" style="width:100%;height:100%;display:block;"></canvas>
         </div>
 
+        <div class="hero-embers">
+          <canvas id="embers-canvas" width="758" height="780" style="width:100%;height:100%;display:block;"></canvas>
+        </div>
+
         <div class="hero-sun" id="plx-hero-sun">
           <img src="https://framerusercontent.com/images/dh5fZvEiBieci19vHLxfPJc5QAI.webp" alt="Divine Sun" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;" />
         </div>
@@ -2147,7 +2451,7 @@
 
       <!-- SECTION 3: MEET THE BRIDE & GROOM, MESSAGE CARD & PHOTO WHEEL -->
       <section class="sec-couple" id="sec-couple" aria-label="Meet the Bride and Groom">
-        <div class="couple-backdrop">
+        <div class="couple-backdrop" id="plx-s3-mandap">
           <img src="https://framerusercontent.com/images/q34vGrlWel2dWqX5zDNWJQDl9k.webp" alt="Floral Mandap Backdrop" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" />
         </div>
 
@@ -2194,6 +2498,7 @@
             alt="Manoj and Pranaya"
             style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"
           />
+          <div class="scratch-fx-layer" id="banner-blessing-fx"></div>
           <div class="banner-local-fallback" id="banner-local-fallback">
             <div style="font-family:'IvyOra Display Regular',serif;font-size:28px;">Couple Photo</div>
             <div style="font-size:15px;opacity:0.85;">If the photo didn't load, choose it locally to preview:</div>
@@ -2290,8 +2595,9 @@
           </div>
         </div>
 
-        <div class="countdown-backdrop">
+        <div class="countdown-backdrop" id="countdown-pond-area" title="Tap the sacred lotus pond for ripples">
           <img src="https://framerusercontent.com/images/ECYGxlUfN1A1OmbaiTl8iogMeVk.webp" alt="Royal Elephant Lotus Pond" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <div class="pond-ripple-layer" id="pond-ripple-layer"></div>
         </div>
 
         <div class="countdown-block">
@@ -2335,6 +2641,20 @@
               </div>
               <div class="cd-label">SECONDS</div>
             </div>
+          </div>
+
+          <div class="countdown-actions-row">
+            <button type="button" class="cd-action-btn" id="btn-shower-blessings">
+              <span>Shower Blessings</span>
+              <span aria-hidden="true">🪷✨</span>
+            </button>
+            <button type="button" class="cd-action-btn is-secondary" id="btn-add-calendar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Save Date (17 Dec)</span>
+            </button>
           </div>
         </div>
       </section>
@@ -2514,6 +2834,69 @@
           requestAnimationFrame(drawBirds);
         }
         requestAnimationFrame(drawBirds);
+      }
+
+      /* ======================================================================
+2B. FLOATING TEMPLE DIYA EMBERS (HERO COURTYARD)
+         ====================================================================== */
+      function initTempleDiyaEmbers() {
+        const canvas = document.getElementById("embers-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const W = canvas.width;
+        const H = canvas.height;
+        const EMBER_COUNT = IS_MOBILE ? 18 : 34;
+        const embers = [];
+
+        for (let i = 0; i < EMBER_COUNT; i++) {
+          embers.push({
+            x: 40 + Math.random() * (W - 80),
+            y: Math.random() * H,
+            r: 1.4 + Math.random() * 2.4,
+            vy: -(0.22 + Math.random() * 0.42),
+            driftPhase: Math.random() * Math.PI * 2,
+            driftSpeed: 0.018 + Math.random() * 0.02,
+            glowPhase: Math.random() * Math.PI * 2,
+            glowSpeed: 0.03 + Math.random() * 0.035
+          });
+        }
+
+        let lastEmberFrame = 0;
+        function renderEmbers(now) {
+          const st = (window.scrollY || 0) / (currentScale || 1);
+          if (st < 1900 && now - lastEmberFrame > (IS_MOBILE ? 38 : 18)) {
+            lastEmberFrame = now;
+            ctx.clearRect(0, 0, W, H);
+
+            for (let i = 0; i < embers.length; i++) {
+              const e = embers[i];
+              e.y += e.vy;
+              e.driftPhase += e.driftSpeed;
+              e.glowPhase += e.glowSpeed;
+              e.x += Math.sin(e.driftPhase) * 0.35;
+
+              if (e.y < -12) {
+                e.y = H + 12;
+                e.x = 40 + Math.random() * (W - 80);
+              }
+
+              const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(e.glowPhase));
+              const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 3.4);
+              grad.addColorStop(0, `rgba(255, 244, 196, ${alpha.toFixed(2)})`);
+              grad.addColorStop(0.45, `rgba(245, 178, 72, ${(alpha * 0.65).toFixed(2)})`);
+              grad.addColorStop(1, "rgba(245, 178, 72, 0)");
+
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(e.x, e.y, e.r * 3.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(renderEmbers);
+        }
+        requestAnimationFrame(renderEmbers);
       }
 
       /* ======================================================================
@@ -3232,24 +3615,251 @@
       }
 
       /* ======================================================================
-6B. INTERACTIVE ROYAL FOIL SCRATCH CARD ENGINE
+6B. CULTURAL CELEBRATION PARTICLE SHOWERS (ROSE PETALS & AKSHINTHALU)
+         ====================================================================== */
+      const PILLAR_CARD_SRC = "https://framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png";
+      let cachedPillarMaskCanvas = null;
+
+      function getPillarSilhouetteCanvas() {
+        if (cachedPillarMaskCanvas) return Promise.resolve(cachedPillarMaskCanvas);
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            try {
+              const mc = document.createElement("canvas");
+              mc.width = 340;
+              mc.height = 526;
+              const mctx = mc.getContext("2d");
+              mctx.drawImage(img, 0, 0, 340, 526);
+              cachedPillarMaskCanvas = mc;
+              resolve(mc);
+            } catch (e) {
+              resolve(null);
+            }
+          };
+          img.onerror = () => resolve(null);
+          img.src = PILLAR_CARD_SRC;
+        });
+      }
+
+      function spawnRosePetalsShower(targetLayer, areaW, areaH) {
+        if (!targetLayer) return;
+        const petalColors = [
+          "linear-gradient(135deg, #e63956 0%, #a8142e 100%)",
+          "linear-gradient(135deg, #f25c78 0%, #c41d3b 100%)",
+          "linear-gradient(135deg, #ff859d 0%, #d63353 100%)",
+          "linear-gradient(135deg, #c91836 0%, #7d091d 100%)"
+        ];
+        const count = IS_MOBILE ? 24 : 38;
+
+        for (let i = 0; i < count; i++) {
+          const delay = Math.random() * 380;
+          setTimeout(() => {
+            const petal = document.createElement("span");
+            petal.className = "rose-petal-drop";
+            const w = 12 + Math.random() * 9;
+            const h = w * 0.72;
+            const startX = 24 + Math.random() * (areaW - 48);
+            const startY = 30 + Math.random() * 90;
+            const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
+            const fallY = areaH * (0.52 + Math.random() * 0.35);
+
+            petal.style.width = `${w.toFixed(1)}px`;
+            petal.style.height = `${h.toFixed(1)}px`;
+            petal.style.left = `${startX.toFixed(1)}px`;
+            petal.style.top = `${startY.toFixed(1)}px`;
+            petal.style.background = petalColors[i % petalColors.length];
+            petal.style.setProperty("--sway", `${sway.toFixed(1)}px`);
+            petal.style.setProperty("--fall-y", `${fallY.toFixed(1)}px`);
+            petal.style.setProperty("--dur", `${(920 + Math.random() * 320).toFixed(0)}ms`);
+
+            targetLayer.appendChild(petal);
+            setTimeout(() => {
+              if (petal.parentNode) petal.parentNode.removeChild(petal);
+            }, 1350);
+          }, delay);
+        }
+      }
+
+      function spawnAkshinthaluShower(targetLayer, areaW, areaH) {
+        if (!targetLayer) return;
+        const count = IS_MOBILE ? 48 : 88;
+        // Focus blessing shower directly over Manoj & Pranaya's portrait center
+        const centerX = areaW * 0.5;
+        const spreadX = areaW * 0.44;
+
+        for (let i = 0; i < count; i++) {
+          const delay = Math.random() * 480;
+          setTimeout(() => {
+            const grain = document.createElement("span");
+            grain.className = "akshinthalu-grain";
+            const len = 11 + Math.random() * 6;
+            const thick = 4.5 + Math.random() * 2;
+            const startX = centerX + (Math.random() - 0.5) * spreadX;
+            const startY = 35 + Math.random() * 140;
+            const dx = (Math.random() - 0.5) * 190;
+            const dy = areaH * (0.42 + Math.random() * 0.42);
+
+            grain.style.width = `${len.toFixed(1)}px`;
+            grain.style.height = `${thick.toFixed(1)}px`;
+            grain.style.left = `${startX.toFixed(1)}px`;
+            grain.style.top = `${startY.toFixed(1)}px`;
+            grain.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+            grain.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+            grain.style.setProperty("--r0", `${(Math.random() * 180).toFixed(0)}deg`);
+            grain.style.setProperty("--r1", `${(180 + Math.random() * 320).toFixed(0)}deg`);
+            grain.style.setProperty("--dur", `${(1050 + Math.random() * 420).toFixed(0)}ms`);
+
+            targetLayer.appendChild(grain);
+            setTimeout(() => {
+              if (grain.parentNode) grain.parentNode.removeChild(grain);
+            }, 1550);
+          }, delay);
+        }
+      }
+
+      function spawnCornerAkshinthaluToss(targetLayer, areaW, areaH) {
+        if (!targetLayer) return;
+        const perCorner = IS_MOBILE ? 34 : 64;
+        // Couple portrait heads are centered horizontally around upper-middle (y ~ 26%-38% of banner)
+        const targetCenterX = areaW * 0.5;
+        const targetHeadY = areaH * 0.30;
+
+        ["left", "right"].forEach((side) => {
+          const isLeft = side === "left";
+          const originX = isLeft ? 48 : areaW - 48;
+          const originY = areaH - 42;
+
+          for (let i = 0; i < perCorner; i++) {
+            const delay = (i / perCorner) * 420 + Math.random() * 90;
+            setTimeout(() => {
+              const grain = document.createElement("span");
+              grain.className = "akshinthalu-grain is-corner-toss";
+              const len = 12 + Math.random() * 6;
+              const thick = 4.8 + Math.random() * 2.2;
+
+              // Aim parabolic apex right over the bride & groom's heads
+              const apexX = targetCenterX + (Math.random() - 0.5) * 420;
+              const apexY = targetHeadY - 90 + (Math.random() - 0.5) * 140;
+              const arcDx = apexX - originX;
+              const arcDy = apexY - originY;
+
+              // Gentle flutter downward after reaching the apex over their heads
+              const endDx = arcDx + (isLeft ? 1 : -1) * (35 + Math.random() * 95);
+              const endDy = arcDy + (160 + Math.random() * 190);
+
+              grain.style.width = `${len.toFixed(1)}px`;
+              grain.style.height = `${thick.toFixed(1)}px`;
+              grain.style.left = `${originX.toFixed(1)}px`;
+              grain.style.top = `${originY.toFixed(1)}px`;
+              grain.style.setProperty("--arc-x", `${arcDx.toFixed(1)}px`);
+              grain.style.setProperty("--arc-y", `${arcDy.toFixed(1)}px`);
+              grain.style.setProperty("--end-x", `${endDx.toFixed(1)}px`);
+              grain.style.setProperty("--end-y", `${endDy.toFixed(1)}px`);
+              grain.style.setProperty("--r0", `${(Math.random() * 160).toFixed(0)}deg`);
+              grain.style.setProperty("--r-mid", `${(180 + Math.random() * 200).toFixed(0)}deg`);
+              grain.style.setProperty("--r1", `${(360 + Math.random() * 280).toFixed(0)}deg`);
+              grain.style.setProperty("--dur", `${(1280 + Math.random() * 380).toFixed(0)}ms`);
+
+              targetLayer.appendChild(grain);
+              setTimeout(() => {
+                if (grain.parentNode) grain.parentNode.removeChild(grain);
+              }, 1750);
+            }, delay);
+          }
+        });
+      }
+
+      function spawnFeastSteamAndSpices(targetLayer, areaW, areaH) {
+        if (!targetLayer) return;
+
+        // 1. Rising warm aromatic steam wisps curling upward from the feast card
+        const steamCount = IS_MOBILE ? 10 : 16;
+        for (let i = 0; i < steamCount; i++) {
+          const delay = i * 65 + Math.random() * 90;
+          setTimeout(() => {
+            const wisp = document.createElement("span");
+            wisp.className = "feast-steam-wisp";
+            const size = 44 + Math.random() * 38;
+            const startX = 68 + Math.random() * (areaW - 136);
+            const startY = areaH * (0.58 + Math.random() * 0.22);
+            const sway = (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 22);
+            const riseY = -(130 + Math.random() * 110);
+
+            wisp.style.width = `${size.toFixed(1)}px`;
+            wisp.style.height = `${(size * 1.25).toFixed(1)}px`;
+            wisp.style.left = `${startX.toFixed(1)}px`;
+            wisp.style.top = `${startY.toFixed(1)}px`;
+            wisp.style.setProperty("--sway", `${sway.toFixed(1)}px`);
+            wisp.style.setProperty("--rise-y", `${riseY.toFixed(1)}px`);
+            wisp.style.setProperty("--dur", `${(1250 + Math.random() * 450).toFixed(0)}ms`);
+
+            targetLayer.appendChild(wisp);
+            setTimeout(() => {
+              if (wisp.parentNode) wisp.parentNode.removeChild(wisp);
+            }, 1750);
+          }, delay);
+        }
+
+        // 2. Golden-crimson Saffron threads (Kesar) & green Cardamom flakes drifting down
+        const spiceCount = IS_MOBILE ? 22 : 34;
+        for (let i = 0; i < spiceCount; i++) {
+          const delay = Math.random() * 420;
+          setTimeout(() => {
+            const isSaffron = i % 3 !== 0;
+            const flake = document.createElement("span");
+            flake.className = isSaffron ? "saffron-thread-flake" : "cardamom-pod-flake";
+
+            const w = isSaffron ? (12 + Math.random() * 7) : (7 + Math.random() * 4);
+            const h = isSaffron ? 2.6 : (5 + Math.random() * 3);
+            const startX = 46 + Math.random() * (areaW - 92);
+            const startY = 58 + Math.random() * 95;
+            const dx = (Math.random() - 0.5) * 64;
+            const dy = areaH * (0.42 + Math.random() * 0.34);
+
+            flake.style.width = `${w.toFixed(1)}px`;
+            flake.style.height = `${h.toFixed(1)}px`;
+            flake.style.left = `${startX.toFixed(1)}px`;
+            flake.style.top = `${startY.toFixed(1)}px`;
+            flake.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+            flake.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+            flake.style.setProperty("--r0", `${(Math.random() * 180).toFixed(0)}deg`);
+            flake.style.setProperty("--r1", `${(160 + Math.random() * 280).toFixed(0)}deg`);
+            flake.style.setProperty("--dur", `${(1100 + Math.random() * 380).toFixed(0)}ms`);
+
+            targetLayer.appendChild(flake);
+            setTimeout(() => {
+              if (flake.parentNode) flake.parentNode.removeChild(flake);
+            }, 1550);
+          }, delay);
+        }
+      }
+
+      /* ======================================================================
+6C. INTERACTIVE ROYAL FOIL & BANANA LEAF SCRATCH CARD ENGINE
          ====================================================================== */
       function attachScratchCard(options) {
         const {
           container,
           zoneClass,
+          theme,
           promptText,
           hintText,
           brushRadius,
           revealThreshold,
           isBanner,
+          isPillar,
           onRevealed
         } = options;
 
         if (!container) return null;
 
+        const isLeafTheme = theme === "banana-leaf";
+        const isPattuTheme = theme === "pattu-silk";
+        const themeClass = isLeafTheme ? " banana-leaf-theme" : (isPattuTheme ? " pattu-silk-theme" : "");
         const wrap = document.createElement("div");
-        wrap.className = `scratch-overlay-wrap ${zoneClass}`;
+        wrap.className = `scratch-overlay-wrap ${zoneClass}${themeClass}`;
 
         const canvas = document.createElement("canvas");
         canvas.className = "scratch-canvas";
@@ -3263,9 +3873,19 @@
         badge.className = "scratch-prompt-badge";
         badge.innerHTML = `
           <div class="scratch-badge-icon" aria-hidden="true">
-            <svg width="${isBanner ? 24 : 18}" height="${isBanner ? 24 : 18}" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="currentColor"/>
-            </svg>
+            ${isLeafTheme
+              ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                   <path d="M20 4C11 4 5 9.5 4 19c9.5-1 15-7 16-15z" fill="currentColor"/>
+                   <path d="M4 19L16 8" stroke="#f7ffe6" stroke-width="1.8" stroke-linecap="round"/>
+                 </svg>`
+              : (isPattuTheme
+                ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                     <path d="M12 3C9.2 7.2 7.5 10.4 7.5 13.5a4.5 4.5 0 0 0 9 0C16.5 10.4 14.8 7.2 12 3z" fill="currentColor"/>
+                     <circle cx="12" cy="14" r="1.8" fill="#8c1125"/>
+                   </svg>`
+                : `<svg width="${isBanner ? 24 : 18}" height="${isBanner ? 24 : 18}" viewBox="0 0 24 24" fill="none">
+                     <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="currentColor"/>
+                   </svg>`)}
           </div>
           <div class="scratch-badge-text">${promptText}</div>
           <div class="scratch-badge-hint">${hintText || "Rub gently to reveal"}</div>
@@ -3284,125 +3904,319 @@
         container.appendChild(wrap);
 
         const dpr = IS_MOBILE ? 1 : 1.25;
-        const w = Math.max(120, Math.round(wrap.offsetWidth || (isBanner ? 1515 : 272)));
-        const h = Math.max(120, Math.round(wrap.offsetHeight || (isBanner ? 1010 : 368)));
+        const w = Math.max(120, Math.round(wrap.offsetWidth || (isBanner ? 1515 : 340)));
+        const h = Math.max(120, Math.round(wrap.offsetHeight || (isBanner ? 1010 : 526)));
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
 
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         if (!ctx) return null;
 
-        ctx.save();
-        ctx.scale(dpr, dpr);
-
-        // Rich royal gold & antique bronze metallic foil gradient
-        const foilGrad = ctx.createLinearGradient(0, 0, w, h);
-        foilGrad.addColorStop(0, "#e5b869");
-        foilGrad.addColorStop(0.24, "#f7dc9c");
-        foilGrad.addColorStop(0.5, "#c98b3e");
-        foilGrad.addColorStop(0.76, "#f3d18a");
-        foilGrad.addColorStop(1, "#b47329");
-        ctx.fillStyle = foilGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Subtle diagonal metallic sheen bands
-        const sheenGrad = ctx.createLinearGradient(0, h, w, 0);
-        sheenGrad.addColorStop(0, "rgba(255, 250, 230, 0)");
-        sheenGrad.addColorStop(0.45, "rgba(255, 250, 230, 0.28)");
-        sheenGrad.addColorStop(0.55, "rgba(255, 250, 230, 0.04)");
-        sheenGrad.addColorStop(1, "rgba(255, 250, 230, 0)");
-        ctx.fillStyle = sheenGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Embossed royal mandala filigree watermark on the foil
-        ctx.save();
-        ctx.translate(w / 2, h * (isBanner ? 0.46 : 0.52));
-        ctx.strokeStyle = "rgba(255, 248, 224, 0.28)";
-        ctx.lineWidth = isBanner ? 2 : 1.25;
-        const maxR = isBanner ? 260 : 104;
-        [0.45, 0.72, 1].forEach((scaleR) => {
-          ctx.beginPath();
-          ctx.arc(0, 0, maxR * scaleR, 0, Math.PI * 2);
-          ctx.stroke();
-        });
-        const petals = 16;
-        for (let p = 0; p < petals; p++) {
-          const a = (p / petals) * Math.PI * 2;
+        function paintFoilSurface(silhouetteCanvas) {
           ctx.save();
-          ctx.rotate(a);
-          ctx.beginPath();
-          ctx.ellipse(0, -maxR * 0.72, maxR * 0.11, maxR * 0.25, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-        ctx.restore();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.scale(dpr, dpr);
 
-        // Fine stippled foil grain texture
-        ctx.fillStyle = "rgba(95, 37, 15, 0.075)";
-        const step = isBanner ? 14 : 9;
-        for (let gx = 4; gx < w; gx += step) {
-          for (let gy = 4; gy < h; gy += step) {
-            if (((gx * 7 + gy * 13) % 5) === 0) {
-              ctx.fillRect(gx, gy, 1.5, 1.5);
+          if (isLeafTheme) {
+            // Lush emerald-green South Indian Banana Leaf (Arati Aaku) surface
+            const leafGrad = ctx.createLinearGradient(0, 0, w, h);
+            leafGrad.addColorStop(0, "#3b7d34");
+            leafGrad.addColorStop(0.28, "#4c9942");
+            leafGrad.addColorStop(0.52, "#2e6b29");
+            leafGrad.addColorStop(0.78, "#468f3c");
+            leafGrad.addColorStop(1, "#22541e");
+            ctx.fillStyle = leafGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Natural glossy sunlight sheen across the banana leaf
+            const sheenGrad = ctx.createLinearGradient(0, h * 0.85, w, h * 0.15);
+            sheenGrad.addColorStop(0, "rgba(224, 255, 190, 0)");
+            sheenGrad.addColorStop(0.45, "rgba(224, 255, 190, 0.24)");
+            sheenGrad.addColorStop(0.56, "rgba(224, 255, 190, 0.04)");
+            sheenGrad.addColorStop(1, "rgba(224, 255, 190, 0)");
+            ctx.fillStyle = sheenGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Central midrib stem running vertically through the leaf
+            const midX = w * 0.5;
+            const midribGrad = ctx.createLinearGradient(midX - 7, 0, midX + 7, 0);
+            midribGrad.addColorStop(0, "rgba(182, 224, 126, 0.15)");
+            midribGrad.addColorStop(0.5, "rgba(210, 242, 152, 0.68)");
+            midribGrad.addColorStop(1, "rgba(24, 68, 22, 0.35)");
+            ctx.fillStyle = midribGrad;
+            ctx.fillRect(midX - 5, 0, 10, h);
+
+            // Parallel lateral leaf veins branching outward from the midrib
+            for (let vy = 20; vy < h + 40; vy += 13) {
+              // Left side veins
+              ctx.strokeStyle = "rgba(198, 236, 144, 0.28)";
+              ctx.lineWidth = 1.15;
+              ctx.beginPath();
+              ctx.moveTo(midX - 3, vy);
+              ctx.quadraticCurveTo(w * 0.24, vy - 12, 0, vy - 26);
+              ctx.stroke();
+
+              ctx.strokeStyle = "rgba(18, 52, 16, 0.24)";
+              ctx.beginPath();
+              ctx.moveTo(midX - 3, vy + 2);
+              ctx.quadraticCurveTo(w * 0.24, vy - 10, 0, vy - 24);
+              ctx.stroke();
+
+              // Right side veins
+              ctx.strokeStyle = "rgba(198, 236, 144, 0.28)";
+              ctx.beginPath();
+              ctx.moveTo(midX + 3, vy);
+              ctx.quadraticCurveTo(w * 0.76, vy - 12, w, vy - 26);
+              ctx.stroke();
+
+              ctx.strokeStyle = "rgba(18, 52, 16, 0.24)";
+              ctx.beginPath();
+              ctx.moveTo(midX + 3, vy + 2);
+              ctx.quadraticCurveTo(w * 0.76, vy - 10, w, vy - 24);
+              ctx.stroke();
+            }
+
+            // Fresh morning water dewdrops resting on the banana leaf
+            const dewdrops = [
+              { x: w * 0.26, y: h * 0.26, r: 4.5 },
+              { x: w * 0.74, y: h * 0.31, r: 5.5 },
+              { x: w * 0.22, y: h * 0.67, r: 5.0 },
+              { x: w * 0.78, y: h * 0.72, r: 4.0 },
+              { x: w * 0.34, y: h * 0.81, r: 3.5 }
+            ];
+            dewdrops.forEach((d) => {
+              const dropGrad = ctx.createRadialGradient(d.x - d.r * 0.3, d.y - d.r * 0.3, 0.5, d.x, d.y, d.r);
+              dropGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+              dropGrad.addColorStop(0.55, "rgba(226, 252, 204, 0.45)");
+              dropGrad.addColorStop(1, "rgba(20, 62, 20, 0.28)");
+              ctx.fillStyle = dropGrad;
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          } else if (isPattuTheme) {
+            // Sacred Turmeric-Kumkum Kanchipuram Silk Pattu Veil (Pasupu-Kumkuma)
+            const silkGrad = ctx.createLinearGradient(0, 0, w, h);
+            silkGrad.addColorStop(0, "#9c142b");
+            silkGrad.addColorStop(0.28, "#c41e3a");
+            silkGrad.addColorStop(0.52, "#870e22");
+            silkGrad.addColorStop(0.78, "#b81b35");
+            silkGrad.addColorStop(1, "#6e0a1a");
+            ctx.fillStyle = silkGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Fine woven silk horizontal & vertical thread shimmer
+            ctx.fillStyle = "rgba(255, 215, 130, 0.06)";
+            for (let sy = 0; sy < h; sy += 4) {
+              ctx.fillRect(0, sy, w, 1);
+            }
+            ctx.fillStyle = "rgba(70, 4, 14, 0.12)";
+            for (let sx = 0; sx < w; sx += 5) {
+              ctx.fillRect(sx, 0, 1, h);
+            }
+
+            // Golden Kanchipuram Zari Temple Border bands across top & bottom
+            const zariTop = ctx.createLinearGradient(0, 56, 0, 118);
+            zariTop.addColorStop(0, "rgba(245, 192, 74, 0.15)");
+            zariTop.addColorStop(0.5, "rgba(255, 218, 115, 0.55)");
+            zariTop.addColorStop(1, "rgba(245, 192, 74, 0.15)");
+            ctx.fillStyle = zariTop;
+            ctx.fillRect(0, 56, w, 62);
+
+            const zariBot = ctx.createLinearGradient(0, h - 140, 0, h - 78);
+            zariBot.addColorStop(0, "rgba(245, 192, 74, 0.15)");
+            zariBot.addColorStop(0.5, "rgba(255, 218, 115, 0.55)");
+            zariBot.addColorStop(1, "rgba(245, 192, 74, 0.15)");
+            ctx.fillStyle = zariBot;
+            ctx.fillRect(0, h - 140, w, 62);
+
+            // Golden Zari diamond motifs along the silk borders
+            ctx.strokeStyle = "rgba(255, 234, 165, 0.72)";
+            ctx.lineWidth = 1.4;
+            for (let dx = 22; dx < w - 10; dx += 26) {
+              [87, h - 109].forEach((dy) => {
+                ctx.beginPath();
+                ctx.moveTo(dx, dy - 10);
+                ctx.lineTo(dx + 9, dy);
+                ctx.lineTo(dx, dy + 10);
+                ctx.lineTo(dx - 9, dy);
+                ctx.closePath();
+                ctx.stroke();
+              });
+            }
+
+            // Central glowing Pasupu (Turmeric Gold) & Kumkuma (Vermilion) sacred aura
+            const cx = w * 0.5;
+            const cy = h * 0.48;
+            const pasupuHalo = ctx.createRadialGradient(cx, cy, 8, cx, cy, 138);
+            pasupuHalo.addColorStop(0, "rgba(255, 214, 64, 0.58)");
+            pasupuHalo.addColorStop(0.52, "rgba(245, 166, 35, 0.24)");
+            pasupuHalo.addColorStop(1, "rgba(245, 166, 35, 0)");
+            ctx.fillStyle = pasupuHalo;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 138, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Golden Zari lotus mandala ring around the sacred Tilak
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.strokeStyle = "rgba(255, 228, 140, 0.52)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, 108, 0, Math.PI * 2);
+            ctx.stroke();
+            for (let p = 0; p < 16; p++) {
+              ctx.save();
+              ctx.rotate((p / 16) * Math.PI * 2);
+              ctx.beginPath();
+              ctx.ellipse(0, -82, 11, 24, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
+          } else {
+            // Rich royal gold & antique bronze metallic foil gradient
+            const foilGrad = ctx.createLinearGradient(0, 0, w, h);
+            foilGrad.addColorStop(0, "#e5b869");
+            foilGrad.addColorStop(0.24, "#f7dc9c");
+            foilGrad.addColorStop(0.5, "#c98b3e");
+            foilGrad.addColorStop(0.76, "#f3d18a");
+            foilGrad.addColorStop(1, "#b47329");
+            ctx.fillStyle = foilGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle diagonal metallic sheen bands
+            const sheenGrad = ctx.createLinearGradient(0, h, w, 0);
+            sheenGrad.addColorStop(0, "rgba(255, 250, 230, 0)");
+            sheenGrad.addColorStop(0.45, "rgba(255, 250, 230, 0.28)");
+            sheenGrad.addColorStop(0.55, "rgba(255, 250, 230, 0.04)");
+            sheenGrad.addColorStop(1, "rgba(255, 250, 230, 0)");
+            ctx.fillStyle = sheenGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Embossed royal mandala filigree watermark on the foil
+            ctx.save();
+            ctx.translate(w / 2, h * (isBanner ? 0.46 : 0.48));
+            ctx.strokeStyle = "rgba(255, 248, 224, 0.28)";
+            ctx.lineWidth = isBanner ? 2 : 1.25;
+            const maxR = isBanner ? 260 : 104;
+            [0.45, 0.72, 1].forEach((scaleR) => {
+              ctx.beginPath();
+              ctx.arc(0, 0, maxR * scaleR, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+            const petals = 16;
+            for (let p = 0; p < petals; p++) {
+              const a = (p / petals) * Math.PI * 2;
+              ctx.save();
+              ctx.rotate(a);
+              ctx.beginPath();
+              ctx.ellipse(0, -maxR * 0.72, maxR * 0.11, maxR * 0.25, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
+
+            // Fine stippled foil grain texture
+            ctx.fillStyle = "rgba(95, 37, 15, 0.075)";
+            const step = isBanner ? 14 : 9;
+            for (let gx = 4; gx < w; gx += step) {
+              for (let gy = 4; gy < h; gy += step) {
+                if (((gx * 7 + gy * 13) % 5) === 0) {
+                  ctx.fillRect(gx, gy, 1.5, 1.5);
+                }
+              }
             }
           }
+
+          if (isPillar && silhouetteCanvas) {
+            // Clip surface to exact pillar frame silhouette and carve a crisp white border separator
+            ctx.globalCompositeOperation = "destination-in";
+            ctx.drawImage(silhouetteCanvas, 0, 0, w, h);
+
+            ctx.globalCompositeOperation = "source-atop";
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 7;
+            ctx.strokeRect(0, 0, w, h);
+
+            // Trace eroded silhouette edge to draw crisp white separator line inside the frame border
+            const edgeCanvas = document.createElement("canvas");
+            edgeCanvas.width = w;
+            edgeCanvas.height = h;
+            const ectx = edgeCanvas.getContext("2d");
+            ectx.drawImage(silhouetteCanvas, 0, 0, w, h);
+            ectx.globalCompositeOperation = "source-in";
+            ectx.fillStyle = "#ffffff";
+            ectx.fillRect(0, 0, w, h);
+
+            // Inner cutout shifted inward so only the exact outer contour stroke remains white
+            ectx.globalCompositeOperation = "destination-out";
+            ectx.drawImage(silhouetteCanvas, 4, 4, w - 8, h - 8);
+
+            ctx.drawImage(edgeCanvas, 0, 0, w, h);
+            ctx.globalCompositeOperation = "source-over";
+          } else if (isBanner) {
+            ctx.strokeStyle = "rgba(255, 246, 222, 0.72)";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([8, 6]);
+            ctx.strokeRect(24, 24, w - 48, h - 48);
+            ctx.setLineDash([]);
+          }
+
+          ctx.restore();
         }
 
-        // Embossed inner decorative border
-        ctx.strokeStyle = "rgba(255, 246, 222, 0.72)";
-        ctx.lineWidth = isBanner ? 3 : 2;
-        ctx.setLineDash([8, 6]);
-        if (isBanner) {
-          ctx.strokeRect(24, 24, w - 48, h - 48);
-        } else {
-          const pad = 12;
-          const r = (w - pad * 2) / 2;
-          ctx.beginPath();
-          ctx.moveTo(pad, h - pad);
-          ctx.lineTo(pad, pad + r);
-          ctx.arc(w / 2, pad + r, r, Math.PI, 0, false);
-          ctx.lineTo(w - pad, h - pad);
-          ctx.closePath();
-          ctx.stroke();
+        paintFoilSurface(null);
+        if (isPillar) {
+          getPillarSilhouetteCanvas().then((sil) => {
+            if (sil && !isRevealed && strokeCount === 0) {
+              paintFoilSurface(sil);
+            }
+          });
         }
-        ctx.setLineDash([]);
-        ctx.restore();
 
         let isDrawing = false;
         let isRevealed = false;
         let lastPoint = null;
         let strokeCount = 0;
 
-        function spawnGoldSparkles(cssX, cssY, count, isCelebration) {
-          if (IS_MOBILE && fxLayer.childElementCount > 18 && !isCelebration) return;
-          const colors = ["#fff4cc", "#ffd875", "#e5a94c", "#f59bb0", "#ffe9a3"];
+        function spawnGoldSparkles(cssX, cssY, count) {
+          if (IS_MOBILE && fxLayer.childElementCount > 18) return;
+          const colors = isLeafTheme
+            ? ["#e8ffd1", "#a3d96c", "#fff3b0", "#6ab038"]
+            : (isPattuTheme
+              ? ["#ffd84d", "#ff4d6d", "#ffe885", "#e6193c"]
+              : ["#fff4cc", "#ffd875", "#e5a94c", "#ffe9a3"]);
           for (let i = 0; i < count; i++) {
             const dot = document.createElement("span");
-            const isPetal = isCelebration && i % 3 === 0;
-            dot.className = isPetal ? "foil-sparkle is-petal" : "foil-sparkle";
-            const size = isPetal
-              ? (isBanner ? 13 : 9)
-              : (isBanner ? 7 : 5) + Math.random() * 4;
+            dot.className = "foil-sparkle";
+            const size = (isBanner ? 7 : 5) + Math.random() * 4;
             const angle = Math.random() * Math.PI * 2;
-            const dist = (isCelebration ? (isBanner ? 160 : 85) : 34) * (0.4 + Math.random() * 0.8);
+            const dist = 34 * (0.4 + Math.random() * 0.8);
             const dx = Math.cos(angle) * dist;
-            const dy = Math.sin(angle) * dist + (isCelebration ? 35 : 18);
+            const dy = Math.sin(angle) * dist + 18;
 
             dot.style.width = `${size.toFixed(1)}px`;
-            dot.style.height = `${(isPetal ? size * 0.65 : size).toFixed(1)}px`;
+            dot.style.height = `${size.toFixed(1)}px`;
             dot.style.left = `${cssX.toFixed(1)}px`;
             dot.style.top = `${cssY.toFixed(1)}px`;
-            dot.style.background = isPetal ? "#f27c98" : colors[i % colors.length];
-            dot.style.boxShadow = "0 0 6px rgba(255, 232, 165, 0.85)";
+            dot.style.background = colors[i % colors.length];
+            dot.style.boxShadow = isLeafTheme
+              ? "0 0 6px rgba(190, 245, 145, 0.85)"
+              : (isPattuTheme
+                ? "0 0 7px rgba(255, 214, 70, 0.9)"
+                : "0 0 6px rgba(255, 232, 165, 0.85)");
             dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
             dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
             dot.style.setProperty("--rot", `${(Math.random() * 320 - 160).toFixed(0)}deg`);
-            dot.style.setProperty("--dur", `${(isCelebration ? 1050 : 620) + Math.random() * 250}ms`);
+            dot.style.setProperty("--dur", `${(620 + Math.random() * 250).toFixed(0)}ms`);
 
             fxLayer.appendChild(dot);
             setTimeout(() => {
               if (dot.parentNode) dot.parentNode.removeChild(dot);
-            }, 1350);
+            }, 950);
           }
         }
 
@@ -3444,7 +4258,7 @@
           strokeCount++;
 
           if (strokeCount % 2 === 0) {
-            spawnGoldSparkles(pt.cssX, pt.cssY, IS_MOBILE ? 2 : 3, false);
+            spawnGoldSparkles(pt.cssX, pt.cssY, IS_MOBILE ? 2 : 3);
             playFoilBrushTick();
           }
 
@@ -3458,7 +4272,6 @@
           isRevealed = true;
           isDrawing = false;
           wrap.classList.remove("is-scratching");
-          spawnGoldSparkles(w * 0.5, h * 0.48, IS_MOBILE ? 18 : 30, true);
           playScratchRevealSparkle();
           if (typeof onRevealed === "function") onRevealed();
 
@@ -3485,7 +4298,9 @@
                 if (imgData[alphaIdx] < 90) cleared++;
               }
             }
-            if (total > 0 && cleared / total >= (revealThreshold || 0.46)) {
+            // Pillar cards have ~28% transparent corners outside the arch silhouette
+            const effectiveRatio = isPillar ? (cleared / Math.max(1, total) - 0.25) / 0.75 : cleared / Math.max(1, total);
+            if (total > 0 && effectiveRatio >= (revealThreshold || 0.44)) {
               revealComplete();
             }
           } catch (e) {}
@@ -3536,7 +4351,6 @@
         canvas.addEventListener("touchend", handleEnd);
         canvas.addEventListener("touchcancel", handleEnd);
 
-        // Prevent card click navigation while scratching or on touch-release
         wrap.addEventListener("pointerdown", (e) => e.stopPropagation());
         wrap.addEventListener("pointerup", (e) => e.stopPropagation());
         wrap.addEventListener("click", (e) => {
@@ -3621,20 +4435,31 @@
               </div>
               <div class="pillar-link">More details below</div>
             </div>
+            <div class="scratch-fx-layer"></div>
           `;
+
+          const cardFxLayer = card.querySelector(".scratch-fx-layer");
 
           attachScratchCard({
             container: card,
             zoneClass: "pillar-scratch-zone",
+            theme: ev.title === "Lunch" ? "banana-leaf" : "pattu-silk",
             promptText: ev.scratchPrompt,
-            hintText: "Rub to unveil",
-            brushRadius: 28,
-            revealThreshold: 0.44,
+            hintText: ev.title === "Lunch" ? "Rub the banana leaf" : "Rub the silk veil",
+            brushRadius: 30,
+            revealThreshold: 0.42,
             isBanner: false,
+            isPillar: true,
             onRevealed: () => {
               isCardScratched = true;
               revealedAt = performance.now();
-              showToast(`${ev.title} details revealed! ✨`);
+              if (ev.title === "Wedding") {
+                spawnRosePetalsShower(cardFxLayer, 340, 526);
+                showToast("Wedding Muhurtham revealed! 🌹✨");
+              } else {
+                spawnFeastSteamAndSpices(cardFxLayer, 340, 526);
+                showToast("Vindu Bhojanam (Lunch) details revealed! 🍃✨");
+              }
             }
           });
 
@@ -3786,14 +4611,16 @@
          ====================================================================== */
       function initBannerFallback() {
         const bannerContainer = document.getElementById("couple-photo-banner");
+        const bannerFxLayer = document.getElementById("banner-blessing-fx");
         const img = document.getElementById("plx-s4-banner-img");
         const fallbackBox = document.getElementById("banner-local-fallback");
         const uploadBtn = document.getElementById("banner-upload-btn");
         const fileInput = document.getElementById("banner-file-input");
         if (!img) return;
 
+        let bannerScratchCtrl = null;
         if (bannerContainer) {
-          attachScratchCard({
+          bannerScratchCtrl = attachScratchCard({
             container: bannerContainer,
             zoneClass: "banner-scratch-zone",
             promptText: "Scratch here for photo",
@@ -3801,11 +4628,24 @@
             brushRadius: 72,
             revealThreshold: 0.45,
             isBanner: true,
+            isPillar: false,
             onRevealed: () => {
-              showToast("Manoj & Pranaya 🪷✨");
+              spawnAkshinthaluShower(bannerFxLayer, 1515, 1010);
+              showToast("Shubhamasthu! Sacred Akshinthalu showered on Manoj & Pranaya 🌾✨");
             }
           });
         }
+
+        window.__triggerCoupleBlessing = () => {
+          if (bannerScratchCtrl && typeof bannerScratchCtrl.revealComplete === "function") {
+            bannerScratchCtrl.revealComplete();
+          }
+          spawnCornerAkshinthaluToss(bannerFxLayer, 1515, 1010);
+          spawnRosePetalsShower(bannerFxLayer, 1515, 1010);
+          playBellChime(523.25);
+          setTimeout(() => playBellChime(659.25), 180);
+          showToast("Sacred Akshinthalu showered on Manoj & Pranaya 🌾🪷✨");
+        };
 
         let triedAltUrl = false;
         img.addEventListener("error", () => {
@@ -3989,6 +4829,97 @@
       }
 
       /* ======================================================================
+12B. INTERACTIVE LOTUS POND RIPPLES & COUNTDOWN BLESSING / CALENDAR BUTTONS
+         ====================================================================== */
+      function initLotusPondAndActions() {
+        const pondArea = document.getElementById("countdown-pond-area");
+        const rippleLayer = document.getElementById("pond-ripple-layer");
+        const blessBtn = document.getElementById("btn-shower-blessings");
+        const calBtn = document.getElementById("btn-add-calendar");
+
+        if (pondArea && rippleLayer) {
+          const triggerPondRipple = (clientX, clientY) => {
+            const rect = pondArea.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((clientX - rect.left) / rect.width) * 1515;
+            const y = ((clientY - rect.top) / rect.height) * 1646;
+
+            for (let r = 0; r < 2; r++) {
+              setTimeout(() => {
+                const ring = document.createElement("span");
+                ring.className = "pond-ripple-ring";
+                ring.style.left = `${x.toFixed(1)}px`;
+                ring.style.top = `${y.toFixed(1)}px`;
+                rippleLayer.appendChild(ring);
+                setTimeout(() => {
+                  if (ring.parentNode) ring.parentNode.removeChild(ring);
+                }, 1700);
+              }, r * 240);
+            }
+
+            const lotus = document.createElement("span");
+            lotus.className = "pond-lotus-bloom";
+            lotus.textContent = "🪷";
+            lotus.style.left = `${x.toFixed(1)}px`;
+            lotus.style.top = `${y.toFixed(1)}px`;
+            rippleLayer.appendChild(lotus);
+            setTimeout(() => {
+              if (lotus.parentNode) lotus.parentNode.removeChild(lotus);
+            }, 2200);
+
+            playBellChime(659.25);
+          };
+
+          pondArea.addEventListener("click", (e) => {
+            triggerPondRipple(e.clientX, e.clientY);
+          });
+        }
+
+        if (blessBtn) {
+          blessBtn.addEventListener("click", () => {
+            const bannerTargetTop = 8680 * currentScale;
+            window.scrollTo({ top: bannerTargetTop, behavior: "smooth" });
+            setTimeout(() => {
+              if (typeof window.__triggerCoupleBlessing === "function") {
+                window.__triggerCoupleBlessing();
+              }
+            }, 550);
+          });
+        }
+
+        if (calBtn) {
+          calBtn.addEventListener("click", () => {
+            const icsContent = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Manoj Weds Pranaya//Wedding Invitation//EN",
+              "BEGIN:VEVENT",
+              "UID:manoj-weds-pranaya-20261217@wedding",
+              "DTSTAMP:20261201T000000Z",
+              "DTSTART:20261217T053000Z",
+              "DTEND:20261217T173000Z",
+              "SUMMARY:Manoj weds Pranaya - Wedding Celebration",
+              "DESCRIPTION:Lunch from 11:00 AM at Groom's Home, Yerraboinapalli, Kalluru. Wedding Muhurtham at 08:07 PM at VKR Convention Hall, Kalluru.",
+              "LOCATION:VKR Convention Hall, Kalluru, Khammam District, Telangana",
+              "END:VEVENT",
+              "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Manoj_Weds_Pranaya_17Dec2026.ics";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast("Wedding date saved to your calendar! 📅✨");
+          });
+        }
+      }
+
+      /* ======================================================================
 13. SCROLL REVEAL OBSERVER & UPWARD PARALLAX ENGINE
          ====================================================================== */
       function initScrollReveals() {
@@ -4027,6 +4958,7 @@
 
         const mandalaL = document.getElementById("mandala-left-img");
         const mandalaR = document.getElementById("mandala-right-img");
+        const s3Mandap = document.getElementById("plx-s3-mandap");
         const messageTextEl = document.getElementById("message-scroll-text");
         const s4BannerImg = document.getElementById("plx-s4-banner-img");
 
@@ -4071,11 +5003,15 @@
             }
           }
 
-          // 3. Mandalas & Scroll-Illuminated Message Words
+          // 3. Mandalas, Gentle Mandap Breeze Sway & Scroll-Illuminated Message Words
           if (stageScroll >= 4800 && stageScroll <= 8800) {
             const mandAngle = stageScroll * 0.045;
             if (mandalaL) mandalaL.style.transform = `rotate(${mandAngle.toFixed(1)}deg)`;
             if (mandalaR) mandalaR.style.transform = `rotate(${(-mandAngle).toFixed(1)}deg)`;
+            if (s3Mandap) {
+              const swayDeg = Math.sin(stageScroll * 0.0045) * 0.65;
+              s3Mandap.style.transform = `rotate(${swayDeg.toFixed(3)}deg) scale(1.015)`;
+            }
 
             if (messageWordEls.length && messageTextEl) {
               const rect = messageTextEl.getBoundingClientRect();
@@ -4122,6 +5058,7 @@
         initRoyalEntrance();
         initInviteGeneratorModal();
         initFlockingBirds();
+        initTempleDiyaEmbers();
         initWavingFlag();
         initAudioWidget();
         initHangingBells();
@@ -4132,6 +5069,7 @@
         initBannerFallback();
         initLocationMap();
         initCountdown();
+        initLotusPondAndActions();
         initScrollReveals();
         initParallaxEngine();
       }
