@@ -1522,6 +1522,41 @@
       z-index: 1;
     }
 
+    .banner-bless-btn {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 22px 42px;
+      border-radius: 999px;
+      border: 2.5px solid #dda45d;
+      background: linear-gradient(135deg, #ab5626 0%, #7d3310 100%);
+      color: #fff6e6;
+      font-family: "Gotham Book", "Montserrat", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(45, 14, 3, 0.42), 0 0 0 3px rgba(255, 246, 230, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+
+    .banner-bless-btn:hover {
+      transform: translateX(-50%) translateY(-3px) scale(1.03);
+      box-shadow: 0 20px 44px rgba(45, 14, 3, 0.5), 0 0 0 4px rgba(255, 246, 230, 0.5);
+    }
+
+    .banner-bless-btn:active {
+      transform: translateX(-50%) scale(0.97);
+    }
+
     .banner-local-fallback {
       position: absolute;
       top: 420px;
@@ -1669,13 +1704,15 @@
       flex: 1 1 44%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
+      height: 430px;
     }
 
     .venue-info-card {
       position: relative;
-      flex: 1;
-      padding: 24px 60px 24px 26px;
+      flex: 0 0 auto;
+      padding: 20px 68px 20px 26px;
       border-radius: 18px;
       background: #e4bc83;
       color: #5f250f;
@@ -1687,29 +1724,30 @@
 
     .venue-name {
       font-family: "Gotham Book", "Montserrat", sans-serif;
-      font-size: 23px;
-      font-weight: 400;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.3;
       color: #4a1a08;
       margin-bottom: 8px;
     }
 
     .venue-address {
       font-family: "Gotham Book", "Montserrat", sans-serif;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 400;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #4a1a08;
     }
 
     .btn-copy-addr {
       position: absolute;
-      bottom: 18px;
-      right: 18px;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      bottom: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       border: none;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.38);
       color: #5f250f;
       display: flex;
       align-items: center;
@@ -1718,23 +1756,34 @@
     }
 
     .venue-tabs {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .venue-tab-btn {
       width: 100%;
-      padding: 16px 20px;
-      border-radius: 16px;
-      border: 1px solid #d8c3a5;
+      flex: 1;
+      padding: 22px 24px;
+      border-radius: 18px;
+      border: 1.5px solid #d8c3a5;
       background: #ffffff;
       color: #5f250f;
       font-family: "Gotham Book", "Montserrat", sans-serif;
-      font-size: 15px;
-      font-weight: 400;
+      font-size: 33px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .venue-tab-btn:hover {
+      transform: translateY(-2px);
     }
     .venue-tab-btn.active {
       border-color: #ab5626;
@@ -2505,6 +2554,10 @@
             style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"
           />
           <div class="scratch-fx-layer" id="banner-blessing-fx"></div>
+          <button type="button" class="banner-bless-btn" id="btn-banner-shower-blessings">
+            <span>Shower Blessings</span>
+            <span aria-hidden="true">🪷✨</span>
+          </button>
           <div class="banner-local-fallback" id="banner-local-fallback">
             <div style="font-family:'Gotham Book','Montserrat',sans-serif;font-size:26px;">Couple Photo</div>
             <div style="font-size:15px;opacity:0.85;">If the photo didn't load, choose it locally to preview:</div>
@@ -2592,7 +2645,7 @@
             <div class="ttk-item" style="transition-delay:240ms;">
               <img src="https://framerusercontent.com/images/5uWzJVw11PDVfozRAkpivVBUPw.webp" alt="Parking" loading="lazy" decoding="async" style="width:104px;height:104px;object-fit:cover;display:block;margin-bottom:10px;" />
               <div class="ttk-item-title">Parking</div>
-              <div class="ttk-item-desc">Valet parking for all our guests will be available at the venue</div>
+              <div class="ttk-item-desc">Self-parking for all our guests will be available at the venue</div>
             </div>
           </div>
 
@@ -2650,16 +2703,12 @@
           </div>
 
           <div class="countdown-actions-row">
-            <button type="button" class="cd-action-btn" id="btn-shower-blessings">
-              <span>Shower Blessings</span>
-              <span aria-hidden="true">🪷✨</span>
-            </button>
-            <button type="button" class="cd-action-btn is-secondary" id="btn-add-calendar">
+            <button type="button" class="cd-action-btn" id="btn-add-calendar">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
                 <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
-              <span>Save Date (17 Dec)</span>
+              <span>Add to Calendar</span>
             </button>
           </div>
         </div>
@@ -3727,8 +3776,8 @@
 
       function spawnCornerAkshinthaluToss(targetLayer, areaW, areaH) {
         if (!targetLayer) return;
-        const perCorner = IS_MOBILE ? 34 : 64;
-        // Couple portrait heads are centered horizontally around upper-middle (y ~ 26%-38% of banner)
+        // 10x Akshinthalu intensity from both bottom corners toward the couple's heads
+        const perCorner = IS_MOBILE ? 340 : 640;
         const targetCenterX = areaW * 0.5;
         const targetHeadY = areaH * 0.30;
 
@@ -3738,7 +3787,7 @@
           const originY = areaH - 42;
 
           for (let i = 0; i < perCorner; i++) {
-            const delay = (i / perCorner) * 420 + Math.random() * 90;
+            const delay = (i / perCorner) * 780 + Math.random() * 140;
             setTimeout(() => {
               const grain = document.createElement("span");
               grain.className = "akshinthalu-grain is-corner-toss";
@@ -3746,14 +3795,14 @@
               const thick = 4.8 + Math.random() * 2.2;
 
               // Aim parabolic apex right over the bride & groom's heads
-              const apexX = targetCenterX + (Math.random() - 0.5) * 420;
-              const apexY = targetHeadY - 90 + (Math.random() - 0.5) * 140;
+              const apexX = targetCenterX + (Math.random() - 0.5) * 480;
+              const apexY = targetHeadY - 95 + (Math.random() - 0.5) * 165;
               const arcDx = apexX - originX;
               const arcDy = apexY - originY;
 
               // Gentle flutter downward after reaching the apex over their heads
-              const endDx = arcDx + (isLeft ? 1 : -1) * (35 + Math.random() * 95);
-              const endDy = arcDy + (160 + Math.random() * 190);
+              const endDx = arcDx + (isLeft ? 1 : -1) * (35 + Math.random() * 115);
+              const endDy = arcDy + (160 + Math.random() * 220);
 
               grain.style.width = `${len.toFixed(1)}px`;
               grain.style.height = `${thick.toFixed(1)}px`;
@@ -3766,12 +3815,12 @@
               grain.style.setProperty("--r0", `${(Math.random() * 160).toFixed(0)}deg`);
               grain.style.setProperty("--r-mid", `${(180 + Math.random() * 200).toFixed(0)}deg`);
               grain.style.setProperty("--r1", `${(360 + Math.random() * 280).toFixed(0)}deg`);
-              grain.style.setProperty("--dur", `${(1280 + Math.random() * 380).toFixed(0)}ms`);
+              grain.style.setProperty("--dur", `${(1280 + Math.random() * 420).toFixed(0)}ms`);
 
               targetLayer.appendChild(grain);
               setTimeout(() => {
                 if (grain.parentNode) grain.parentNode.removeChild(grain);
-              }, 1750);
+              }, 1800);
             }, delay);
           }
         });
@@ -3906,7 +3955,9 @@
         wrap.appendChild(canvas);
         wrap.appendChild(fxLayer);
         wrap.appendChild(badge);
-        wrap.appendChild(quickBtn);
+        if (!isBanner) {
+          wrap.appendChild(quickBtn);
+        }
         container.appendChild(wrap);
 
         const dpr = IS_MOBILE ? 1 : 1.25;
@@ -4616,7 +4667,8 @@
 10. COUPLE BANNER PHOTO FALLBACK HANDLER
          ====================================================================== */
       function initBannerFallback() {
-        const bannerContainer = document.getElementById("couple-photo-banner");
+        const bannerWrap = document.getElementById("couple-photo-banner");
+        const bannerBlessBtn = document.getElementById("btn-banner-shower-blessings");
         const bannerFxLayer = document.getElementById("banner-blessing-fx");
         const img = document.getElementById("plx-s4-banner-img");
         const fallbackBox = document.getElementById("banner-local-fallback");
@@ -4625,26 +4677,12 @@
         if (!img) return;
 
         let bannerScratchCtrl = null;
-        if (bannerContainer) {
-          bannerScratchCtrl = attachScratchCard({
-            container: bannerContainer,
-            zoneClass: "banner-scratch-zone",
-            promptText: "Scratch here for photo",
-            hintText: "Swipe across the golden veil to reveal Manoj & Pranaya",
-            brushRadius: 72,
-            revealThreshold: 0.45,
-            isBanner: true,
-            isPillar: false,
-            onRevealed: () => {
-              spawnAkshinthaluShower(bannerFxLayer, 1515, 1010);
-              showToast("Shubhamasthu! Sacred Akshinthalu showered on Manoj & Pranaya 🌾✨");
-            }
-          });
-        }
+        let isBannerPhotoRevealed = false;
 
         window.__triggerCoupleBlessing = () => {
-          if (bannerScratchCtrl && typeof bannerScratchCtrl.revealComplete === "function") {
+          if (!isBannerPhotoRevealed && bannerScratchCtrl && typeof bannerScratchCtrl.revealComplete === "function") {
             bannerScratchCtrl.revealComplete();
+            return;
           }
           spawnCornerAkshinthaluToss(bannerFxLayer, 1515, 1010);
           spawnRosePetalsShower(bannerFxLayer, 1515, 1010);
@@ -4652,6 +4690,31 @@
           setTimeout(() => playBellChime(659.25), 180);
           showToast("Sacred Akshinthalu showered on Manoj & Pranaya 🌾🪷✨");
         };
+
+        if (bannerWrap) {
+          bannerScratchCtrl = attachScratchCard({
+            container: bannerWrap,
+            zoneClass: "banner-scratch-zone",
+            promptText: "Scratch to Reveal Manoj & Pranaya",
+            hintText: "Rub gently across the golden veil",
+            brushRadius: 68,
+            revealThreshold: 0.42,
+            isBanner: true,
+            isPillar: false,
+            onRevealed: () => {
+              isBannerPhotoRevealed = true;
+              window.__triggerCoupleBlessing();
+            }
+          });
+        }
+
+        if (bannerBlessBtn) {
+          bannerBlessBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.__triggerCoupleBlessing();
+          });
+        }
 
         let triedAltUrl = false;
         img.addEventListener("error", () => {
@@ -4840,7 +4903,6 @@
       function initLotusPondAndActions() {
         const pondArea = document.getElementById("countdown-pond-area");
         const rippleLayer = document.getElementById("pond-ripple-layer");
-        const blessBtn = document.getElementById("btn-shower-blessings");
         const calBtn = document.getElementById("btn-add-calendar");
 
         if (pondArea && rippleLayer) {
@@ -4878,18 +4940,6 @@
 
           pondArea.addEventListener("click", (e) => {
             triggerPondRipple(e.clientX, e.clientY);
-          });
-        }
-
-        if (blessBtn) {
-          blessBtn.addEventListener("click", () => {
-            const bannerTargetTop = 8990 * currentScale;
-            window.scrollTo({ top: bannerTargetTop, behavior: "smooth" });
-            setTimeout(() => {
-              if (typeof window.__triggerCoupleBlessing === "function") {
-                window.__triggerCoupleBlessing();
-              }
-            }, 550);
           });
         }
 
