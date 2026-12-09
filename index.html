@@ -2547,11 +2547,9 @@
           <img
             id="plx-s4-banner-img"
             src="https://raw.githubusercontent.com/manojgadde/Wedding/main/1G5A0424.jpg"
-            referrerpolicy="no-referrer"
-            loading="lazy"
             decoding="async"
             alt="Manoj and Pranaya"
-            style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"
+            style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;position:relative;z-index:1;background:#e8cfa9;"
           />
           <div class="scratch-fx-layer" id="banner-blessing-fx"></div>
           <button type="button" class="banner-bless-btn" id="btn-banner-shower-blessings">
@@ -4238,6 +4236,19 @@
         let isRevealed = false;
         let lastPoint = null;
         let strokeCount = 0;
+        let isAutoScratching = false;
+        let autoScratchStarted = false;
+        let autoRafId = null;
+        let cachedSilhouette = null;
+
+        if (isPillar) {
+          getPillarSilhouetteCanvas().then((sil) => {
+            cachedSilhouette = sil;
+            if (sil && !isRevealed && strokeCount === 0) {
+              paintFoilSurface(sil);
+            }
+          });
+        }
 
         function spawnGoldSparkles(cssX, cssY, count) {
           if (IS_MOBILE && fxLayer.childElementCount > 18) return;
@@ -4328,17 +4339,87 @@
           if (isRevealed) return;
           isRevealed = true;
           isDrawing = false;
+          isAutoScratching = false;
+          if (autoRafId) {
+            cancelAnimationFrame(autoRafId);
+            autoRafId = null;
+          }
           wrap.classList.remove("is-scratching");
           playScratchRevealSparkle();
           if (typeof onRevealed === "function") onRevealed();
 
           setTimeout(() => {
-            wrap.classList.add("is-revealed");
+            if (isRevealed) {
+              wrap.classList.add("is-revealed");
+            }
           }, 120);
+        }
 
-          setTimeout(() => {
-            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
-          }, 950);
+        function resetScratchSurface() {
+          if (autoRafId) {
+            cancelAnimationFrame(autoRafId);
+            autoRafId = null;
+          }
+          isDrawing = false;
+          isRevealed = false;
+          isAutoScratching = false;
+          autoScratchStarted = false;
+          lastPoint = null;
+          strokeCount = 0;
+          wrap.classList.remove("is-revealed", "is-scratching");
+          if (!wrap.parentNode) {
+            container.appendChild(wrap);
+          }
+          paintFoilSurface(cachedSilhouette);
+        }
+
+        function autoScratch(onDone) {
+          if (isRevealed || isAutoScratching || autoScratchStarted) {
+            if (typeof onDone === "function") onDone();
+            return;
+          }
+          autoScratchStarted = true;
+          isAutoScratching = true;
+          wrap.classList.add("is-scratching");
+          lastPoint = null;
+
+          const startX = w * 0.16;
+          const endX = w * 0.84;
+          const startY = h * 0.22;
+          const endY = h * 0.78;
+          const passes = isBanner ? 7 : 6;
+          const duration = isBanner ? 1350 : 1150;
+          const startTime = performance.now();
+
+          function step(now) {
+            if (isRevealed) {
+              isAutoScratching = false;
+              if (typeof onDone === "function") onDone();
+              return;
+            }
+            const t = Math.min(1, (now - startTime) / duration);
+            const y = startY + (endY - startY) * t;
+            const wave = Math.sin(t * Math.PI * passes);
+            const x = (startX + endX) * 0.5 + wave * ((endX - startX) * 0.5);
+
+            scratchAt({
+              x: x * dpr,
+              y: y * dpr,
+              cssX: x,
+              cssY: y
+            });
+
+            if (t < 1) {
+              autoRafId = requestAnimationFrame(step);
+            } else {
+              isAutoScratching = false;
+              autoRafId = null;
+              revealComplete();
+              if (typeof onDone === "function") onDone();
+            }
+          }
+
+          autoRafId = requestAnimationFrame(step);
         }
 
         function checkRevealProgress() {
@@ -4355,7 +4436,6 @@
                 if (imgData[alphaIdx] < 90) cleared++;
               }
             }
-            // Pillar cards have ~28% transparent corners outside the arch silhouette
             const effectiveRatio = isPillar ? (cleared / Math.max(1, total) - 0.25) / 0.75 : cleared / Math.max(1, total);
             if (total > 0 && effectiveRatio >= (revealThreshold || 0.44)) {
               revealComplete();
@@ -4366,6 +4446,11 @@
         const handleStart = (clientX, clientY, e) => {
           if (isRevealed) return;
           if (e) e.stopPropagation();
+          if (isAutoScratching && autoRafId) {
+            cancelAnimationFrame(autoRafId);
+            autoRafId = null;
+            isAutoScratching = false;
+          }
           isDrawing = true;
           wrap.classList.add("is-scratching");
           lastPoint = null;
@@ -4421,7 +4506,7 @@
           revealComplete();
         });
 
-        return { revealComplete };
+        return { revealComplete, autoScratch, reset: resetScratchSurface };
       }
 
       function initReplayIntro() {
@@ -4469,6 +4554,8 @@
         if (!row) return;
 
         row.innerHTML = "";
+        const pillarScratchCtrls = [];
+
         WEDDING_EVENTS.forEach((ev, idx) => {
           const card = document.createElement("div");
           card.className = "pillar-card";
@@ -4497,7 +4584,7 @@
 
           const cardFxLayer = card.querySelector(".scratch-fx-layer");
 
-          attachScratchCard({
+          const scratchCtrl = attachScratchCard({
             container: card,
             zoneClass: "pillar-scratch-zone",
             theme: ev.title === "Lunch" ? "banana-leaf" : "pattu-silk",
@@ -4519,9 +4606,18 @@
               }
             }
           });
+          pillarScratchCtrls.push({
+            ctrl: scratchCtrl,
+            resetCardState: () => {
+              isCardScratched = false;
+              revealedAt = 0;
+              if (scratchCtrl && typeof scratchCtrl.reset === "function") {
+                scratchCtrl.reset();
+              }
+            }
+          });
 
           const goToVenue = (e) => {
-            // Block navigation while unrevealed or immediately after finishing a scratch gesture
             if (!isCardScratched || performance.now() - revealedAt < 700) {
               if (e) {
                 e.preventDefault();
@@ -4546,6 +4642,75 @@
 
           row.appendChild(card);
         });
+
+        let pillarsAutoTriggered = false;
+        let pillarRunToken = 0;
+
+        function runSequentialPillarScratch() {
+          if (pillarsAutoTriggered || document.body.classList.contains("entrance-locked")) return;
+          pillarsAutoTriggered = true;
+          const token = ++pillarRunToken;
+
+          const firstItem = pillarScratchCtrls[0];
+          const secondItem = pillarScratchCtrls[1];
+
+          setTimeout(() => {
+            if (token !== pillarRunToken) return;
+            if (firstItem && firstItem.ctrl && typeof firstItem.ctrl.autoScratch === "function") {
+              firstItem.ctrl.autoScratch(() => {
+                if (token !== pillarRunToken) return;
+                setTimeout(() => {
+                  if (token !== pillarRunToken) return;
+                  if (secondItem && secondItem.ctrl && typeof secondItem.ctrl.autoScratch === "function") {
+                    secondItem.ctrl.autoScratch();
+                  }
+                }, 260);
+              });
+            } else if (secondItem && secondItem.ctrl && typeof secondItem.ctrl.autoScratch === "function") {
+              secondItem.ctrl.autoScratch();
+            }
+          }, 300);
+        }
+
+        function resetPillarsWhenOffscreen() {
+          if (!pillarsAutoTriggered) return;
+          pillarsAutoTriggered = false;
+          pillarRunToken++;
+          pillarScratchCtrls.forEach((item) => item.resetCardState());
+        }
+
+        function checkPillarsViewport() {
+          if (document.body.classList.contains("entrance-locked")) return;
+          const rect = row.getBoundingClientRect();
+          const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          const isVisible = rect.top < vh * 0.85 && rect.bottom > vh * 0.15;
+          const isCompletelyOffscreen = rect.bottom <= -40 || rect.top >= vh + 40;
+
+          if (isVisible) {
+            runSequentialPillarScratch();
+          } else if (isCompletelyOffscreen) {
+            resetPillarsWhenOffscreen();
+          }
+        }
+
+        window.addEventListener("scroll", checkPillarsViewport, { passive: true });
+        window.addEventListener("resize", checkPillarsViewport, { passive: true });
+
+        if ("IntersectionObserver" in window) {
+          const pillarObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  runSequentialPillarScratch();
+                } else {
+                  checkPillarsViewport();
+                }
+              });
+            },
+            { threshold: [0, 0.2] }
+          );
+          pillarObs.observe(row);
+        }
       }
 
       /* ======================================================================
@@ -4706,6 +4871,64 @@
               window.__triggerCoupleBlessing();
             }
           });
+
+          let bannerAutoTriggered = false;
+          let bannerRunToken = 0;
+
+          const runBannerAutoScratch = () => {
+            if (bannerAutoTriggered || isBannerPhotoRevealed || document.body.classList.contains("entrance-locked")) return;
+            bannerAutoTriggered = true;
+            const token = ++bannerRunToken;
+            setTimeout(() => {
+              if (token !== bannerRunToken) return;
+              if (bannerScratchCtrl && typeof bannerScratchCtrl.autoScratch === "function") {
+                bannerScratchCtrl.autoScratch();
+              }
+            }, 300);
+          };
+
+          const resetBannerWhenOffscreen = () => {
+            if (!bannerAutoTriggered && !isBannerPhotoRevealed) return;
+            bannerAutoTriggered = false;
+            isBannerPhotoRevealed = false;
+            bannerRunToken++;
+            if (bannerScratchCtrl && typeof bannerScratchCtrl.reset === "function") {
+              bannerScratchCtrl.reset();
+            }
+          };
+
+          const checkBannerInView = () => {
+            if (document.body.classList.contains("entrance-locked")) return;
+            const rect = bannerWrap.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+            const isVisible = rect.top < vh * 0.8 && rect.bottom > vh * 0.2;
+            const isCompletelyOffscreen = rect.bottom <= -40 || rect.top >= vh + 40;
+
+            if (isVisible) {
+              runBannerAutoScratch();
+            } else if (isCompletelyOffscreen) {
+              resetBannerWhenOffscreen();
+            }
+          };
+
+          window.addEventListener("scroll", checkBannerInView, { passive: true });
+          window.addEventListener("resize", checkBannerInView, { passive: true });
+
+          if ("IntersectionObserver" in window) {
+            const bannerObs = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    runBannerAutoScratch();
+                  } else {
+                    checkBannerInView();
+                  }
+                });
+              },
+              { threshold: [0, 0.2] }
+            );
+            bannerObs.observe(bannerWrap);
+          }
         }
 
         if (bannerBlessBtn) {
@@ -5072,8 +5295,6 @@
             if (messageWordEls.length && messageTextEl) {
               const rect = messageTextEl.getBoundingClientRect();
               const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-              // Start illuminating when top of text reaches 62% of viewport height,
-              // and complete 100% illumination as the text block crosses the center (34% of viewport)
               const startY = vh * 0.62;
               const endY = vh * 0.34;
               const msgProg = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
